@@ -25,8 +25,8 @@
 <meta name="twitter:title" content="Factura Viva · Johan García">
 <meta name="twitter:description" content="¿En qué se fue la plata, cuánto salió de verdad de mis cuentas y cuánto puedo deducir en renta por mis facturas electrónicas?">
 <meta name="twitter:image" content="https://johangb.github.io/assets/img/og-es.png">
-<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -54,36 +54,37 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/#proyectos">Proyectos</a> / <span aria-current="page">Factura Viva</span></nav>
     <header class="detalle__cabeza">
-      <p class="etiqueta">Finanzas personales y tributación · <span class="num">93</span> pruebas en CI</p>
+      <p class="detalle__meta">Finanzas personales y tributación, <span class="num">93</span> pruebas en CI</p>
       <h1 class="detalle__titulo">Factura Viva</h1>
       <p class="detalle__pregunta">¿En qué se fue la plata, cuánto salió de verdad de mis cuentas y cuánto puedo deducir en renta por mis facturas electrónicas?</p>
-      <div class="portada__cta" style="margin-bottom:48px">
+      <div class="acciones">
         <a class="btn btn--primario" href="https://github.com/JohanGB/billive">Código</a>
         
       </div>
-      <div class="detalle__resumen">
-        <div>
-          <p class="etiqueta">Resultado principal</p>
-          <div class="tarjeta__grande num"><span class="cifra"><button class="cifra__btn" type="button" aria-expanded="false" aria-controls="traza-1" aria-label="9 chequeos: fuente y método">9<small>chequeos</small></button><span class="ficha-traza" id="traza-1" role="group" aria-label="9 chequeos"><dl><dt>Fuente</dt><dd>Facturas electrónicas DIAN (XML UBL 2.1) y extractos bancarios en PDF</dd><dt>Método</dt><dd>Líneas más impuestos igual al total, CUFE y validación DIAN; cada fila apunta a su archivo y huella SHA-256</dd></dl><a href="https://github.com/JohanGB/billive">Ver en el repositorio →</a></span></span></div>
-          <p class="tarjeta__grande-etiqueta">por factura DIAN leída desde el ZIP del correo</p>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Resultado principal</h2>
+          <span class="cifra num">9<small>chequeos</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Nota 1: fuente y método">1</a></span>
+          <p>por factura DIAN leída desde el ZIP del correo</p>
+          <h2 class="subtitulo">Cómo se comprobó</h2>
+          <ul class="chequeos"><li><strong>Extractos de 5 productos bancarios</strong>Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a revisión en vez de adivinar</li><li><strong>Deducción del 1 % en renta (art. 336-5)</strong>Reglas tributarias como datos, con fuente y vigencia; cada fila apunta a su archivo y huella SHA-256</li></ul>
+          <ol class="flujo" aria-label="Flujo de datos"><li><span>ZIP del correo</span></li><li><span>XML UBL 2.1</span></li><li><span>9 chequeos</span></li><li><span>Cuadre de saldos</span></li><li><span>Tablero</span></li></ol>
+          <p class="pila">Python, pdfplumber, UBL 2.1, YAML</p>
         </div>
-        <div>
-          <p class="etiqueta">Cómo se comprobó</p>
-          <ul class="chequeos"><li><span><strong>Extractos de 5 productos bancarios</strong>Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a revisión en vez de adivinar</span></li><li><span><strong>Deducción del 1 % en renta (art. 336-5)</strong>Reglas tributarias como datos, con fuente y vigencia; cada fila apunta a su archivo y huella SHA-256</span></li></ul>
-        </div>
+        <aside class="nota" id="nota-1" aria-label="Nota 1"><span class="nota__n">1</span><p><i>Fuente.</i> Facturas electrónicas DIAN (XML UBL 2.1) y extractos bancarios en PDF</p><p><i>Método.</i> Líneas más impuestos igual al total, CUFE y validación DIAN; cada fila apunta a su archivo y huella SHA-256</p><a href="https://github.com/JohanGB/billive">Ver en el repositorio</a></aside>
       </div>
       
     </header>
     <div class="capitulos">
-      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>01</span>Problema</h2><div class="capitulo__texto"><p>Convierte las facturas electrónicas de la DIAN (los ZIP que llegan al correo) y los extractos bancarios en respuestas concretas: en qué se fue la plata, cuánto salió de verdad de las cuentas, cuánto se puede deducir en renta por el 1 % de compras con factura electrónica y qué productos subieron de precio.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>02</span>Datos</h2><div class="capitulo__texto"><ul><li>Facturas: ZIP → XML AttachedDocument → factura UBL 2.1, sin duplicados por CUFE.</li><li>Extractos: plantillas para AV Villas (tarjeta), Caja Social, Nequi, Nu cuenta y Nu tarjeta, y un lector genérico para bancos nuevos.</li><li>Los datos personales no salen de la carpeta local; de las cuentas solo se guardan los últimos cuatro dígitos. Las contraseñas de los PDF se piden en pantalla y nunca se guardan.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>03</span>Método</h2><div class="capitulo__texto"><ul><li>Categorías por reglas en YAML, registrando qué regla decidió.</li><li>Salida real de dinero: egresos de los extractos menos transferencias entre productos propios.</li><li>Deducción: 1 % de las compras con factura electrónica, con tope de 240 UVT (art. 336-5 del Estatuto Tributario).</li><li>Alertas de precio: mismo producto y emisor, precio actual frente a la mediana anterior.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>04</span>Validación</h2><div class="capitulo__texto"><ul><li>9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.</li><li>Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.</li><li>Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.</li><li>95 pruebas automáticas; en la CI pasan 93 y 2 se omiten.</li></ul></div></section>
-      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>05</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>Versión 0.2, fase 1: un MVP útil sin aprendizaje automático. Faltan 20 a 50 facturas etiquetadas para medir F1 por categoría y entrenar un modelo frente a la línea base de reglas.</li><li>Las alertas de precio necesitan dos compras del mismo producto en fechas distintas.</li><li>No es asesoría tributaria ni financiera.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problema</h2><div class="capitulo__texto"><p>Convierte las facturas electrónicas de la DIAN (los ZIP que llegan al correo) y los extractos bancarios en respuestas concretas: en qué se fue la plata, cuánto salió de verdad de las cuentas, cuánto se puede deducir en renta por el 1 % de compras con factura electrónica y qué productos subieron de precio.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Datos</h2><div class="capitulo__texto"><ul><li>Facturas: ZIP → XML AttachedDocument → factura UBL 2.1, sin duplicados por CUFE.</li><li>Extractos: plantillas para AV Villas (tarjeta), Caja Social, Nequi, Nu cuenta y Nu tarjeta, y un lector genérico para bancos nuevos.</li><li>Los datos personales no salen de la carpeta local; de las cuentas solo se guardan los últimos cuatro dígitos. Las contraseñas de los PDF se piden en pantalla y nunca se guardan.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Método</h2><div class="capitulo__texto"><ul><li>Categorías por reglas en YAML, registrando qué regla decidió.</li><li>Salida real de dinero: egresos de los extractos menos transferencias entre productos propios.</li><li>Deducción: 1 % de las compras con factura electrónica, con tope de 240 UVT (art. 336-5 del Estatuto Tributario).</li><li>Alertas de precio: mismo producto y emisor, precio actual frente a la mediana anterior.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validación</h2><div class="capitulo__texto"><ul><li>9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.</li><li>Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.</li><li>Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.</li><li>95 pruebas automáticas; en la CI pasan 93 y 2 se omiten.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>Versión 0.2, fase 1: un MVP útil sin aprendizaje automático. Faltan 20 a 50 facturas etiquetadas para medir F1 por categoría y entrenar un modelo frente a la línea base de reglas.</li><li>Las alertas de precio necesitan dos compras del mismo producto en fechas distintas.</li><li>No es asesoría tributaria ni financiera.</li></ul></div></section>
     </div>
-    <p class="enlaces" style="margin:32px 0 0"><a href="https://github.com/JohanGB/billive/blob/main/docs/uso_de_ia.md">Uso de IA documentado en este proyecto →</a></p>
+    <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/billive/blob/main/docs/uso_de_ia.md">Uso de IA documentado en este proyecto</a></p>
     <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
-      <h2 class="etiqueta" id="t-otros">Otros proyectos</h2>
+      <h2 class="seccion__titulo" id="t-otros">Otros proyectos</h2>
       <ul class="otros">
         <li><a href="/proyectos/mercado-al-dia.html"><b>NowMarket</b><span>¿Qué está barato este mes en Corabastos, cuánto costará el próximo y qué conviene esperar?</span></a></li>
         <li><a href="/proyectos/vektor-fx.html"><b>Vektor FX</b><span>¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?</span></a></li>
@@ -92,7 +93,7 @@
         <li><a href="/proyectos/seguimiento-de-mirada.html"><b>Seguimiento de mirada</b><span>¿Hacia dónde miras en la pantalla, usando solo la webcam y sin que ningún fotograma salga del equipo?</span></a></li>
         <li><a href="/proyectos/huella.html"><b>Quietwatch</b><span>¿Qué aplicación se está comiendo la memoria o la CPU del equipo, sin que medirlo gaste esos mismos recursos?</span></a></li>
       </ul>
-      <p class="enlaces" style="margin-top:24px"><a href="/#proyectos">← Todos los proyectos</a></p>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/#proyectos">Todos los proyectos</a></p>
     </section>
   </div>
 </main>

@@ -25,8 +25,8 @@
 <meta name="twitter:title" content="NowMarket · Johan García">
 <meta name="twitter:description" content="¿Qué está barato este mes en Corabastos, cuánto costará el próximo y qué conviene esperar?">
 <meta name="twitter:image" content="https://johangb.github.io/assets/img/og-es.png">
-<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -54,36 +54,37 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/#proyectos">Proyectos</a> / <span aria-current="page">NowMarket</span></nav>
     <header class="detalle__cabeza">
-      <p class="etiqueta">Precios mayoristas mensuales · <span class="num">71</span> pruebas en CI</p>
+      <p class="detalle__meta">Precios mayoristas mensuales, <span class="num">71</span> pruebas en CI</p>
       <h1 class="detalle__titulo">NowMarket</h1>
       <p class="detalle__pregunta">¿Qué está barato este mes en Corabastos, cuánto costará el próximo y qué conviene esperar?</p>
-      <div class="portada__cta" style="margin-bottom:48px">
+      <div class="acciones">
         <a class="btn btn--primario" href="https://github.com/JohanGB/NowMarket">Código</a>
         <a class="btn" href="/demo/mercado.html">Página publicada</a>
       </div>
-      <div class="detalle__resumen">
-        <div>
-          <p class="etiqueta">Resultado principal</p>
-          <div class="tarjeta__grande num"><span class="cifra"><button class="cifra__btn" type="button" aria-expanded="false" aria-controls="traza-1" aria-label="9,7 %: fuente y método">9,7<small>%</small></button><span class="ficha-traza" id="traza-1" role="group" aria-label="9,7 %"><dl><dt>Fuente</dt><dd>Precios mayoristas SIPSA (DANE) e índice ONI (NOAA)</dd><dt>Método</dt><dd>Ingenuo calibrado (el precio se mantiene, con rango del 80 %), prueba 2023-11 a 2026-09 fijada antes de mirar resultados y ya usada dos veces; origen rodante sin fuga; auditoría independiente</dd></dl><a href="https://github.com/JohanGB/NowMarket">Ver en el repositorio →</a></span></span></div>
-          <p class="tarjeta__grande-etiqueta">error típico del pronóstico a 1 mes</p>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Resultado principal</h2>
+          <span class="cifra num">9,7<small>%</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Nota 1: fuente y método">1</a></span>
+          <p>error típico del pronóstico a 1 mes</p>
+          <h2 class="subtitulo">Cómo se comprobó</h2>
+          <ul class="chequeos"><li><strong>Rangos del 80 % que cubrieron el 80,6–82,8 % en la prueba</strong>Calibración conformal (CQR) por horizonte</li><li><strong>N-BEATS (aprendizaje profundo) no se desplegó</strong>Perdió contra el modelo ingenuo en todos los horizontes; la regla exige ganar con IC 90 % por bootstrap en bloques</li></ul>
+          <ol class="flujo" aria-label="Flujo de datos"><li><span>SIPSA y ONI</span></li><li><span>Huella SHA-256</span></li><li><span>Panel limpio</span></li><li><span>Origen rodante</span></li><li><span>Página publicada</span></li></ol>
+          <p class="pila">Python, pandas, LightGBM (evaluado), statsmodels, JAX</p>
         </div>
-        <div>
-          <p class="etiqueta">Cómo se comprobó</p>
-          <ul class="chequeos"><li><span><strong>Rangos del 80 % que cubrieron el 80,6–82,8 % en la prueba</strong>Calibración conformal (CQR) por horizonte</span></li><li><span><strong>N-BEATS (aprendizaje profundo) no se desplegó</strong>Perdió contra el modelo ingenuo en todos los horizontes; la regla exige ganar con IC 90 % por bootstrap en bloques</span></li></ul>
-        </div>
+        <aside class="nota" id="nota-1" aria-label="Nota 1"><span class="nota__n">1</span><p><i>Fuente.</i> Precios mayoristas SIPSA (DANE) e índice ONI (NOAA)</p><p><i>Método.</i> Ingenuo calibrado (el precio se mantiene, con rango del 80 %), prueba 2023-11 a 2026-09 fijada antes de mirar resultados y ya usada dos veces; origen rodante sin fuga; auditoría independiente</p><a href="https://github.com/JohanGB/NowMarket">Ver en el repositorio</a></aside>
       </div>
       <figure class="figura detalle__figura"><img src="/assets/img/mercado-al-dia.webp" width="1200" height="750" alt="Página publicada de NowMarket con precios del mes" decoding="async"><figcaption>Página publicada, generada por el propio proyecto.</figcaption></figure>
     </header>
     <div class="capitulos">
-      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>01</span>Problema</h2><div class="capitulo__texto"><p>Responde qué está barato este mes, en qué meses suele subir cada producto y cuánto costará en 1, 2 y 3 meses, con precios mayoristas de Bogotá y la Sabana y Corabastos como referencia.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>02</span>Datos</h2><div class="capitulo__texto"><ul><li>Series mensuales de precios mayoristas y abastecimiento del SIPSA (DANE) e índice ONI de El Niño (NOAA CPC).</li><li>Los datos crudos no se redistribuyen: el script los descarga y registra su huella SHA-256. Cada precio cita el archivo, la hoja y la fila de la hoja de cálculo del DANE.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>03</span>Método</h2><div class="capitulo__texto"><ul><li>Perfil estacional con media móvil 2×12 sobre logaritmos de precio.</li><li>Ingenuo calibrado a 1, 2 y 3 meses, con rangos del 80 % por calibración conformal (CQR). LightGBM mejoró en validación, pero no superó la regla de despliegue a 1 mes (IC 90 % [−0,7 %; +8,6 %]).</li><li>SARIMAX con el índice ONI no mejoró de forma significativa al ingenuo; N-BEATS perdió en todos los horizontes.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>04</span>Validación</h2><div class="capitulo__texto"><ul><li>Protocolo fijado antes de ver la prueba: origen rodante sin fuga, selección en validación (2021-11 a 2023-10), regla de despliegue con IC 90 % por bootstrap en bloques y prueba 2023-11 a 2026-09. Una auditoría independiente encontró errores de método (D-030); se corrigieron y la prueba se repitió una sola vez, así que ya no sirve para decidir de nuevo.</li><li>Resultado en la prueba (versión 1.1.0): ingenuo calibrado a los tres horizontes; 1 mes, error típico 9,7 % y cobertura 80,6 %; 2 meses, 16,0 % y 82,8 %; 3 meses, 20,2 % y 82,3 %.</li><li>El consejo «suele subir/bajar» acierta el 78,2 % de las veces frente al 73,7 % de la línea base.</li><li>72 pruebas automáticas que corren sin internet. Con JAX instalado, 71 pasan y 1 es un fallo esperado documentado; en Windows, donde la CI no instala JAX, se omiten 3 pruebas de N-BEATS y pasan 68.</li></ul></div></section>
-      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>05</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>El SIPSA mide el precio de venta mayorista en la central de abastos, con IVA, en pesos de cada mes. En una tienda el precio es mayor (transporte, mermas, margen). Sirve para anticipar subidas, bajadas y temporadas, no para saber cuánto pagará en la tienda.</li><li>No es asesoría financiera.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problema</h2><div class="capitulo__texto"><p>Responde qué está barato este mes, en qué meses suele subir cada producto y cuánto costará en 1, 2 y 3 meses, con precios mayoristas de Bogotá y la Sabana y Corabastos como referencia.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Datos</h2><div class="capitulo__texto"><ul><li>Series mensuales de precios mayoristas y abastecimiento del SIPSA (DANE) e índice ONI de El Niño (NOAA CPC).</li><li>Los datos crudos no se redistribuyen: el script los descarga y registra su huella SHA-256. Cada precio cita el archivo, la hoja y la fila de la hoja de cálculo del DANE.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Método</h2><div class="capitulo__texto"><ul><li>Perfil estacional con media móvil 2×12 sobre logaritmos de precio.</li><li>Ingenuo calibrado a 1, 2 y 3 meses, con rangos del 80 % por calibración conformal (CQR). LightGBM mejoró en validación, pero no superó la regla de despliegue a 1 mes (IC 90 % [−0,7 %; +8,6 %]).</li><li>SARIMAX con el índice ONI no mejoró de forma significativa al ingenuo; N-BEATS perdió en todos los horizontes.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validación</h2><div class="capitulo__texto"><ul><li>Protocolo fijado antes de ver la prueba: origen rodante sin fuga, selección en validación (2021-11 a 2023-10), regla de despliegue con IC 90 % por bootstrap en bloques y prueba 2023-11 a 2026-09. Una auditoría independiente encontró errores de método (D-030); se corrigieron y la prueba se repitió una sola vez, así que ya no sirve para decidir de nuevo.</li><li>Resultado en la prueba (versión 1.1.0): ingenuo calibrado a los tres horizontes; 1 mes, error típico 9,7 % y cobertura 80,6 %; 2 meses, 16,0 % y 82,8 %; 3 meses, 20,2 % y 82,3 %.</li><li>El consejo «suele subir/bajar» acierta el 78,2 % de las veces frente al 73,7 % de la línea base.</li><li>72 pruebas automáticas que corren sin internet. Con JAX instalado, 71 pasan y 1 es un fallo esperado documentado; en Windows, donde la CI no instala JAX, se omiten 3 pruebas de N-BEATS y pasan 68.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>El SIPSA mide el precio de venta mayorista en la central de abastos, con IVA, en pesos de cada mes. En una tienda el precio es mayor (transporte, mermas, margen). Sirve para anticipar subidas, bajadas y temporadas, no para saber cuánto pagará en la tienda.</li><li>No es asesoría financiera.</li></ul></div></section>
     </div>
-    <p class="enlaces" style="margin:32px 0 0"><a href="https://github.com/JohanGB/NowMarket/blob/main/docs/uso_de_ia.md">Uso de IA documentado en este proyecto →</a></p>
+    <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/NowMarket/blob/main/docs/uso_de_ia.md">Uso de IA documentado en este proyecto</a></p>
     <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
-      <h2 class="etiqueta" id="t-otros">Otros proyectos</h2>
+      <h2 class="seccion__titulo" id="t-otros">Otros proyectos</h2>
       <ul class="otros">
         <li><a href="/proyectos/vektor-fx.html"><b>Vektor FX</b><span>¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?</span></a></li>
         <li><a href="/proyectos/factura-viva.html"><b>Factura Viva</b><span>¿En qué se fue la plata, cuánto salió de verdad de mis cuentas y cuánto puedo deducir en renta por mis facturas electrónicas?</span></a></li>
@@ -92,7 +93,7 @@
         <li><a href="/proyectos/seguimiento-de-mirada.html"><b>Seguimiento de mirada</b><span>¿Hacia dónde miras en la pantalla, usando solo la webcam y sin que ningún fotograma salga del equipo?</span></a></li>
         <li><a href="/proyectos/huella.html"><b>Quietwatch</b><span>¿Qué aplicación se está comiendo la memoria o la CPU del equipo, sin que medirlo gaste esos mismos recursos?</span></a></li>
       </ul>
-      <p class="enlaces" style="margin-top:24px"><a href="/#proyectos">← Todos los proyectos</a></p>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/#proyectos">Todos los proyectos</a></p>
     </section>
   </div>
 </main>

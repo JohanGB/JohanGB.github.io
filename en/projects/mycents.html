@@ -25,8 +25,8 @@
 <meta name="twitter:title" content="MyCents · Johan García">
 <meta name="twitter:description" content="Personal finance that lives on your device and backs up to Google Drive without ever overwriting your data.">
 <meta name="twitter:image" content="https://johangb.github.io/assets/img/og-en.png">
-<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -54,36 +54,37 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/#proyectos">Projects</a> / <span aria-current="page">MyCents</span></nav>
     <header class="detalle__cabeza">
-      <p class="etiqueta">Local-first app · <span class="num">195</span> tests passing in CI</p>
+      <p class="detalle__meta">Local-first app, <span class="num">195</span> tests passing in CI</p>
       <h1 class="detalle__titulo">MyCents</h1>
       <p class="detalle__pregunta">Personal finance that lives on your device and backs up to Google Drive without ever overwriting your data.</p>
-      <div class="portada__cta" style="margin-bottom:48px">
+      <div class="acciones">
         <a class="btn btn--primario" href="https://github.com/JohanGB/App_HomeFinance">Code</a>
         
       </div>
-      <div class="detalle__resumen">
-        <div>
-          <p class="etiqueta">Main result</p>
-          <div class="tarjeta__grande num"><span class="cifra"><button class="cifra__btn" type="button" aria-expanded="false" aria-controls="traza-1" aria-label="11 ms: source and method">11<small>ms</small></button><span class="ficha-traza" id="traza-1" role="group" aria-label="11 ms"><dl><dt>Source</dt><dd>Synthetic database of 1,000,000 expenses over 10 years (104 MB)</dd><dt>Method</dt><dd>Covering SQLite index vs. 1,133 ms and 364 MB loading everything into pandas</dd></dl><a href="https://github.com/JohanGB/App_HomeFinance">See it in the repository →</a></span></span></div>
-          <p class="tarjeta__grande-etiqueta">monthly view over one million expenses</p>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Main result</h2>
+          <span class="cifra num">11<small>ms</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Note 1: source and method">1</a></span>
+          <p>monthly view over one million expenses</p>
+          <h2 class="subtitulo">How it was checked</h2>
+          <ul class="chequeos"><li><strong>Sync that never merges blindly</strong>Local/remote matrix with explicit conflicts; downloads validated with MD5 and integrity checks before replacing</li></ul>
+          <ol class="flujo" aria-label="Data flow"><li><span>Local SQLite</span></li><li><span>Integer cents</span></li><li><span>Covering index</span></li><li><span>Sync matrix</span></li><li><span>Drive</span></li></ol>
+          <p class="pila">Python, Flet, SQLite, Google Drive API</p>
         </div>
-        <div>
-          <p class="etiqueta">How it was checked</p>
-          <ul class="chequeos"><li><span><strong>Sync that never merges blindly</strong>Local/remote matrix with explicit conflicts; downloads validated with MD5 and integrity checks before replacing</span></li></ul>
-        </div>
+        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> Synthetic database of 1,000,000 expenses over 10 years (104 MB)</p><p><i>Method.</i> Covering SQLite index vs. 1,133 ms and 364 MB loading everything into pandas</p><a href="https://github.com/JohanGB/App_HomeFinance">See it in the repository</a></aside>
       </div>
       <figure class="figura detalle__figura detalle__figura--vertical"><img src="/assets/img/mycents.webp" width="400" height="860" alt="MyCents main screen with budget, daily analysis and transactions" decoding="async"><figcaption>Sample data generated with tools/demo_web.py.</figcaption></figure>
     </header>
     <div class="capitulos">
-      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>01</span>Problem</h2><div class="capitulo__texto"><p>Local-first personal finance: each environment is a SQLite file on the device, and Google Drive only receives a copy when switching environments or closing the app. One codebase (Flet) for Windows and Android.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>02</span>Data</h2><div class="capitulo__texto"><ul><li>The user's expenses in SQLite, with money stored as integer cents and converted with Decimal; float is rejected.</li><li>For performance: a synthetic database with 1,000,000 expenses over 10 years (104 MB).</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>03</span>Method</h2><div class="capitulo__texto"><ul><li>MVC architecture: the controller does not import Flet and is tested on its own.</li><li>Analytics with GROUP BY on a covering index, never Pandas.</li><li>Read-only enforced by SQLite (mode=ro, query_only=ON); editing requires a 5-minute session.</li><li>Sync never merges: it compares the local fingerprint with Drive's headRevisionId; if both changed, nothing is overwritten and the user chooses.</li><li>drive.file as the only permission; the token is stored in the OS credential store.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>04</span>Validation</h2><div class="capitulo__texto"><ul><li>Full monthly view: 11 ms with a covering index vs. 1,133 ms and 364 MB loading everything into pandas (7,386 rows in Python vs. 1,000,000).</li><li>Atomic downloads validated with MD5, integrity_check, foreign_key_check and environment id.</li><li>A test proves new and migrated schemas are identical.</li><li>Windows and sync were tested against real Google Drive. 195 automated tests.</li></ul></div></section>
-      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>05</span>Limitations</h2><div class="capitulo__texto"><ul><li>The .db file is not encrypted yet: the PIN protects the app, not the file.</li><li>Android has not been tested on a physical phone.</li><li>Drive API v3 has no conditional upload, so a narrow last-writer-wins race exists (Drive keeps about 30 days of revisions).</li><li>One open .db per device: no concurrent multi-user merge.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><p>Local-first personal finance: each environment is a SQLite file on the device, and Google Drive only receives a copy when switching environments or closing the app. One codebase (Flet) for Windows and Android.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Data</h2><div class="capitulo__texto"><ul><li>The user's expenses in SQLite, with money stored as integer cents and converted with Decimal; float is rejected.</li><li>For performance: a synthetic database with 1,000,000 expenses over 10 years (104 MB).</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Method</h2><div class="capitulo__texto"><ul><li>MVC architecture: the controller does not import Flet and is tested on its own.</li><li>Analytics with GROUP BY on a covering index, never Pandas.</li><li>Read-only enforced by SQLite (mode=ro, query_only=ON); editing requires a 5-minute session.</li><li>Sync never merges: it compares the local fingerprint with Drive's headRevisionId; if both changed, nothing is overwritten and the user chooses.</li><li>drive.file as the only permission; the token is stored in the OS credential store.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>Full monthly view: 11 ms with a covering index vs. 1,133 ms and 364 MB loading everything into pandas (7,386 rows in Python vs. 1,000,000).</li><li>Atomic downloads validated with MD5, integrity_check, foreign_key_check and environment id.</li><li>A test proves new and migrated schemas are identical.</li><li>Windows and sync were tested against real Google Drive. 195 automated tests.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitations</h2><div class="capitulo__texto"><ul><li>The .db file is not encrypted yet: the PIN protects the app, not the file.</li><li>Android has not been tested on a physical phone.</li><li>Drive API v3 has no conditional upload, so a narrow last-writer-wins race exists (Drive keeps about 30 days of revisions).</li><li>One open .db per device: no concurrent multi-user merge.</li></ul></div></section>
     </div>
     
     <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
-      <h2 class="etiqueta" id="t-otros">Other projects</h2>
+      <h2 class="seccion__titulo" id="t-otros">Other projects</h2>
       <ul class="otros">
         <li><a href="/en/projects/mercado-al-dia.html"><b>NowMarket</b><span>What is cheap this month at Bogotá's wholesale market, what will it cost next month, and what is worth waiting for?</span></a></li>
         <li><a href="/en/projects/vektor-fx.html"><b>Vektor FX</b><span>What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?</span></a></li>
@@ -92,7 +93,7 @@
         <li><a href="/en/projects/seguimiento-de-mirada.html"><b>Gaze tracker</b><span>Where on the screen are you looking, using only a webcam and without a single frame leaving the computer?</span></a></li>
         <li><a href="/en/projects/huella.html"><b>Quietwatch</b><span>Which application is eating the computer's memory or CPU, without the measuring itself spending those same resources?</span></a></li>
       </ul>
-      <p class="enlaces" style="margin-top:24px"><a href="/en/#proyectos">← All projects</a></p>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/en/#proyectos">All projects</a></p>
     </section>
   </div>
 </main>

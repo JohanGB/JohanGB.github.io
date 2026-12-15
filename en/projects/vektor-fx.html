@@ -25,8 +25,8 @@
 <meta name="twitter:title" content="Vektor FX · Johan García">
 <meta name="twitter:description" content="What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?">
 <meta name="twitter:image" content="https://johangb.github.io/assets/img/og-en.png">
-<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -54,36 +54,37 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/#proyectos">Projects</a> / <span aria-current="page">Vektor FX</span></nav>
     <header class="detalle__cabeza">
-      <p class="etiqueta">Probabilistic forecasting of the COP/USD rate · <span class="num">400+</span> tests passing in CI</p>
+      <p class="detalle__meta">Probabilistic forecasting of the COP/USD rate, <span class="num">400+</span> tests passing in CI</p>
       <h1 class="detalle__titulo">Vektor FX</h1>
       <p class="detalle__pregunta">What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?</p>
-      <div class="portada__cta" style="margin-bottom:48px">
+      <div class="acciones">
         <a class="btn btn--primario" href="https://github.com/JohanGB/laboratorio-escenarios">Code</a>
         
       </div>
-      <div class="detalle__resumen">
-        <div>
-          <p class="etiqueta">Main result</p>
-          <div class="tarjeta__grande num"><span class="cifra"><button class="cifra__btn" type="button" aria-expanded="false" aria-controls="traza-1" aria-label="0.977 CRPS/base: source and method">0.977<small>CRPS/base</small></button><span class="ficha-traza" id="traza-1" role="group" aria-label="0.977 CRPS/base"><dl><dt>Source</dt><dd>The project's preregistered final test (reports/prueba_final.md)</dd><dt>Method</dt><dd>lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit</dd></dl><a href="https://github.com/JohanGB/laboratorio-escenarios">See it in the repository →</a></span></span></div>
-          <p class="tarjeta__grande-etiqueta">at 1 day: the only confirmed hypothesis</p>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Main result</h2>
+          <span class="cifra num">0.977<small>CRPS/base</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Note 1: source and method">1</a></span>
+          <p>at 1 day: the only confirmed hypothesis</p>
+          <h2 class="subtitulo">How it was checked</h2>
+          <ul class="chequeos"><li><strong>Preregistration locked by SHA-256 hash</strong>Hypotheses fixed before opening the test data</li><li><strong>Independent audit</strong>Independent review of the final test</li></ul>
+          <ol class="flujo" aria-label="Data flow"><li><span>Preregistration</span></li><li><span>SHA-256 lock</span></li><li><span>Final test</span></li><li><span>1 confirmed hypothesis</span></li><li><span>Independent audit</span></li></ol>
+          <p class="pila">Python, pandas, statsmodels, arch, LightGBM</p>
         </div>
-        <div>
-          <p class="etiqueta">How it was checked</p>
-          <ul class="chequeos"><li><span><strong>Preregistration locked by SHA-256 hash</strong>Hypotheses fixed before opening the test data</span></li><li><span><strong>Independent audit</strong>Independent review of the final test</span></li></ul>
-        </div>
+        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> The project's preregistered final test (reports/prueba_final.md)</p><p><i>Method.</i> lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit</p><a href="https://github.com/JohanGB/laboratorio-escenarios">See it in the repository</a></aside>
       </div>
       <figure class="figura detalle__figura"><img src="/assets/img/vektor-fx.webp" width="1200" height="750" alt="Daily COP/USD rate from 1991 to 2026, with the final test from 2020 highlighted in green" decoding="async"><figcaption>Daily COP/USD rate (TRM), 1991-2026. Grey: development data; green: preregistered final test, from 2020. Data from Colombia's Financial Superintendence.</figcaption></figure>
     </header>
     <div class="capitulos">
-      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>01</span>Problem</h2><div class="capitulo__texto"><p>It tests models that describe the uncertainty of the TRM (Colombian pesos per US dollar) with a single final test fixed in advance.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>02</span>Data</h2><div class="capitulo__texto"><p>The TRM series (Colombian pesos per US dollar).</p></div></section>
-      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>03</span>Method</h2><div class="capitulo__texto"><p>Preregistration locked by SHA-256 hash: hypotheses and metrics fixed before opening the test data.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>04</span>Validation</h2><div class="capitulo__texto"><ul><li>A single confirmed hypothesis: lightgbm_cuantiles at h = 1, CRPS/base 0.977.</li><li>Independent audit of the final test.</li><li>More than 400 automated tests in CI (GitHub Actions), on every change.</li></ul></div></section>
-      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>05</span>Limitations</h2><div class="capitulo__texto"><p>Not financial advice; the ranges describe uncertainty.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><p>It tests models that describe the uncertainty of the TRM (Colombian pesos per US dollar) with a single final test fixed in advance.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Data</h2><div class="capitulo__texto"><p>The TRM series (Colombian pesos per US dollar).</p></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Method</h2><div class="capitulo__texto"><p>Preregistration locked by SHA-256 hash: hypotheses and metrics fixed before opening the test data.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>A single confirmed hypothesis: lightgbm_cuantiles at h = 1, CRPS/base 0.977.</li><li>Independent audit of the final test.</li><li>More than 400 automated tests in CI (GitHub Actions), on every change.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitations</h2><div class="capitulo__texto"><p>Not financial advice; the ranges describe uncertainty.</p></div></section>
     </div>
-    <p class="enlaces" style="margin:32px 0 0"><a href="https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md">AI usage documented in this project →</a></p>
+    <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md">AI usage documented in this project</a></p>
     <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
-      <h2 class="etiqueta" id="t-otros">Other projects</h2>
+      <h2 class="seccion__titulo" id="t-otros">Other projects</h2>
       <ul class="otros">
         <li><a href="/en/projects/mercado-al-dia.html"><b>NowMarket</b><span>What is cheap this month at Bogotá's wholesale market, what will it cost next month, and what is worth waiting for?</span></a></li>
         <li><a href="/en/projects/factura-viva.html"><b>Factura Viva</b><span>Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?</span></a></li>
@@ -92,7 +93,7 @@
         <li><a href="/en/projects/seguimiento-de-mirada.html"><b>Gaze tracker</b><span>Where on the screen are you looking, using only a webcam and without a single frame leaving the computer?</span></a></li>
         <li><a href="/en/projects/huella.html"><b>Quietwatch</b><span>Which application is eating the computer's memory or CPU, without the measuring itself spending those same resources?</span></a></li>
       </ul>
-      <p class="enlaces" style="margin-top:24px"><a href="/en/#proyectos">← All projects</a></p>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/en/#proyectos">All projects</a></p>
     </section>
   </div>
 </main>

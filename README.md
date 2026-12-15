@@ -10,19 +10,25 @@ Sitio estático bilingüe (español en `/`, inglés en `/en/`), sin frameworks n
 | Carpeta | Contenido |
 |---|---|
 | `datos/proyectos.json` | Un objeto por proyecto: pregunta, cifra principal con fuente y método, comprobaciones, pila y detalle (problema → datos → método → validación → limitaciones) |
-| `datos/sitio.json` | Perfil, método de trabajo, investigación, experiencia y contacto |
+| `datos/sitio.json` | Perfil (con el titular de la portada), método de trabajo, investigación, experiencia y contacto |
 | `herramientas/construir.mjs` | Genera las páginas HTML, `404.html`, `sitemap.xml` y `robots.txt` a partir de los JSON |
-| `assets/` | CSS, JS (fichas de trazabilidad, tema e idioma), fuentes autoalojadas e imágenes |
+| `assets/` | CSS (notas al margen, tema claro y oscuro), JS (tema e idioma), fuentes autoalojadas e imágenes |
 | `cv/` | CV en español e inglés |
 | `demo/` | Página publicada de NowMarket (generada por ese proyecto) |
 
 Las páginas generadas (`index.html`, `en/`, `proyectos/`) se versionan para que GitHub Pages las sirva tal cual.
 
+## Diseño
+
+Cuaderno anotado: cada cifra lleva una llamada numerada en azul y su nota al margen con la fuente y el
+método (columna derecha en pantallas anchas, debajo de la cifra en el celular). El azul se reserva para
+las notas; el resto es tinta y grafito. Tipografías Newsreader (títulos y notas) e IBM Plex Sans (texto).
+
 ## Agregar un proyecto
 
 1. Copia un objeto de `datos/proyectos.json` y cambia los textos en `es` y `en`.
-2. La cifra principal necesita `fuente` y `metodo`; si no los tienes, no la publiques.
-   Marca `"destacada": true` solo si debe aparecer en la portada (máximo 3).
+2. La cifra principal necesita `fuente` y `metodo`; si no los tienes, no la publiques. Se muestra
+   con una nota al margen numerada (fuente, método y enlace al repositorio), siempre visible.
    Si el código aún no es público, deja `"enlaces": {}` y explica el motivo en `nota` (es y en):
    la nota reemplaza el botón «Código». Si no hay CI, `"ci": false` cambia «pruebas en CI» por «pruebas locales».
 3. Si tiene imagen, ponla en `assets/img/` en WebP e indica `ancho` y `alto`.
