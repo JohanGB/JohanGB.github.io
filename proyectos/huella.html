@@ -25,16 +25,14 @@
 <meta name="twitter:title" content="Quietwatch · Johan García">
 <meta name="twitter:description" content="¿Qué aplicación se está comiendo la memoria o la CPU del equipo, sin que medirlo gaste esos mismos recursos?">
 <meta name="twitter:image" content="https://johangb.github.io/assets/img/og-es.png">
-<meta name="theme-color" content="#F6F7F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#07080D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/ibmplexsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fuentes.css">
 <link rel="stylesheet" href="/assets/css/sitio.css">
-<script>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 
 </head>
 <body>
@@ -54,50 +52,52 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/#proyectos">Proyectos</a> / <span aria-current="page">Quietwatch</span></nav>
     <header class="detalle__cabeza">
-      <p class="etiqueta">Monitoreo de recursos · <span class="num">117</span> pruebas en CI</p>
+      <p class="detalle__meta">Monitoreo de recursos, <span class="num">117</span> pruebas en CI</p>
       <h1 class="detalle__titulo">Quietwatch</h1>
       <p class="detalle__pregunta">¿Qué aplicación se está comiendo la memoria o la CPU del equipo, sin que medirlo gaste esos mismos recursos?</p>
-      <div class="portada__cta" style="margin-bottom:48px">
+      <div class="acciones">
         <a class="btn btn--primario" href="https://github.com/JohanGB/quietwatch">Código</a>
         
       </div>
-      <div class="detalle__resumen">
-        <div>
-          <p class="etiqueta">Resultado principal</p>
-          <div class="tarjeta__grande num"><span class="cifra"><button class="cifra__btn" type="button" aria-expanded="false" aria-controls="traza-1" aria-label="0 ms: fuente y método">0<small>ms</small></button><span class="ficha-traza" id="traza-1" role="group" aria-label="0 ms"><dl><dt>Fuente</dt><dd>Medición del demonio en una VM Linux de 2 vCPU (Python 3.13, psutil 7.2)</dd><dt>Método</dt><dd>Proceso observado desde afuera con tools/bench.py: CPU, cambios de contexto y bytes escritos</dd></dl><a href="https://github.com/JohanGB/quietwatch">Ver en el repositorio →</a></span></span></div>
-          <p class="tarjeta__grande-etiqueta">de CPU en 5 minutos de modo Gaming</p>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Resultado principal</h2>
+          <span class="cifra num">0<small>ms</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Nota 1: fuente y método">1</a></span>
+          <p>de CPU en 5 minutos de modo Gaming</p>
+          <h2 class="subtitulo">Cómo se comprobó</h2>
+          <ul class="chequeos"><li><strong>Fugas detectadas en el 99,4–100 % de los casos</strong>5.000 series sintéticas de 30 minutos; 0 % de alertas en series estables</li></ul>
+          <ol class="flujo" aria-label="Flujo de datos"><li><span>psutil</span></li><li><span>Recolector</span></li><li><span>Detectores</span></li><li><span>Lote cada 5 min</span></li><li><span>SQLite</span></li></ol>
+          <p class="pila">Python, psutil, SQLite, PyQt6</p>
         </div>
-        <div>
-          <p class="etiqueta">Cómo se comprobó</p>
-          <ul class="chequeos"><li><span><strong>Fugas detectadas en el 99,4–100 % de los casos</strong>5.000 series sintéticas de 30 minutos; 0 % de alertas en series estables</span></li></ul>
-        </div>
+        <aside class="nota" id="nota-1" aria-label="Nota 1"><span class="nota__n">1</span><p><i>Fuente.</i> Medición del demonio en una VM Linux de 2 vCPU (Python 3.13, psutil 7.2)</p><p><i>Método.</i> Proceso observado desde afuera con tools/bench.py: CPU, cambios de contexto y bytes escritos</p><a href="https://github.com/JohanGB/quietwatch">Ver en el repositorio</a></aside>
       </div>
       <figure class="figura detalle__figura"><img src="/assets/img/huella.webp" width="980" height="620" alt="Panel mensual de Quietwatch con CPU, RAM y disco por aplicación" decoding="async"><figcaption>Panel mensual con datos de demostración.</figcaption></figure>
     </header>
     <div class="capitulos">
-      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>01</span>Problema</h2><div class="capitulo__texto"><p>Profiler pasivo de solo lectura para Windows y Linux. Vive en la bandeja del sistema, registra el consumo por aplicación y detecta fugas de memoria y procesos con CPU sostenida. Su principio: no gastar los recursos que intenta medir.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>02</span>Datos</h2><div class="capitulo__texto"><ul><li>Lecturas de psutil cada 10–15 s: deltas de tiempo de CPU, memoria privada y E/S por proceso, con la clave (pid, hora de creación) para no mezclar procesos que reutilizan un PID.</li><li>Se guardan agregados por día y aplicación, no muestras: el mes sale de un GROUP BY.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>03</span>Método</h2><div class="capitulo__texto"><ul><li>Un solo reloj: solo el hilo recolector tiene temporizador; analizador y escritor esperan en una cola sin timeout. Por eso el modo Gaming llega a cero.</li><li>Una fuga son tres condiciones sobre el mínimo de cada minuto durante 30 minutos: crecimiento de al menos 64 MB y 10 %, tau de Kendall ≥ 0,70 y una pendiente de Theil-Sen del último tercio de al menos 33 % de la total, que separa una fuga de una caché que se llena.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>04</span>Validación</h2><div class="capitulo__texto"><ul><li>Modo Gaming, 5 minutos: 0 ms de CPU, 0 cambios de contexto y 0 KB escritos (demonio). Activo: 0,04 % de CPU y 22,6 MB de RSS.</li><li>Disco: el demonio real escribió unos 5,8 MB al día; en la simulación, los agregados piden 151 veces menos que una fila por proceso y tick.</li><li>«Solo lectura» se comprueba: una prueba recorre el código y falla si aparece kill, terminate, subprocess, socket y similares.</li><li>117 pruebas automáticas que pasan en la CI de GitHub; una es intermitente (depende de tiempos reales) y está pendiente de revisar.</li></ul></div></section>
-      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>05</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>Las cifras son de Linux; en Windows solo se probó con dobles de prueba, no en un equipo real.</li><li>Cero de CPU, no de RAM: en modo Gaming el proceso sigue en memoria.</li><li>Los umbrales de fugas se calibraron con series sintéticas; un paseo aleatorio dispara alertas en el 2,3–6,1 % de los casos.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problema</h2><div class="capitulo__texto"><p>Profiler pasivo de solo lectura para Windows y Linux. Vive en la bandeja del sistema, registra el consumo por aplicación y detecta fugas de memoria y procesos con CPU sostenida. Su principio: no gastar los recursos que intenta medir.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Datos</h2><div class="capitulo__texto"><ul><li>Lecturas de psutil cada 10–15 s: deltas de tiempo de CPU, memoria privada y E/S por proceso, con la clave (pid, hora de creación) para no mezclar procesos que reutilizan un PID.</li><li>Se guardan agregados por día y aplicación, no muestras: el mes sale de un GROUP BY.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Método</h2><div class="capitulo__texto"><ul><li>Un solo reloj: solo el hilo recolector tiene temporizador; analizador y escritor esperan en una cola sin timeout. Por eso el modo Gaming llega a cero.</li><li>Una fuga son tres condiciones sobre el mínimo de cada minuto durante 30 minutos: crecimiento de al menos 64 MB y 10 %, tau de Kendall ≥ 0,70 y una pendiente de Theil-Sen del último tercio de al menos 33 % de la total, que separa una fuga de una caché que se llena.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validación</h2><div class="capitulo__texto"><ul><li>Modo Gaming, 5 minutos: 0 ms de CPU, 0 cambios de contexto y 0 KB escritos (demonio). Activo: 0,04 % de CPU y 22,6 MB de RSS.</li><li>Disco: el demonio real escribió unos 5,8 MB al día; en la simulación, los agregados piden 151 veces menos que una fila por proceso y tick.</li><li>«Solo lectura» se comprueba: una prueba recorre el código y falla si aparece kill, terminate, subprocess, socket y similares.</li><li>117 pruebas automáticas que pasan en la CI de GitHub; una es intermitente (depende de tiempos reales) y está pendiente de revisar.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>Las cifras son de Linux; en Windows solo se probó con dobles de prueba, no en un equipo real.</li><li>Cero de CPU, no de RAM: en modo Gaming el proceso sigue en memoria.</li><li>Los umbrales de fugas se calibraron con series sintéticas; un paseo aleatorio dispara alertas en el 2,3–6,1 % de los casos.</li></ul></div></section>
     </div>
     
     <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
-      <h2 class="etiqueta" id="t-otros">Otros proyectos</h2>
+      <h2 class="seccion__titulo" id="t-otros">Otros proyectos</h2>
       <ul class="otros">
         <li><a href="/proyectos/mercado-al-dia.html"><b>NowMarket</b><span>¿Qué está barato este mes en Corabastos, cuánto costará el próximo y qué conviene esperar?</span></a></li>
+        <li><a href="/proyectos/vektor-fx.html"><b>Vektor FX</b><span>¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?</span></a></li>
         <li><a href="/proyectos/factura-viva.html"><b>Factura Viva</b><span>¿En qué se fue la plata, cuánto salió de verdad de mis cuentas y cuánto puedo deducir en renta por mis facturas electrónicas?</span></a></li>
         <li><a href="/proyectos/nomina-clara.html"><b>Nómina Clara</b><span>¿Cuánto cuesta de verdad un turno, una hora extra o una liquidación, ahora que la Ley 2466 cambia las reglas por fechas?</span></a></li>
         <li><a href="/proyectos/mycents.html"><b>MyCents</b><span>Finanzas personales que viven en tu equipo y se respaldan en Google Drive sin pisar nunca tus datos.</span></a></li>
         <li><a href="/proyectos/seguimiento-de-mirada.html"><b>Seguimiento de mirada</b><span>¿Hacia dónde miras en la pantalla, usando solo la webcam y sin que ningún fotograma salga del equipo?</span></a></li>
       </ul>
-      <p class="enlaces" style="margin-top:24px"><a href="/#proyectos">← Todos los proyectos</a></p>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/#proyectos">Todos los proyectos</a></p>
     </section>
   </div>
 </main>
 <footer class="pie">
   <div class="contenedor">
-    <p>Desarrollo con inteligencia artificial como asistente de programación. Las decisiones, los supuestos y la verificación son míos; Factura Viva, Nómina Clara y NowMarket lo documentan en docs/uso_de_ia.md.</p>
+    <p>Desarrollo con inteligencia artificial como asistente de programación. Las decisiones, los supuestos y la verificación son míos; Factura Viva, Nómina Clara, NowMarket y Vektor FX lo documentan en docs/uso_de_ia.md.</p>
     <p>© 2026 Johan Esteban García Bautista · <a href="https://github.com/JohanGB/JohanGB.github.io">Código de este sitio</a></p>
   </div>
 </footer>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektor FX · Johan García</title>
+<meta name="description" content="¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?">
+<meta name="author" content="Johan Esteban García Bautista">
+<link rel="canonical" href="https://johangb.github.io/proyectos/vektor-fx.html">
+<link rel="alternate" hreflang="es" href="https://johangb.github.io/proyectos/vektor-fx.html">
+<link rel="alternate" hreflang="en" href="https://johangb.github.io/en/projects/vektor-fx.html">
+<link rel="alternate" hreflang="x-default" href="https://johangb.github.io/proyectos/vektor-fx.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Johan García">
+<meta property="og:title" content="Vektor FX · Johan García">
+<meta property="og:description" content="¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?">
+<meta property="og:url" content="https://johangb.github.io/proyectos/vektor-fx.html">
+<meta property="og:image" content="https://johangb.github.io/assets/img/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vektor FX · Johan García">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vektor FX · Johan García">
+<meta name="twitter:description" content="¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?">
+<meta name="twitter:image" content="https://johangb.github.io/assets/img/og-es.png">
+<meta name="theme-color" content="#07080D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/ibmplexsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fuentes.css">
+<link rel="stylesheet" href="/assets/css/sitio.css">
+<script>try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a><header class="barra">
+  <div class="contenedor barra__in">
+    <a class="barra__marca" href="/">Johan García</a>
+    <nav class="barra__nav" aria-label="Navegación principal">
+      <a href="/#proyectos">Proyectos</a><a href="/#metodo">Cómo trabajo</a><a href="/#investigacion">Investigación</a><a href="/#experiencia">Experiencia</a><a href="/#contacto">Contacto</a>
+    </nav>
+    <div class="controles">
+      <div class="seg" role="group" aria-label="Idioma"><a href="/proyectos/vektor-fx.html" hreflang="es" lang="es" data-idioma="es" aria-current="true">ES</a><a href="/en/projects/vektor-fx.html" hreflang="en" lang="en" data-idioma="en">EN</a></div>
+      <button class="icono-btn" type="button" data-tema data-etiqueta-oscuro="Cambiar a tema oscuro" data-etiqueta-claro="Cambiar a tema claro" aria-label="Cambiar a tema oscuro" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/#proyectos">Proyectos</a> / <span aria-current="page">Vektor FX</span></nav>
+    <header class="detalle__cabeza">
+      <p class="detalle__meta">Pronóstico probabilístico de la TRM, <span class="num">más de 400</span> pruebas en CI</p>
+      <h1 class="detalle__titulo">Vektor FX</h1>
+      <p class="detalle__pregunta">¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?</p>
+      <div class="acciones">
+        <a class="btn btn--primario" href="https://github.com/JohanGB/laboratorio-escenarios">Código</a>
+        
+      </div>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Resultado principal</h2>
+          <span class="cifra num">0,977<small>CRPS/base</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Nota 1: fuente y método">1</a></span>
+          <p>para el dólar a 1 día; en una segunda prueba también mejoró en 5 de 6 divisas</p>
+          <h2 class="subtitulo">Cómo se comprobó</h2>
+          <ul class="chequeos"><li><strong>Prerregistro con candado por hash SHA-256</strong>Hipótesis fijadas antes de abrir los datos de prueba</li><li><strong>Auditoría independiente</strong>Revisión independiente de la prueba final</li></ul>
+          <ol class="flujo" aria-label="Flujo de datos"><li><span>Prerregistro</span></li><li><span>Candado SHA-256</span></li><li><span>Prueba final</span></li><li><span>Segunda prueba: 5 de 6 divisas</span></li><li><span>Auditoría independiente</span></li></ol>
+          <p class="pila">Python, pandas, statsmodels, arch, LightGBM</p>
+        </div>
+        <aside class="nota" id="nota-1" aria-label="Nota 1"><span class="nota__n">1</span><p><i>Fuente.</i> Pruebas prerregistradas del proyecto (reports/prueba_final.md y, en el PR #6, reports/prueba_multidivisa.md)</p><p><i>Método.</i> lightgbm_cuantiles a h = 1 frente a la línea base; prerregistro con candado por hash SHA-256 y auditoría independiente</p><a href="https://github.com/JohanGB/laboratorio-escenarios">Ver en el repositorio</a></aside>
+      </div>
+      <figure class="figura detalle__figura"><img src="/assets/img/vektor-fx.webp" width="1200" height="750" alt="Serie diaria de la TRM de 1991 a 2026, con la prueba final desde 2020 resaltada en verde" decoding="async"><figcaption>TRM diaria, 1991-2026. Gris: datos de desarrollo; verde: prueba final prerregistrada, desde 2020. Datos de la Superintendencia Financiera.</figcaption></figure>
+    </header>
+    <div class="capitulos">
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problema</h2><div class="capitulo__texto"><p>Pone a prueba, con pruebas fijadas de antemano y corridas una sola vez, modelos que describen la incertidumbre de la TRM (pesos por dólar) y de otras seis divisas en pesos.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Datos</h2><div class="capitulo__texto"><p>Serie de la TRM (pesos por dólar).</p></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Método</h2><div class="capitulo__texto"><p>Prerregistro con candado por hash SHA-256: hipótesis y métricas fijadas antes de abrir los datos de prueba.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validación</h2><div class="capitulo__texto"><ul><li>Dólar: se confirmó la mejora a 1 día (lightgbm_cuantiles, CRPS/base 0,977). A 5, 21 y 63 días no se confirmó.</li><li>Segunda prueba (9-dic-2026), a 1 día: mejora confirmada en euro, yen, yuan, franco suizo y real (CRPS/base de 0,979 a 0,991). En el peso mexicano no se confirmó.</li><li>Auditoría independiente de la prueba final.</li><li>Más de 400 pruebas automáticas en CI (GitHub Actions), en cada cambio.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>Las mejoras son pequeñas: entre el 1 % y el 2 % frente a la línea base.</li><li>La segunda prueba es retrospectiva y parcialmente vista: la TRM, que es parte de cada cruce, ya se conocía.</li><li>No es asesoría financiera; los rangos describen incertidumbre.</li></ul></div></section>
+    </div>
+    <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md">Uso de IA documentado en este proyecto</a></p>
+    <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
+      <h2 class="seccion__titulo" id="t-otros">Otros proyectos</h2>
+      <ul class="otros">
+        <li><a href="/proyectos/mercado-al-dia.html"><b>NowMarket</b><span>¿Qué está barato este mes en Corabastos, cuánto costará el próximo y qué conviene esperar?</span></a></li>
+        <li><a href="/proyectos/factura-viva.html"><b>Factura Viva</b><span>¿En qué se fue la plata, cuánto salió de verdad de mis cuentas y cuánto puedo deducir en renta por mis facturas electrónicas?</span></a></li>
+        <li><a href="/proyectos/nomina-clara.html"><b>Nómina Clara</b><span>¿Cuánto cuesta de verdad un turno, una hora extra o una liquidación, ahora que la Ley 2466 cambia las reglas por fechas?</span></a></li>
+        <li><a href="/proyectos/mycents.html"><b>MyCents</b><span>Finanzas personales que viven en tu equipo y se respaldan en Google Drive sin pisar nunca tus datos.</span></a></li>
+        <li><a href="/proyectos/seguimiento-de-mirada.html"><b>Seguimiento de mirada</b><span>¿Hacia dónde miras en la pantalla, usando solo la webcam y sin que ningún fotograma salga del equipo?</span></a></li>
+        <li><a href="/proyectos/huella.html"><b>Quietwatch</b><span>¿Qué aplicación se está comiendo la memoria o la CPU del equipo, sin que medirlo gaste esos mismos recursos?</span></a></li>
+      </ul>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/#proyectos">Todos los proyectos</a></p>
+    </section>
+  </div>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <p>Desarrollo con inteligencia artificial como asistente de programación. Las decisiones, los supuestos y la verificación son míos; Factura Viva, Nómina Clara, NowMarket y Vektor FX lo documentan en docs/uso_de_ia.md.</p>
+    <p>© 2026 Johan Esteban García Bautista · <a href="https://github.com/JohanGB/JohanGB.github.io">Código de este sitio</a></p>
+  </div>
+</footer>
+<script src="/assets/js/sitio.js" defer></script>
+</body>
+</html>

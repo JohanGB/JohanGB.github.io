@@ -1,0 +1,182 @@
+{
+  "_nota": "Láminas de física que dibuja assets/js/laminas.js. Las de proyecto van junto a su ficha (clave = slug); las de franja, a todo lo ancho entre secciones.",
+  "franjas": {
+    "niebla": {
+      "nombre": {
+        "es": "Cámara de niebla",
+        "en": "Cloud chamber"
+      },
+      "texto": {
+        "es": "Un fotón crea un electrón y un positrón. El campo magnético los curva en sentidos opuestos y las espirales se cierran al perder energía. Cada partícula lleva su color: electrones en azul, positrones en rosa, muones en verde, piones en coral y partículas alfa en violeta.",
+        "en": "A photon creates an electron and a positron. The magnetic field bends them in opposite directions, and the spirals tighten as they lose energy. Each particle has its own colour: electrons in blue, positrons in pink, muons in green, pions in coral and alpha particles in violet."
+      },
+      "noche": true
+    },
+    "higgs": {
+      "nombre": {
+        "es": "Diagrama de Feynman",
+        "en": "Feynman diagram"
+      },
+      "texto": {
+        "es": "Dos gluones crean un bosón de Higgs a través de un triángulo de quarks cima; el Higgs decae en dos fotones.",
+        "en": "Two gluons create a Higgs boson through a triangle of top quarks; the Higgs decays into two photons."
+      }
+    },
+    "cascada": {
+      "id": "cascada",
+      "noche": true,
+      "alta": true,
+      "nombre": {
+        "es": "Cascada cósmica",
+        "en": "Cosmic-ray shower"
+      },
+      "texto": {
+        "es": "Un protón choca con el aire a unos 20 km de altura y se multiplica en miles de partículas: hadrones en coral, fotones en dorado, electrones en azul y muones en blanco. Simulación esquemática, con los ángulos exagerados.",
+        "en": "A proton hits the air about 20 km up and multiplies into thousands of particles: hadrons in coral, photons in gold, electrons in blue and muons in white. Schematic simulation, with exaggerated angles."
+      }
+    },
+    "ondas": {
+      "id": "ondas",
+      "nombre": {
+        "es": "Ondas gravitacionales",
+        "en": "Gravitational waves"
+      },
+      "texto": {
+        "es": "Dos agujeros negros giran cada vez más rápido hasta fundirse. En azul, la señal que midió LIGO el 14 de septiembre de 2015; en dorado, la que predice la relatividad general.",
+        "en": "Two black holes orbit faster and faster until they merge. Blue is the signal LIGO measured on 14 September 2015; gold is what general relativity predicts."
+      }
+    },
+    "virgo": {
+      "id": "virgo",
+      "noche": true,
+      "nombre": {
+        "es": "Virgo",
+        "en": "Virgo"
+      },
+      "texto": {
+        "es": "Su estrella más brillante es Espiga. En M87 está el primer agujero negro del que se obtuvo una imagen. Más abajo, ya en Hidra, dos estrellas de neutrones se fundieron y se captaron en ondas gravitacionales y en luz (GW170817).",
+        "en": "Its brightest star is Spica. M87 holds the first black hole ever imaged. Further down, already in Hydra, two neutron stars merged and were detected in both gravitational waves and light (GW170817)."
+      }
+    },
+    "otono": {
+      "nombre": {
+        "es": "Andrómeda, Pegaso y el Cisne",
+        "en": "Andromeda, Pegasus and Cygnus"
+      },
+      "texto": {
+        "es": "Todas las estrellas están en su posición real. La rotación de la galaxia M31 dio una de las pistas de la materia oscura; en el Cisne está el agujero negro Cygnus X-1.",
+        "en": "Every star is in its real position. The rotation of galaxy M31 gave one of the clues to dark matter; Cygnus holds the black hole Cygnus X-1."
+      },
+      "id": "otono",
+      "noche": true
+    },
+    "escotogenico": {
+      "nombre": {
+        "es": "El modelo de mi tesis",
+        "en": "The model in my thesis"
+      },
+      "texto": {
+        "es": "En el modelo escotogénico, el neutrino obtiene su masa en un bucle de partículas nuevas. La más ligera de ellas puede ser la materia oscura.",
+        "en": "In the scotogenic model, the neutrino gets its mass from a loop of new particles. The lightest of them can be dark matter."
+      },
+      "id": "escotogenico",
+      "baja": true
+    }
+  },
+  "proyectos": {
+    "mercado-al-dia": {
+      "id": "oscilacion",
+      "nombre": {
+        "es": "Oscilación de neutrinos",
+        "en": "Neutrino oscillation"
+      },
+      "texto": {
+        "es": "Cambian de tipo en el camino, con un ritmo que se puede predecir.",
+        "en": "They change type along the way, at a rhythm that can be predicted."
+      }
+    },
+    "vektor-fx": {
+      "id": "caminos",
+      "nombre": {
+        "es": "Integral de caminos",
+        "en": "Path integral"
+      },
+      "texto": {
+        "es": "Entre dos puntos cuentan todas las trayectorias, no una sola.",
+        "en": "Between two points every path counts, not just one."
+      }
+    },
+    "factura-viva": {
+      "id": "beta",
+      "nombre": {
+        "es": "Desintegración beta",
+        "en": "Beta decay"
+      },
+      "texto": {
+        "es": "La energía no cuadraba, y así se dedujo el neutrino.",
+        "en": "The energy did not add up, and that is how the neutrino was inferred."
+      }
+    },
+    "nomina-clara": {
+      "id": "octete",
+      "nombre": {
+        "es": "Octete de bariones",
+        "en": "Baryon octet"
+      },
+      "texto": {
+        "es": "Unas pocas reglas ordenan todas las partículas de la familia.",
+        "en": "A few rules put every particle of the family in its place."
+      }
+    },
+    "mycents": {
+      "id": "colision",
+      "nombre": {
+        "es": "Colisión en un detector",
+        "en": "Collision in a detector"
+      },
+      "texto": {
+        "es": "Entre muchísimos choques hay que encontrar rápido el que importa.",
+        "en": "Among countless collisions, the one that matters has to be found fast."
+      }
+    },
+    "seguimiento-de-mirada": {
+      "id": "cherenkov",
+      "nombre": {
+        "es": "Anillo de Cherenkov",
+        "en": "Cherenkov ring"
+      },
+      "texto": {
+        "es": "La forma de la luz revela hacia dónde iba la partícula.",
+        "en": "The shape of the light reveals where the particle was heading."
+      }
+    },
+    "huella": {
+      "id": "rendija",
+      "nombre": {
+        "es": "Doble rendija",
+        "en": "Double slit"
+      },
+      "texto": {
+        "es": "Electrones de uno en uno. Mirar por dónde pasan borra el patrón.",
+        "en": "Electrons, one at a time. Checking which way they go erases the pattern."
+      }
+    }
+  },
+  "secciones": {
+    "experiencia": {
+      "id": "burbujas",
+      "nombre": {
+        "es": "Cámara de burbujas",
+        "en": "Bubble chamber"
+      },
+      "texto": {
+        "es": "Las espirales son electrones que pierden energía mientras giran en el campo magnético.",
+        "en": "The spirals are electrons losing energy as they turn in the magnetic field."
+      }
+    }
+  },
+  "creditos": {
+    "es": "Las láminas se dibujan con código propio; no se copió ninguna imagen. Datos: señal GW150914 de <a href=\"https://gwosc.org/events/GW150914/\">GWOSC</a> (LIGO, CC BY 4.0, submuestreada) y estrellas del <a href=\"http://tdc-www.harvard.edu/catalogs/bsc5.html\">Yale Bright Star Catalogue</a>, 5.ª ed. (Hoffleit y Warren, 1991).",
+    "en": "The illustrations are drawn with original code; no image was copied. Data: GW150914 signal from <a href=\"https://gwosc.org/events/GW150914/\">GWOSC</a> (LIGO, CC BY 4.0, downsampled) and stars from the <a href=\"http://tdc-www.harvard.edu/catalogs/bsc5.html\">Yale Bright Star Catalogue</a>, 5th ed. (Hoffleit and Warren, 1991)."
+  }
+}
