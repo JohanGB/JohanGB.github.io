@@ -82,7 +82,7 @@
         "valor": { "es": "0,977", "en": "0.977" },
         "unidad": "CRPS/base",
         "etiqueta": { "es": "para el dólar a 1 día; en una segunda prueba también mejoró en 5 de 6 divisas", "en": "for the dollar at 1 day; in a second test it also improved on 5 of 6 currencies" },
-        "fuente": { "es": "Pruebas prerregistradas del proyecto (reports/prueba_final.md y, en el PR #6, reports/prueba_multidivisa.md)", "en": "The project's preregistered tests (reports/prueba_final.md and, in PR #6, reports/prueba_multidivisa.md)" },
+        "fuente": { "es": "Pruebas prerregistradas del proyecto (reports/prueba_final.md y reports/prueba_multidivisa.md)", "en": "The project's preregistered tests (reports/prueba_final.md and reports/prueba_multidivisa.md)" },
         "metodo": {
           "es": "lightgbm_cuantiles a h = 1 frente a la línea base; prerregistro con candado por hash SHA-256 y auditoría independiente",
           "en": "lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit"
