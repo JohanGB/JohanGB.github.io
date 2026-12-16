@@ -69,6 +69,18 @@
       },
       "id": "otono",
       "noche": true
+    },
+    "escotogenico": {
+      "nombre": {
+        "es": "El modelo de mi tesis",
+        "en": "The model in my thesis"
+      },
+      "texto": {
+        "es": "En el modelo escotogénico, el neutrino obtiene su masa en un bucle de partículas nuevas. La más ligera de ellas puede ser la materia oscura.",
+        "en": "In the scotogenic model, the neutrino gets its mass from a loop of new particles. The lightest of them can be dark matter."
+      },
+      "id": "escotogenico",
+      "baja": true
     }
   },
   "proyectos": {
@@ -151,17 +163,6 @@
     }
   },
   "secciones": {
-    "tesis": {
-      "nombre": {
-        "es": "El modelo de mi tesis",
-        "en": "The model in my thesis"
-      },
-      "texto": {
-        "es": "En el modelo escotogénico, el neutrino obtiene su masa en un bucle de partículas nuevas. La más ligera de ellas puede ser la materia oscura.",
-        "en": "In the scotogenic model, the neutrino gets its mass from a loop of new particles. The lightest of them can be dark matter."
-      },
-      "id": "escotogenico"
-    },
     "experiencia": {
       "id": "burbujas",
       "nombre": {

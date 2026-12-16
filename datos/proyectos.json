@@ -81,8 +81,8 @@
       "metrica": {
         "valor": { "es": "0,977", "en": "0.977" },
         "unidad": "CRPS/base",
-        "etiqueta": { "es": "a 1 día: la única hipótesis confirmada", "en": "at 1 day: the only confirmed hypothesis" },
-        "fuente": { "es": "Prueba final prerregistrada del proyecto (reports/prueba_final.md)", "en": "The project's preregistered final test (reports/prueba_final.md)" },
+        "etiqueta": { "es": "para el dólar a 1 día; en una segunda prueba también mejoró en 5 de 6 divisas", "en": "for the dollar at 1 day; in a second test it also improved on 5 of 6 currencies" },
+        "fuente": { "es": "Pruebas prerregistradas del proyecto (reports/prueba_final.md y, en el PR #6, reports/prueba_multidivisa.md)", "en": "The project's preregistered tests (reports/prueba_final.md and, in PR #6, reports/prueba_multidivisa.md)" },
         "metodo": {
           "es": "lightgbm_cuantiles a h = 1 frente a la línea base; prerregistro con candado por hash SHA-256 y auditoría independiente",
           "en": "lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit"
@@ -105,8 +105,8 @@
       "nota": { "es": "No es asesoría financiera", "en": "Not financial advice" },
       "enlaces": { "codigo": "https://github.com/JohanGB/laboratorio-escenarios" },
       "flujo": {
-        "es": ["Prerregistro", "Candado SHA-256", "Prueba final", "1 hipótesis confirmada", "Auditoría independiente"],
-        "en": ["Preregistration", "SHA-256 lock", "Final test", "1 confirmed hypothesis", "Independent audit"]
+        "es": ["Prerregistro", "Candado SHA-256", "Prueba final", "Segunda prueba: 5 de 6 divisas", "Auditoría independiente"],
+        "en": ["Preregistration", "SHA-256 lock", "Final test", "Second test: 5 of 6 currencies", "Independent audit"]
       },
       "imagen": {
         "src": "/assets/img/vektor-fx.webp", "ancho": 1200, "alto": 750,
@@ -118,8 +118,8 @@
       },
       "detalle": {
         "problema": {
-          "es": ["Pone a prueba, con una sola prueba final fijada de antemano, modelos que describen la incertidumbre de la TRM (pesos por dólar)."],
-          "en": ["It tests models that describe the uncertainty of the TRM (Colombian pesos per US dollar) with a single final test fixed in advance."]
+          "es": ["Pone a prueba, con pruebas fijadas de antemano y corridas una sola vez, modelos que describen la incertidumbre de la TRM (pesos por dólar) y de otras seis divisas en pesos."],
+          "en": ["It tests models that describe the uncertainty of the TRM (Colombian pesos per US dollar) and of six other currencies in pesos, with tests fixed in advance and run only once."]
         },
         "datos": {
           "es": ["Serie de la TRM (pesos por dólar)."],
@@ -130,12 +130,18 @@
           "en": ["Preregistration locked by SHA-256 hash: hypotheses and metrics fixed before opening the test data."]
         },
         "validacion": {
-          "es": ["Una sola hipótesis confirmada: lightgbm_cuantiles a h = 1, CRPS/base 0,977.", "Auditoría independiente de la prueba final.", "Más de 400 pruebas automáticas en CI (GitHub Actions), en cada cambio."],
-          "en": ["A single confirmed hypothesis: lightgbm_cuantiles at h = 1, CRPS/base 0.977.", "Independent audit of the final test.", "More than 400 automated tests in CI (GitHub Actions), on every change."]
+          "es": ["Dólar: se confirmó la mejora a 1 día (lightgbm_cuantiles, CRPS/base 0,977). A 5, 21 y 63 días no se confirmó.",
+            "Segunda prueba (9-dic-2026), a 1 día: mejora confirmada en euro, yen, yuan, franco suizo y real (CRPS/base de 0,979 a 0,991). En el peso mexicano no se confirmó.", "Auditoría independiente de la prueba final.", "Más de 400 pruebas automáticas en CI (GitHub Actions), en cada cambio."],
+          "en": ["Dollar: the improvement was confirmed at 1 day (lightgbm_cuantiles, CRPS/base 0.977). At 5, 21 and 63 days it was not.",
+            "Second test (9 Dec 2026), at 1 day: improvement confirmed for the euro, yen, yuan, Swiss franc and Brazilian real (CRPS/base from 0.979 to 0.991). For the Mexican peso it was not confirmed.", "Independent audit of the final test.", "More than 400 automated tests in CI (GitHub Actions), on every change."]
         },
         "limitaciones": {
-          "es": ["No es asesoría financiera; los rangos describen incertidumbre."],
-          "en": ["Not financial advice; the ranges describe uncertainty."]
+          "es": ["Las mejoras son pequeñas: entre el 1 % y el 2 % frente a la línea base.",
+            "La segunda prueba es retrospectiva y parcialmente vista: la TRM, que es parte de cada cruce, ya se conocía.",
+            "No es asesoría financiera; los rangos describen incertidumbre."],
+          "en": ["The improvements are small: between 1% and 2% against the baseline.",
+            "The second test is retrospective and partly seen: the TRM, which is part of every cross rate, was already known.",
+            "Not financial advice; the ranges describe uncertainty."]
         }
       },
       "uso_de_ia": "https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md"

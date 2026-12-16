@@ -95,11 +95,11 @@
   <div class="pliego__texto">
     <h3 class="obra__nombre"><a href="/en/projects/vektor-fx.html">Vektor FX</a></h3>
     <p class="obra__pregunta">What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?</p>
-    <div class="obra__resultado"><span class="cifra num">0.977<small>CRPS/base</small><a class="llamada" href="#nota-2" id="llamada-2" aria-label="Note 2: source and method">2</a></span><p>at 1 day: the only confirmed hypothesis</p></div>
+    <div class="obra__resultado"><span class="cifra num">0.977<small>CRPS/base</small><a class="llamada" href="#nota-2" id="llamada-2" aria-label="Note 2: source and method">2</a></span><p>for the dollar at 1 day; in a second test it also improved on 5 of 6 currencies</p></div>
     <p class="obra__pie"><a href="/en/projects/vektor-fx.html">How it was built</a><a href="https://github.com/JohanGB/laboratorio-escenarios">Code</a><span><span class="num">400+</span> tests passing in CI</span></p>
   </div>
   <figure class="lamina"><canvas data-lamina="caminos" aria-hidden="true"></canvas><figcaption><b>Path integral.</b> Between two points every path counts, not just one.</figcaption></figure>
-  <aside class="nota" id="nota-2" aria-label="Note 2"><span class="nota__n">2</span><p><i>Source.</i> The project's preregistered final test (reports/prueba_final.md)</p><p><i>Method.</i> lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit</p><a href="https://github.com/JohanGB/laboratorio-escenarios">See it in the repository</a></aside>
+  <aside class="nota" id="nota-2" aria-label="Note 2"><span class="nota__n">2</span><p><i>Source.</i> The project's preregistered tests (reports/prueba_final.md and, in PR #6, reports/prueba_multidivisa.md)</p><p><i>Method.</i> lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit</p><a href="https://github.com/JohanGB/laboratorio-escenarios">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="factura-viva">
   <div class="pliego__texto">
@@ -179,10 +179,14 @@
             <p class="estudio__lugar">Universidad de los Andes · 12/2023 – 12/2024</p>
             <ul class="lista"><li>Automated a Python simulation workflow connecting three scientific packages (SARAH, SPheno and micrOMEGAs) that explored 13 model variables, yielding 22,000 valid scenarios.</li><li>Random-walk and MCMC scans to study the relic density in the freeze-out scenario and its correlations with the model parameters.</li><li>Three dark matter candidates compared with the observed density (Ωh² = 0.1199 ± 0.0012), with direct-detection limits from the LZ experiment and lepton-flavor-violation limits (MEG: μ → eγ and μ → 3e).</li><li>Results communicated through visualizations and a technical report, with version-controlled code on GitHub.</li></ul>
             <p class="enlace-suelto"><a href="https://github.com/JohanGB/Proyect-Scotogenic-Model">See the thesis code</a></p>
-  <figure class="lamina"><canvas data-lamina="escotogenico" aria-hidden="true"></canvas><figcaption><b>The model in my thesis.</b> In the scotogenic model, the neutrino gets its mass from a loop of new particles. The lightest of them can be dark matter.</figcaption></figure>
           </div>
           <figure class="figura"><img src="/assets/img/tesis-densidad-reliquia.webp" width="800" height="600" alt="Relic density Ωh² versus mass for the three dark matter candidates, between 100 and 900 GeV, with the observed band" loading="lazy" decoding="async"><figcaption>MCMC scan: relic density of the three candidates versus their mass. Plot from the thesis repository.</figcaption></figure>
         </article>
+      </div>
+    </div>
+  <figure class="franja franja--baja"><canvas data-lamina="escotogenico" data-franja aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>The model in my thesis.</b> In the scotogenic model, the neutrino gets its mass from a loop of new particles. The lightest of them can be dark matter.</p></figcaption></figure>
+    <div class="contenedor">
+      <div class="investigacion">
         <article class="estudio">
           <div>
             <h3>Computational simulation and image analysis</h3>

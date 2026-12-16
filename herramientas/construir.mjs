@@ -190,7 +190,7 @@ const lamina = (x, l) => (x ? `
   <figure class="lamina"><canvas data-lamina="${x.id}" aria-hidden="true"></canvas><figcaption><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}</figcaption></figure>` : '');
 const franja = (l, id) => {
   const x = LAM.franjas[id];
-  return `  <figure class="franja${x.noche ? ' franja--noche' : ''}${x.alta ? ' franja--alta' : ''}"><canvas data-lamina="${id}" data-franja${x.noche ? ' data-noche' : ''} aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}</p></figcaption></figure>
+  return `  <figure class="franja${x.noche ? ' franja--noche' : ''}${x.alta ? ' franja--alta' : ''}${x.baja ? ' franja--baja' : ''}"><canvas data-lamina="${id}" data-franja${x.noche ? ' data-noche' : ''} aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}</p></figcaption></figure>
 `;
 };
 
@@ -264,10 +264,10 @@ ${S.investigacion.map((r, i) => `        <article class="estudio${r.imagen ? ' e
             <h3>${esc(r.titulo[l])}</h3>
             <p class="estudio__lugar">${esc(r.lugar[l])}</p>
             <ul class="lista">${r.puntos[l].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-            ${r.enlace ? `<p class="enlace-suelto"><a href="${r.enlace}">${L[l].verCodigo}</a></p>` : ''}${i ? '' : lamina(LAM.secciones.tesis, l)}
+            ${r.enlace ? `<p class="enlace-suelto"><a href="${r.enlace}">${L[l].verCodigo}</a></p>` : ''}
           </div>
           ${r.imagen ? `<figure class="figura"><img src="${r.imagen.src}" width="${r.imagen.ancho}" height="${r.imagen.alto}" alt="${esc(r.imagen.alt[l])}" loading="lazy" decoding="async"><figcaption>${esc(r.imagen.pie[l])}</figcaption></figure>` : ''}
-        </article>`).join('\n')}
+        </article>${i ? '' : `\n      </div>\n    </div>\n${franja(l, 'escotogenico')}    <div class="contenedor">\n      <div class="investigacion">`}`).join('\n')}
       </div>
     </div>
   </section>

@@ -95,11 +95,11 @@
   <div class="pliego__texto">
     <h3 class="obra__nombre"><a href="/proyectos/vektor-fx.html">Vektor FX</a></h3>
     <p class="obra__pregunta">¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?</p>
-    <div class="obra__resultado"><span class="cifra num">0,977<small>CRPS/base</small><a class="llamada" href="#nota-2" id="llamada-2" aria-label="Nota 2: fuente y método">2</a></span><p>a 1 día: la única hipótesis confirmada</p></div>
+    <div class="obra__resultado"><span class="cifra num">0,977<small>CRPS/base</small><a class="llamada" href="#nota-2" id="llamada-2" aria-label="Nota 2: fuente y método">2</a></span><p>para el dólar a 1 día; en una segunda prueba también mejoró en 5 de 6 divisas</p></div>
     <p class="obra__pie"><a href="/proyectos/vektor-fx.html">Cómo se hizo</a><a href="https://github.com/JohanGB/laboratorio-escenarios">Código</a><span><span class="num">más de 400</span> pruebas en CI</span></p>
   </div>
   <figure class="lamina"><canvas data-lamina="caminos" aria-hidden="true"></canvas><figcaption><b>Integral de caminos.</b> Entre dos puntos cuentan todas las trayectorias, no una sola.</figcaption></figure>
-  <aside class="nota" id="nota-2" aria-label="Nota 2"><span class="nota__n">2</span><p><i>Fuente.</i> Prueba final prerregistrada del proyecto (reports/prueba_final.md)</p><p><i>Método.</i> lightgbm_cuantiles a h = 1 frente a la línea base; prerregistro con candado por hash SHA-256 y auditoría independiente</p><a href="https://github.com/JohanGB/laboratorio-escenarios">Ver en el repositorio</a></aside>
+  <aside class="nota" id="nota-2" aria-label="Nota 2"><span class="nota__n">2</span><p><i>Fuente.</i> Pruebas prerregistradas del proyecto (reports/prueba_final.md y, en el PR #6, reports/prueba_multidivisa.md)</p><p><i>Método.</i> lightgbm_cuantiles a h = 1 frente a la línea base; prerregistro con candado por hash SHA-256 y auditoría independiente</p><a href="https://github.com/JohanGB/laboratorio-escenarios">Ver en el repositorio</a></aside>
 </li>
 <li class="obra pliego" id="factura-viva">
   <div class="pliego__texto">
@@ -179,10 +179,14 @@
             <p class="estudio__lugar">Universidad de los Andes · 12/2023 – 12/2024</p>
             <ul class="lista"><li>Automaticé en Python un flujo de simulación que conectó tres programas científicos (SARAH, SPheno y micrOMEGAs) y exploró 13 variables del modelo, con 22.000 escenarios válidos.</li><li>Barridos con caminata aleatoria y MCMC para estudiar la densidad reliquia en el escenario de freeze-out y sus correlaciones con los parámetros del modelo.</li><li>Tres candidatos a materia oscura comparados con la densidad observada (Ωh² = 0,1199 ± 0,0012), con límites de detección directa del experimento LZ y de violación de sabor leptónico (MEG: μ → eγ y μ → 3e).</li><li>Resultados comunicados en visualizaciones y un documento técnico, con el código versionado en GitHub.</li></ul>
             <p class="enlace-suelto"><a href="https://github.com/JohanGB/Proyect-Scotogenic-Model">Ver el código de la tesis</a></p>
-  <figure class="lamina"><canvas data-lamina="escotogenico" aria-hidden="true"></canvas><figcaption><b>El modelo de mi tesis.</b> En el modelo escotogénico, el neutrino obtiene su masa en un bucle de partículas nuevas. La más ligera de ellas puede ser la materia oscura.</figcaption></figure>
           </div>
           <figure class="figura"><img src="/assets/img/tesis-densidad-reliquia.webp" width="800" height="600" alt="Densidad reliquia Ωh² frente a la masa de los tres candidatos a materia oscura, entre 100 y 900 GeV, con la banda observada" loading="lazy" decoding="async"><figcaption>Barrido MCMC: densidad reliquia de los tres candidatos frente a su masa. Gráfica del repositorio de la tesis.</figcaption></figure>
         </article>
+      </div>
+    </div>
+  <figure class="franja franja--baja"><canvas data-lamina="escotogenico" data-franja aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>El modelo de mi tesis.</b> En el modelo escotogénico, el neutrino obtiene su masa en un bucle de partículas nuevas. La más ligera de ellas puede ser la materia oscura.</p></figcaption></figure>
+    <div class="contenedor">
+      <div class="investigacion">
         <article class="estudio">
           <div>
             <h3>Simulación computacional y análisis de imágenes</h3>

@@ -234,19 +234,18 @@
       .forEach(function (x) { var q = X(x[0], x[1]); simbolo(g, x[2], q[0], q[1], x[4], x[3], c); });
   };
   D.escotogenico = function (g, W, H, t) {
-    var e = Math.min(H / 300, W / 560), cx = W / 2, cy = H * .77, R = 138, bajo = Math.max(26, 13 / e), borde = W / 2 / e - 6, RX = Math.max(R, borde * .46);
-    // el bucle es una elipse: se estira con el ancho disponible
-    function cuarto(s) { var p = []; for (var i = 0; i <= 60; i++) { var a = i / 60 * Math.PI / 2; p.push(X(s * RX * Math.cos(a), -R * Math.sin(a))); } return p; }
+    // el bucle es un círculo; lo único que se alarga con el ancho son las líneas de los neutrinos
+    var e = Math.min(H / 290, W / 480), cx = W / 2, cy = H * .78, R = 138, borde = W / 2 / e;
     function X(x, y) { return [cx + x * e, cy + y * e]; }
-    var u = X(-RX, 0), v = X(RX, 0), c = X(0, -R), A = tramo(t, 0, .25), B = tramo(t, .22, .5), K = tramo(t, .45, .75), F = tramo(t, .7, .95);
+    var u = X(-R, 0), v = X(R, 0), c = X(0, -R), A = tramo(t, 0, .35), B = tramo(t, .3, .5), K = tramo(t, .45, .75), F = tramo(t, .7, .95);
     trazo(g, recta(X(-borde, 0), u), A, C.lepton, { flecha: .55 }); trazo(g, recta(X(borde, 0), v), A, C.lepton, { flecha: .55 });
     trazo(g, recta(u, v), B, C.tinta);
-    trazo(g, cuarto(-1), K, C.boson, { guion: true }); trazo(g, cuarto(1), K, C.boson, { guion: true });
-    trazo(g, recta(c, X(-RX * .56, -R - 64)), F, C.tinta, { guion: true }); trazo(g, recta(c, X(RX * .56, -R - 64)), F, C.tinta, { guion: true });
+    trazo(g, arco(cx, cy, R * e, Math.PI, Math.PI * 1.5), K, C.boson, { guion: true }); trazo(g, arco(cx, cy, R * e, TAU, Math.PI * 1.5), K, C.boson, { guion: true });
+    trazo(g, recta(c, X(-78, -R - 60)), F, C.tinta, { guion: true }); trazo(g, recta(c, X(78, -R - 60)), F, C.tinta, { guion: true });
     vertices(g, [u, v], B); vertices(g, [c], K);
-    var z = Math.max(W > 300 ? 17 : 14, 27 * e);
-    [[-(borde + RX) / 2, bajo, 'ν', C.lepton, A], [(borde + RX) / 2, bajo, 'ν', C.lepton, A], [0, bajo, 'N', C.tinta, B], [-RX * .78, -R * .9, 'η', C.boson, K], [RX * .78, -R * .9, 'η', C.boson, K],
-      [-RX * .56 - 36, -R - 60, '⟨φ⟩', C.tinta, F], [RX * .56 + 36, -R - 60, '⟨φ⟩', C.tinta, F]]
+    var z = Math.max(17, 27 * e), lado = (borde + R) / 2;
+    [[-lado, 32, 'ν', C.lepton, A], [lado, 32, 'ν', C.lepton, A], [0, 32, 'N', C.tinta, B], [-R + 12, -R + 12, 'η', C.boson, K], [R - 12, -R + 12, 'η', C.boson, K],
+      [-116, -R - 56, '⟨φ⟩', C.tinta, F], [116, -R - 56, '⟨φ⟩', C.tinta, F]]
       .forEach(function (x) { var q = X(x[0], x[1]); simbolo(g, x[2], q[0], q[1], x[4], x[3], z); });
   };
   D.beta = function (g, W, H, t) {

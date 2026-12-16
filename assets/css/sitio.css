@@ -168,8 +168,9 @@ p { text-wrap: pretty; }
 .franja p { margin: 0; padding: var(--s4) 0 var(--s6); max-width: 66ch; font-size: var(--t-1); color: var(--grafito); }
 .franja--alta canvas { height: clamp(330px, 37vw, 560px); }
 .franja--noche canvas { background: #05070D; }
-.estudio .lamina { margin-top: var(--s5); max-width: none; }
-.estudio .lamina canvas { height: 150px; }
+.franja--baja { margin: var(--s6) 0; }
+.franja--baja canvas { height: clamp(170px, 15vw, 230px); }
+:root:not(.con-laminas) .franja--baja + .contenedor { margin-top: var(--s8); }
 .pie .pie__creditos { margin-top: var(--s4); font-size: 11px; line-height: 1.5; max-width: 120ch; }
 .extra > div { display: grid; gap: var(--s3); }
 @media (min-width: 1024px) { .con-laminas .extra { max-width: none; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s7); align-items: start; } }
