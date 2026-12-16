@@ -7,8 +7,8 @@
         "en": "Cloud chamber"
       },
       "texto": {
-        "es": "Un fotón crea un electrón y un positrón. El campo magnético los curva en sentidos opuestos y las espirales se cierran al perder energía.",
-        "en": "A photon creates an electron and a positron. The magnetic field bends them in opposite directions, and the spirals tighten as they lose energy."
+        "es": "Un fotón crea un electrón y un positrón. El campo magnético los curva en sentidos opuestos y las espirales se cierran al perder energía. Cada partícula lleva su color: electrones en azul, positrones en rosa, muones en verde, piones en coral y partículas alfa en violeta.",
+        "en": "A photon creates an electron and a positron. The magnetic field bends them in opposite directions, and the spirals tighten as they lose energy. Each particle has its own colour: electrons in blue, positrons in pink, muons in green, pions in coral and alpha particles in violet."
       },
       "noche": true
     },

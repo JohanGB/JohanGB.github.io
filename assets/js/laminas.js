@@ -1,5 +1,5 @@
-// Láminas de física en canvas 2D, sin librerías. Cada una se dibuja una vez al entrar en pantalla
-// y se queda quieta. Colores: quarks y hadrones en coral, leptones en hielo, bosones en oro.
+// Láminas de física en canvas 2D, sin librerías. Cada una se dibuja al entrar en pantalla, se queda
+// quieta unos segundos y vuelve a empezar, mientras esté a la vista. Colores: quarks y hadrones en coral, leptones en hielo, bosones en oro.
 // El azar lleva semilla fija: la lámina sale siempre igual.
 (function () {
   'use strict';
@@ -121,6 +121,8 @@
   }
   // Estelas de gotas finísimas bajo luz lateral. Se pintan una sola vez sobre una hoja aparte:
   // núcleo nítido, halo desenfocado (una hoja pequeña ampliada) y vapor de fondo.
+  // Tinte de cada partícula: [gotas, halo]. Suave, para que siga pareciendo una foto.
+  var TINTE = { menos: ['#CDEFFA', '#4FC3E8'], mas: ['#FFD3E4', '#F0719F'], muon: ['#DDF5D3', '#86CF77'], pion: ['#FFD6C6', '#FF8159'], alfa: ['#E4D8FF', '#A283F2'] };
   function prepararNiebla(W, H, G, d) {
     var r = azar(11), n = ruido(azar(2)), e = H / 420, amplio = W > 700, T = [], R = [], i;
     var f = hoja(W, H, Math.min(1, 220 / W)), w = f.c.width, h = f.c.height, im = f.g.getImageData(0, 0, w, h);
@@ -130,11 +132,11 @@
       im.data[k] = 5 + 56 * q; im.data[k + 1] = 8 + 92 * q; im.data[k + 2] = 13 + 104 * q; im.data[k + 3] = 255;
     }
     f.g.putImageData(im, 0, 0);
-    function mas(p, a, b, grosor, luz, vejez) { T.push({ p: p, a: a, b: b, s: grosor, l: luz, v: vejez || 0, i: 0, f: r() * 50 }); return p; }
-    function electron(x, y, a, p, q, t0, t1) { return mas(curva({ x: x, y: y, a: a, p: p * e, q: q, pierde: .1 }), t0, t1, .95, 1); }
+    function mas(p, a, b, grosor, luz, tinte, vejez) { T.push({ c: tinte, p: p, a: a, b: b, s: grosor, l: luz, v: vejez || 0, i: 0, f: r() * 50 }); return p; }
+    function electron(x, y, a, p, q, t0, t1) { return mas(curva({ x: x, y: y, a: a, p: p * e, q: q, pierde: .1 }), t0, t1, .95, 1, q > 0 ? TINTE.mas : TINTE.menos); }
     // muones cósmicos: casi rectos y tenues; uno viejo, ancho y difuso
     [[.07, 1.36], [.33, 1.72], [.64, 1.95], [.93, 1.5]].forEach(function (m, i) {
-      mas(curva({ x: W * m[0], y: -8, a: m[1], p: 5200 * e, q: i % 2 ? 1 : -1, pierde: .02, max: H * 1.6 }), i * .08, .3 + i * .1, i === 1 ? 2.6 : .9, i === 1 ? .5 : .62, i === 1 ? 1 : 0);
+      mas(curva({ x: W * m[0], y: -8, a: m[1], p: 5200 * e, q: i % 2 ? 1 : -1, pierde: .02, max: H * 1.6 }), i * .08, .3 + i * .1, i === 1 ? 2.6 : .9, i === 1 ? .5 : .62, TINTE.muon, i === 1 ? 1 : 0);
     });
     function par(x, y, a, p1, p2, t0, t1, largo) {
       electron(x, y, a - .08, p1, 1, t0, t1); electron(x, y, a + .08, p2, -1, t0, t1);
@@ -145,32 +147,33 @@
     if (amplio) {
       par(W * .83, H * .42, .45, 70, 80, .4, .95, 110);
       // un pion se detiene y decae en un muon; este, en un positrón
-      var pi = mas(curva({ x: W * .12, y: H * 1.02, a: -.75, p: 430 * e, q: 1, pierde: .5, max: 240 * e }), .2, .42, 1.3, 1.5);
-      var mu = mas(curva({ x: pi[pi.length - 1][0], y: pi[pi.length - 1][1], a: pi.a - 1.1, p: 130 * e, q: 1, pierde: .9, max: 56 * e }), .42, .5, 1.3, 1.6);
+      var pi = mas(curva({ x: W * .12, y: H * 1.02, a: -.75, p: 430 * e, q: 1, pierde: .5, max: 240 * e }), .2, .42, 1.3, 1.5, TINTE.pion);
+      var mu = mas(curva({ x: pi[pi.length - 1][0], y: pi[pi.length - 1][1], a: pi.a - 1.1, p: 130 * e, q: 1, pierde: .9, max: 56 * e }), .42, .5, 1.3, 1.6, TINTE.muon);
       electron(mu[mu.length - 1][0], mu[mu.length - 1][1], mu.a + 2.2, 88, 1, .5, .95);
       G.pi = pi[Math.round(pi.length * .45)]; G.mu = mu[mu.length >> 1];
     }
     // partículas alfa del radón del aire: cortas, gruesas y en cualquier dirección
     var A = amplio ? [[.37, .74, .5], [.435, .2, 2.5], [.68, .86, -.4], [.725, .22, 1.2], [.25, .2, -.7], [.96, .8, 2.2]] : [[.16, .8, -.5], [.86, .16, .9]];
-    A.forEach(function (a, i) { mas(curva({ x: W * a[0], y: H * a[1], a: a[2], p: 900, q: 1, pierde: .1, max: (46 + r() * 16) * e }), .1 + i * .1, .16 + i * .1, 2.1, 5); });
+    A.forEach(function (a, i) { mas(curva({ x: W * a[0], y: H * a[1], a: a[2], p: 900, q: 1, pierde: .1, max: (46 + r() * 16) * e }), .1 + i * .1, .16 + i * .1, 2.1, 5, TINTE.alfa); });
     G.alfa = [W * A[0][0], H * A[0][1]];
     // electrones sueltos, de muy baja energía: se enredan y se apagan
     for (i = 0; i < 7 * W / 1400; i++) {
       var p = [], u = r() * W, v = r() * H, g = r() * TAU, L = 70 + r() * 90;
       for (var j = 0; j < L; j++) { p.push([u, v]); g += normal(r) * .13 + .03; u += Math.cos(g); v += Math.sin(g); }
-      mas(p, r() * .6, .7 + r() * .3, 1, .4);
+      mas(p, r() * .6, .7 + r() * .3, 1, .4, TINTE.menos);
     }
     G.T = T; G.R = R; G.n = n; G.r = r; G.fondo = f.c; G.nitida = hoja(W, H, d); G.halo = hoja(W, H, .2);
-    G.nitida.g.fillStyle = '#E9F6F8'; G.halo.g.strokeStyle = '#8FD3DF';
+    G.nitida.g.fillStyle = '#E9F6F8';
     // niebla fina: gotas sueltas, más abajo que arriba
     for (i = 0; i < W * H / 90; i++) { G.nitida.g.globalAlpha = .03 + r() * .1; G.nitida.g.fillRect(r() * W, H * Math.sqrt(r()), .9, .9); }
   }
   D.niebla = function (g, W, H, t, G, d) {
     var clave = W + 'x' + H + 'x' + d;
-    if (G.k !== clave) { prepararNiebla(W, H, G, d); G.k = clave; }
+    if (G.k !== clave || G.otra) { prepararNiebla(W, H, G, d); G.k = clave; G.otra = false; }
     var r = G.r, n = G.n, c = G.nitida.g, h = G.halo.g, e = H / 420;
     G.T.forEach(function (q) {
       var L = q.p.length, N = Math.floor(L * tramo(t, q.a, q.b));
+      c.fillStyle = q.c[0]; h.strokeStyle = q.c[1];
       for (; q.i < N; q.i++) {
         var i = q.i, P = q.p[i], s = i + q.f * 99, cabo = Math.min(1, i / 6, (L - i) / 14);
         // el gas arrastra la estela: ondulación lenta y tramos más o menos densos
@@ -192,9 +195,9 @@
     var v = g.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, W * .62); v.addColorStop(0, 'rgba(4,6,10,0)'); v.addColorStop(1, 'rgba(4,6,10,.72)');
     g.fillStyle = v; g.fillRect(0, 0, W, H);
     g.setLineDash([2, 8]); G.R.forEach(function (x) { linea(g, recta(x[0], x[1]), tramo(t, x[2], x[3]), C.boson, 1.6, .85); }); g.setLineDash([]);
-    var s = tramo(t, .6, .8), K = C.tinta;
-    simbolo(g, 'γ', G.vx - 120 * e, G.vy - 18 * e, s, C.boson, 22); simbolo(g, 'e^+', G.vx + 130 * e, G.vy - 172 * e, s, K, 22); simbolo(g, 'e^−', G.vx + 122 * e, G.vy + 158 * e, s, K, 22);
-    if (G.pi) { simbolo(g, 'π^+', G.pi[0] + 24, G.pi[1] + 14, s, K, 20); simbolo(g, 'μ^+', G.mu[0] - 4, G.mu[1] + 26, s, K, 20); simbolo(g, 'α', G.alfa[0] - 14, G.alfa[1] - 8, s, K, 22); }
+    var s = tramo(t, .6, .8);
+    simbolo(g, 'γ', G.vx - 120 * e, G.vy - 18 * e, s, C.boson, 22); simbolo(g, 'e^+', G.vx + 130 * e, G.vy - 172 * e, s, '#FF9DBE', 22); simbolo(g, 'e^−', G.vx + 122 * e, G.vy + 158 * e, s, '#86DAF3', 22);
+    if (G.pi) { simbolo(g, 'π^+', G.pi[0] + 24, G.pi[1] + 14, s, '#FFA485', 20); simbolo(g, 'μ^+', G.mu[0] - 4, G.mu[1] + 26, s, '#ABE39D', 20); simbolo(g, 'α', G.alfa[0] - 14, G.alfa[1] - 8, s, '#C3AEFA', 22); }
   };
 
   // ---------- cámara de burbujas ----------
@@ -318,6 +321,7 @@
     if (G.k !== clave) {
       G.k = clave; G.q = simular(W, Y0); G.hechos = []; G.linea = hoja(W, H, d); G.brillo = hoja(W, H, .2);
     }
+    if (G.otra) { G.otra = false; G.hechos = []; [G.linea, G.brillo].forEach(function (h) { h.g.clearRect(0, 0, W, H); }); }
     var q = G.q, r = azar(5), n = ruido(azar(8)), yh = Y0 - H * .07;
     // cielo, estrellas, montañas y suelo
     f = g.createLinearGradient(0, 0, 0, yh); f.addColorStop(0, '#05070D'); f.addColorStop(.6, '#0A1322'); f.addColorStop(1, '#1B3346');
@@ -374,7 +378,8 @@
   // ---------- ondas gravitacionales ----------
   D.ondas = function (g, W, H, t) {
     var ancho = W > 800, L = Math.min(1180, W) - (ancho ? 64 : 32), x0 = (W - L) / 2, cx = ancho ? x0 + L * .24 : W / 2, cy = ancho ? H * .46 : H * .3, R = ancho ? Math.min(L * .26, H * .78) : Math.min(W * .48, H * .5);
-    var fase = -5 + 5 * t, A = .062 * R, i, j, f, p;
+    // los agujeros negros se acercan y aceleran hasta fundirse (t = .84), a la vez que el pico de la señal
+    var falta = Math.max(0, 1 - t / .84), fase = -13 * Math.pow(falta, .625) + 3 * Math.max(0, t - .84), A = .062 * R, i, j, f, p;
     // espiral de ondas vista en perspectiva: la amplitud baja con la distancia
     function en(r, f) {
       var z = A * Math.cos(2 * f + 13 * r / R - fase * 2.2) * Math.min(1, Math.pow(r / R * 4, 2)) / Math.sqrt(.25 + 3 * r / R) * (1 - Math.pow(r / R, 6));
@@ -388,8 +393,9 @@
       for (p = [], f = j / 48 * TAU, i = 6; i <= 68; i++) p.push(en(R * i / 68, f));
       linea(g, p, tramo(t, .1, .6), C.lepton, .8, .22);
     }
-    [0, Math.PI].forEach(function (o) {
-      var a = fase * 1.1 + o + .4, x = cx + R * .085 * Math.cos(a), y = cy + R * .085 * Math.sin(a) * .54 - R * .02, m = R * .05;
+    var sep = R * .13 * Math.pow(falta, .25);
+    (falta ? [0, Math.PI] : [0]).forEach(function (o) {
+      var a = fase * 1.1 + o + .4, x = cx + sep * Math.cos(a), y = cy + sep * Math.sin(a) * .54 - R * .02, m = R * (falta ? .05 : .068);
       punto(g, x, y, m, '#07080D'); g.strokeStyle = C.boson; g.lineWidth = 1.8; g.beginPath(); g.arc(x, y, m, 0, TAU); g.stroke();
     });
     // señal real
@@ -533,26 +539,53 @@
   };
 
   // ---------- montaje ----------
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  lienzos = lienzos.map(function (c) { return { c: c, t: 0, guarda: {} }; });
+  // Ciclo: se dibuja, espera y vuelve a empezar con un fundido. Solo avanzan las láminas a la vista.
+  // Con movimiento reducido salen terminadas y quietas hasta que se pulse «Reanudar».
+  var ESPERA = 3500, FUNDIDO = 700, pausa = window.matchMedia('(prefers-reduced-motion: reduce)').matches, cuadro = 0, antes = 0;
+  lienzos = lienzos.map(function (c) { return { c: c, t: pausa ? 1 : 0, guarda: {}, dura: c.hasAttribute('data-franja') ? 3600 : 2000, reloj: pausa ? 1e4 : 0, foto: null, visto: false, ojo: false }; });
   function pintar(x) {
     var c = x.c, d = Math.min(window.devicePixelRatio || 1, 2), W = c.clientWidth, H = c.clientHeight, g = c.getContext('2d');
     if (!W || !H) return;
-    if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
+    if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); x.foto = null; }
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
     C = c.hasAttribute('data-noche') ? NOCHE : DIA; D[c.dataset.lamina](g, W, H, x.t, x.guarda, d);
+    if (x.foto && x.reloj < FUNDIDO) { g.globalAlpha = 1 - x.reloj / FUNDIDO; g.drawImage(x.foto, 0, 0, W, H); g.globalAlpha = 1; } else x.foto = null;
   }
-  function animar(x) {
-    var t0 = performance.now(), dura = x.c.hasAttribute('data-franja') ? 3600 : 2000;
-    (function paso(a) { x.t = Math.max(.001, Math.min(1, (a - t0) / dura)); pintar(x); if (x.t < 1) requestAnimationFrame(paso); })(t0);
+  function repetir(x) {
+    var f = document.createElement('canvas');
+    f.width = x.c.width; f.height = x.c.height; f.getContext('2d').drawImage(x.c, 0, 0);
+    x.foto = f; x.reloj = 0; x.guarda.otra = true;
+  }
+  function paso(ahora) {
+    cuadro = 0;
+    var dt = Math.min(50, ahora - antes); antes = ahora;
+    lienzos.forEach(function (x) {
+      if (!x.visto || !x.ojo) return;
+      x.reloj += dt;
+      if (x.reloj >= x.dura + ESPERA) repetir(x);
+      var t = Math.max(.001, Math.min(1, x.reloj / x.dura));
+      if (t === 1 && x.t === 1) return;
+      x.t = t; pintar(x);
+    });
+    seguir();
+  }
+  function seguir() {
+    if (cuadro || pausa || !lienzos.some(function (x) { return x.visto && x.ojo; })) return;
+    if (performance.now() - antes > 100) antes = performance.now();
+    cuadro = requestAnimationFrame(paso);
   }
   function de(c) { return lienzos.filter(function (x) { return x.c === c; })[0]; }
+  function repintar(x) { if (x.t) pintar(x); }
   leerColores(); document.documentElement.classList.add('con-laminas');
+  if (pausa) lienzos.forEach(pintar);
+  // empieza cuando se ve al menos el 30 % y sigue mientras quede algo a la vista
   var ojo = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { ojo.unobserve(e.target); animar(de(e.target)); } });
-  }, { threshold: .3 });
-  var talla = new ResizeObserver(function (es) { es.forEach(function (e) { var x = de(e.target); if (x.t === 1) pintar(x); }); });
-  lienzos.forEach(function (x) { if (quieto) { x.t = 1; pintar(x); } else ojo.observe(x.c); talla.observe(x.c); });
-  new MutationObserver(function () { leerColores(); lienzos.forEach(function (x) { if (x.t === 1) pintar(x); }); })
+    es.forEach(function (e) { var x = de(e.target); x.ojo = e.isIntersecting; if (e.intersectionRatio >= .3) x.visto = true; });
+    seguir();
+  }, { threshold: [0, .3] });
+  var talla = new ResizeObserver(function (es) { es.forEach(function (e) { repintar(de(e.target)); }); });
+  lienzos.forEach(function (x) { ojo.observe(x.c); talla.observe(x.c); });
+  document.addEventListener('pausa', function (e) { pausa = e.detail; seguir(); });
+  new MutationObserver(function () { leerColores(); lienzos.forEach(function (x) { x.foto = null; repintar(x); }); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();

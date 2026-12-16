@@ -2,9 +2,7 @@
 // gráfica que compara su oscilación.
 // Cada malla es un corte 2D del espacio con un campo libre encima (aproximación escalar):
 //   vacío      suma de modos con ω² = k² + m² y amplitud ∝ 1/√(2ω);
-//   partícula  paquete de ondas que viaja a v = k/ω, con fase que gira a m²/ω;
-//   fermiones  dos cuantos no ocupan el mismo estado: cada uno tiene el suyo y rebotan entre sí;
-//   bosones    comparten estado: los cuantos se suman en el mismo paquete.
+//   partícula  un cuanto: paquete de ondas que viaja a v = k/ω, con fase que gira a m²/ω.
 // La masa entra en escala logarítmica: de un neutrino a un top hay unos 12 órdenes de magnitud.
 (function () {
   'use strict';
@@ -16,10 +14,10 @@
 
   var N = 110, LADO = 3.4, MAX = 4, MODOS = 9;
   var VS = 'attribute vec2 a;uniform mat4 M;uniform float t,m,y,kind;uniform vec3 K[' + MODOS + '];' +
-    'uniform vec4 P[4];uniform vec4 Q[4];varying float h,r,d;' +
+    'uniform vec4 P;uniform vec2 Q;varying float h,r,d;' +
     'void main(){vec2 p=a*' + LADO.toFixed(2) + ';h=0.;' +
     'for(int i=0;i<' + MODOS + ';i++){float w=sqrt(dot(K[i].xy,K[i].xy)+m*m);h+=.13/sqrt(2.*w)*cos(dot(K[i].xy,p)-w*t+K[i].z);}' +
-    'for(int i=0;i<4;i++){vec2 q=p-P[i].xy;h+=Q[i].y*exp(-dot(q,q)/.5)*cos(dot(P[i].zw,q)+Q[i].x);}' +
+    'vec2 q=p-P.xy;h+=Q.y*exp(-dot(q,q)/.5)*cos(dot(P.zw,q)+Q.x);' +
     'r=length(a);vec4 c=M*vec4(p.x,y+h,p.y,1.);d=c.w;gl_Position=c;}';
   var FS = 'precision mediump float;uniform vec3 base,brillo;uniform float alfa,cara;varying float h,r,d;' +
     'void main(){float e=clamp(abs(h)*2.4,0.,1.);float borde=1.-smoothstep(.62,1.,r);' +
@@ -63,33 +61,16 @@
       var ang = (q * 2.399 + idx * .7), k = 1.6 + (q * .618 % 1) * 5;      // semilla fija: siempre igual
       modos.push(k * Math.cos(ang), k * Math.sin(ang), q * 1.7 + idx);
     }
+    var dir = .6 + idx * 2.4;                                              // cada partícula parte de un sitio distinto
     return { m: mev > 0 ? .4 + (Math.log(mev) / Math.LN10 + 7) / 12.3 * 4.4 : 0,
-             boson: b.dataset.tipo === 'boson', familia: b.dataset.familia, modos: new Float32Array(modos), cuantos: [] };
+             familia: b.dataset.familia, modos: new Float32Array(modos),
+             q: { x: -Math.cos(dir), z: -Math.sin(dir), kx: 4.2 * Math.cos(dir + .5), kz: 4.2 * Math.sin(dir + .5), f: 0 } };
   });
-  function crear(c, vivo) {
-    if (c.cuantos.length >= MAX) c.cuantos = [];
-    var q = c.cuantos[0];
-    if (c.boson && q) { c.cuantos.push({ x: q.x, z: q.z, kx: q.kx, kz: q.kz, f: q.f, a: vivo ? 0 : 1 }); return; }
-    var l = c.cuantos.length, ang = .6 + l * 1.75, R = [.9, 1.25, 1.1, 1.3][l];
-    c.cuantos.push({ x: -R * Math.cos(ang), z: -R * Math.sin(ang), kx: 4.2 * Math.cos(ang + .5), kz: 4.2 * Math.sin(ang + .5), f: 0, a: vivo ? 0 : 1 });
-  }
-  campos.forEach(function (c) { crear(c); crear(c); });
-
   function mover(c, dt) {
-    c.cuantos.forEach(function (q) {
-      var w = Math.sqrt(q.kx * q.kx + q.kz * q.kz + c.m * c.m), L = 1.75;
-      q.x += q.kx / w * dt; q.z += q.kz / w * dt; q.f -= c.m * c.m / w * dt;
-      if (q.x * q.kx > 0 && Math.abs(q.x) > L) q.kx *= -1;
-      if (q.z * q.kz > 0 && Math.abs(q.z) > L) q.kz *= -1;
-      q.a += (1 - q.a) * Math.min(1, dt * 3);
-    });
-    if (c.boson) return;
-    for (var i = 0; i < c.cuantos.length; i++) for (var j = 0; j < i; j++) {
-      var p = c.cuantos[i], q = c.cuantos[j], dx = p.x - q.x, dz = p.z - q.z;
-      if (dx * dx + dz * dz < 1.2 && dx * (p.kx - q.kx) + dz * (p.kz - q.kz) < 0) {
-        var kx = p.kx, kz = p.kz; p.kx = q.kx; p.kz = q.kz; q.kx = kx; q.kz = kz;
-      }
-    }
+    var q = c.q, w = Math.sqrt(q.kx * q.kx + q.kz * q.kz + c.m * c.m), L = 1.75;
+    q.x += q.kx / w * dt; q.z += q.kz / w * dt; q.f -= c.m * c.m / w * dt;
+    if (q.x * q.kx > 0 && Math.abs(q.x) > L) q.kx *= -1;
+    if (q.z * q.kz > 0 && Math.abs(q.z) > L) q.kz *= -1;
   }
 
   // Colores desde el CSS, para que el tema claro y el oscuro manden.
@@ -125,10 +106,8 @@
     return M;
   }
   function malla(c, M, y, alfa) {
-    var P = new Float32Array(16), Q = new Float32Array(16);
-    c.cuantos.forEach(function (q, k) { P.set([q.x, q.z, q.kx, q.kz], k * 4); Q.set([q.f, (c.boson ? .3 : .42) * q.a], k * 4); });
     gl.uniformMatrix4fv(U.M, false, M); gl.uniform1f(U.m, c.m); gl.uniform1f(U.y, y);
-    gl.uniform3fv(U.K, c.modos); gl.uniform4fv(U.P, P); gl.uniform4fv(U.Q, Q);
+    gl.uniform3fv(U.K, c.modos); gl.uniform4f(U.P, c.q.x, c.q.z, c.q.kx, c.q.kz); gl.uniform2f(U.Q, c.q.f, .42);
     gl.uniform3fv(U.base, colores[c.familia]); gl.uniform1f(U.alfa, alfa);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     // Las caras dan el brillo de las crestas y, a la vez, la profundidad que oculta las líneas de atrás.
@@ -183,22 +162,15 @@
     });
   }
   function nodo(etiqueta, clase, contenido) { var e = document.createElement(etiqueta); if (clase) e.className = clase; if (contenido) e.textContent = contenido; return e; }
-  function cuantosDe(i) { var n = campos[i].cuantos.length; return n + ' ' + (n === 1 ? filas.dataset.uno : filas.dataset.varios); }
   function rotular() {
     botones.forEach(function (b, i) { b.setAttribute('aria-pressed', String(elegidos.indexOf(i) >= 0)); });
     filas.textContent = ''; trazos = [];
     ordenar().forEach(function (i) {
-      var b = botones[i], li = nodo('li', 'fila'), s = nodo('span', 'fila__s'), q = nodo('div', 'fila__q'), n = nodo('p'), l = nodo('canvas'), mas = nodo('button', 'btn', cuantosDe(i) + ' +');
+      var b = botones[i], li = nodo('li', 'fila'), s = nodo('span', 'fila__s'), q = nodo('div', 'fila__q'), n = nodo('p'), l = nodo('canvas');
       li.dataset.familia = b.dataset.familia; s.innerHTML = b.innerHTML; s.setAttribute('aria-hidden', 'true');
       n.append(nodo('b', '', b.dataset.nombre)); q.append(n, nodo('p', 'fila__d', b.dataset.detalle));
       l.setAttribute('role', 'img'); l.setAttribute('aria-label', filas.dataset.grafica + ': ' + b.dataset.nombre);
-      mas.type = 'button'; mas.setAttribute('aria-label', filas.dataset.crear + ': ' + b.dataset.nombre + ', ' + cuantosDe(i));
-      mas.title = filas.dataset[campos[i].boson ? 'boson' : 'fermion'];
-      mas.addEventListener('click', function () {
-        crear(campos[i], !pausa); mas.textContent = cuantosDe(i) + ' +';
-        mas.setAttribute('aria-label', filas.dataset.crear + ': ' + b.dataset.nombre + ', ' + cuantosDe(i)); refrescar();
-      });
-      li.append(s, q, l, mas); filas.append(li);
+      li.append(s, q, l); filas.append(li);
       trazos.push({ i: i, lienzo: l, g: l.getContext('2d'), color: color('--c-' + b.dataset.familia), tenue: color('--regla') });
     });
   }
@@ -227,7 +199,8 @@
   function rotularPausa() {
     btnPausa.textContent = btnPausa.dataset[pausa ? 'mover' : 'parar'];
   }
-  btnPausa.addEventListener('click', function () { pausa = !pausa; antes = performance.now(); rotularPausa(); refrescar(); });
+  btnPausa.addEventListener('click', function () { pausa = !pausa; antes = performance.now(); rotularPausa(); refrescar();
+    document.dispatchEvent(new CustomEvent('pausa', { detail: pausa })); });   // las láminas también se detienen
   window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') giroMeta = (e.clientX / window.innerWidth - .5) * .5; }, { passive: true });
   new IntersectionObserver(function (es) { visible = es[0].isIntersecting; antes = performance.now(); seguir(); }).observe(zona);
   document.addEventListener('visibilitychange', function () { antes = performance.now(); seguir(); });

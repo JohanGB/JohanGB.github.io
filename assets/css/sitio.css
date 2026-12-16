@@ -1,6 +1,6 @@
 /* Campos cuánticos · sistema del sitio
-   La portada es una pila de campos en movimiento; el resto lleva láminas de física que se dibujan
-   una vez y se quedan quietas, junto al texto y nunca detrás.
+   La portada es una pila de campos en movimiento; el resto lleva láminas de física animadas que se
+   repiten mientras están a la vista, junto al texto y nunca detrás.
    Tres familias, tres colores: quarks (coral), leptones (hielo) y bosones (oro). El hielo marca
    además las notas al margen, que siguen siempre visibles junto a cada cifra. */
 :root {
@@ -118,21 +118,19 @@ p { text-wrap: pretty; }
 .campo__guia p { margin: 0; color: var(--grafito); font-size: var(--t-1); }
 .campo__guia .btn { flex: none; padding: 0 var(--s4); background: color-mix(in srgb, var(--papel) 72%, transparent); }
 .filas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--regla-fuerte); }
-.fila { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 var(--s3); align-items: center; padding: var(--s1) 0; border-bottom: 1px solid var(--regla); }
+.fila { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 var(--s3); align-items: center; padding: var(--s1) 0; border-bottom: 1px solid var(--regla); }
 .fila__s { font: italic 400 26px/1 var(--f-mate); color: var(--c); text-align: center; }
 .fila__s sub { font-size: .6em; line-height: 0; }
 .fila p { margin: 0; line-height: 1.35; font-size: var(--t-1); }
 .fila b { font-weight: 600; }
 .fila .fila__d { color: var(--grafito); font-size: var(--t-0); font-variant-numeric: tabular-nums; }
 .fila canvas { grid-column: 1 / -1; width: 100%; height: 44px; display: block; }
-.fila .btn { grid-column: 3; grid-row: 1; white-space: nowrap; padding: 0 var(--s3); font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--papel) 72%, transparent); }
 .campo__pie { margin: var(--s4) 0 0; font-size: var(--t-0); line-height: 1.5; color: var(--lapiz); max-width: 100ch; }
 @media (min-width: 900px) {
   .campo__texto { width: min(44%, 33rem); }
   .campo__panel { margin-top: var(--s6); }
-  .fila { grid-template-columns: 44px 17rem minmax(0, 1fr) auto; }
+  .fila { grid-template-columns: 44px 17rem minmax(0, 1fr); }
   .fila canvas { grid-column: auto; }
-  .fila .btn { grid-column: 4; }
 }
 @media (max-width: 899px) {
   .con-campos .campo__panel { margin-top: min(100vw, 520px); }

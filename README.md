@@ -28,8 +28,9 @@ Tipografías IBM Plex Sans (títulos y texto) y Newsreader (notas).
 
 La portada muestra en 3D hasta cuatro campos cuánticos a la vez y compara cómo oscilan (modelo escalar
 simplificado, ω² = k² + m²). El resto de la página lleva láminas de física dibujadas en canvas, sin
-librerías: quarks y hadrones en coral, leptones en azul, bosones en dorado. Se dibujan una vez al entrar
-en pantalla, siempre iguales (semilla fija), y respetan la opción de reducir el movimiento. Sin JavaScript,
+librerías: quarks y hadrones en coral, leptones en azul, bosones en dorado. Se dibujan al entrar
+en pantalla y se repiten mientras estén a la vista, siempre iguales (semilla fija). El botón «Pausar» las
+detiene, y respetan la opción de reducir el movimiento. Sin JavaScript,
 el contenido se lee completo y las láminas no aparecen.
 
 ## Agregar un proyecto

@@ -29,11 +29,10 @@ const archivo = (l, slug) => (l === 'es' ? (slug ? `proyectos/${slug}.html` : 'i
 
 const L = {
   es: {
-    campo: { titulo: 'Campos del modelo estándar', fermion: 'Fermión', boson: 'Bosón', espin: 'espín', masa: 'masa', uno: 'cuanto', varios: 'cuantos',
-      cuentaF: 'Dos fermiones no caben en el mismo estado: cada cuanto ocupa el suyo', cuentaB: 'Los bosones comparten estado: los cuantos se suman en una misma onda',
+    campo: { titulo: 'Campos del modelo estándar', fermion: 'Fermión', boson: 'Bosón', espin: 'espín', masa: 'masa',
       ayuda: 'Elige hasta cuatro campos y compara cómo oscila la misma onda en cada uno: a mayor masa, más rápido.', grafica: 'Oscilación en el tiempo',
-      crear: 'Crear un cuanto', parar: 'Pausar', mover: 'Reanudar',
-      pie: 'Cada malla es un corte del espacio con un campo encima; una partícula es una ondulación que viaja por él. Los cuantos de un fermión ocupan estados distintos; los de un bosón se suman. Modelo escalar simplificado (ω² = k² + m²), con la masa en escala logarítmica.' },
+      parar: 'Pausar', mover: 'Reanudar',
+      pie: 'Cada malla es un corte del espacio con un campo encima; una partícula es una ondulación que viaja por él. Modelo escalar simplificado (ω² = k² + m²), con la masa en escala logarítmica.' },
     saltar: 'Saltar al contenido', nav: 'Navegación principal', proyectos: 'Proyectos', metodo: 'Cómo trabajo', investigacion: 'Investigación',
     experiencia: 'Experiencia', contacto: 'Contacto', idioma: 'Idioma', temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
     cv: 'Descargar CV', cvOtro: 'CV en inglés', escribir: 'Escribirme', pista: 'Cada cifra lleva una nota al margen con su fuente y su método. El número de color junto a la cifra lleva a su nota.',
@@ -50,11 +49,10 @@ const L = {
     linkedin: 'LinkedIn', github: 'GitHub', correo: 'Correo'
   },
   en: {
-    campo: { titulo: 'Standard Model fields', fermion: 'Fermion', boson: 'Boson', espin: 'spin', masa: 'mass', uno: 'quantum', varios: 'quanta',
-      cuentaF: 'Two fermions cannot share a state: each quantum takes its own', cuentaB: 'Bosons share a state: quanta add up into a single wave',
+    campo: { titulo: 'Standard Model fields', fermion: 'Fermion', boson: 'Boson', espin: 'spin', masa: 'mass',
       ayuda: 'Pick up to four fields and compare how the same wave oscillates in each: the greater the mass, the faster.', grafica: 'Oscillation over time',
-      crear: 'Create a quantum', parar: 'Pause', mover: 'Resume',
-      pie: 'Each mesh is a slice of space with one field on it; a particle is a ripple travelling through that field. Fermion quanta take different states; boson quanta add up. Simplified scalar model (ω² = k² + m²), with mass on a logarithmic scale.' },
+      parar: 'Pause', mover: 'Resume',
+      pie: 'Each mesh is a slice of space with one field on it; a particle is a ripple travelling through that field. Simplified scalar model (ω² = k² + m²), with mass on a logarithmic scale.' },
     saltar: 'Skip to content', nav: 'Main navigation', proyectos: 'Projects', metodo: 'How I work', investigacion: 'Research',
     experiencia: 'Experience', contacto: 'Contact', idioma: 'Language', temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
     cv: 'Download CV', cvOtro: 'CV in Spanish', escribir: 'Email me', pista: 'Every number carries a margin note with its source and method. The coloured number next to it jumps to the note.',
@@ -207,7 +205,7 @@ function panelCampos(l) {
 ${C.map(g => `          <div class="campo__grupo" data-familia="${g.id}"><p>${g.nombre[l]}</p><div>${g.campos.map(c => boton(g, c)).join('')}</div></div>`).join('\n')}
         </div>
         <div class="campo__guia"><p>${x.ayuda}</p><button type="button" class="btn" data-pausa data-parar="${x.parar}" data-mover="${x.mover}">${x.parar}</button></div>
-        <ul class="filas" data-filas data-uno="${x.uno}" data-varios="${x.varios}" data-crear="${x.crear}" data-grafica="${x.grafica}" data-fermion="${x.cuentaF}" data-boson="${x.cuentaB}"></ul>
+        <ul class="filas" data-filas data-grafica="${x.grafica}"></ul>
         <p class="campo__pie">${x.pie}</p>
       </div>`;
 }
