@@ -8,6 +8,8 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const leer = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
 const S = leer('datos/sitio.json');
 const P = leer('datos/proyectos.json').proyectos;
+const C = leer('datos/campos.json').grupos;
+const LAM = leer('datos/laminas.json');
 const IDIOMAS = ['es', 'en'];
 const HOY = new Date().toISOString().slice(0, 10);
 
@@ -27,9 +29,14 @@ const archivo = (l, slug) => (l === 'es' ? (slug ? `proyectos/${slug}.html` : 'i
 
 const L = {
   es: {
+    campo: { titulo: 'Campos del modelo estándar', fermion: 'Fermión', boson: 'Bosón', espin: 'espín', masa: 'masa', uno: 'cuanto', varios: 'cuantos',
+      cuentaF: 'Dos fermiones no caben en el mismo estado: cada cuanto ocupa el suyo', cuentaB: 'Los bosones comparten estado: los cuantos se suman en una misma onda',
+      ayuda: 'Elige hasta cuatro campos y compara cómo oscila la misma onda en cada uno: a mayor masa, más rápido.', grafica: 'Oscilación en el tiempo',
+      crear: 'Crear un cuanto', parar: 'Pausar', mover: 'Reanudar',
+      pie: 'Cada malla es un corte del espacio con un campo encima; una partícula es una ondulación que viaja por él. Los cuantos de un fermión ocupan estados distintos; los de un bosón se suman. Modelo escalar simplificado (ω² = k² + m²), con la masa en escala logarítmica.' },
     saltar: 'Saltar al contenido', nav: 'Navegación principal', proyectos: 'Proyectos', metodo: 'Cómo trabajo', investigacion: 'Investigación',
     experiencia: 'Experiencia', contacto: 'Contacto', idioma: 'Idioma', temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
-    cv: 'Descargar CV', cvOtro: 'CV en inglés', escribir: 'Escribirme', pista: 'Cada cifra lleva una nota al margen con su fuente y su método. El número azul junto a la cifra lleva a su nota.',
+    cv: 'Descargar CV', cvOtro: 'CV en inglés', escribir: 'Escribirme', pista: 'Cada cifra lleva una nota al margen con su fuente y su método. El número de color junto a la cifra lleva a su nota.',
     fuente: 'Fuente', metodoK: 'Método', verRepo: 'Ver en el repositorio', pruebas: 'pruebas en CI', pruebasLocal: 'pruebas locales', codigo: 'Código', demo: 'Página publicada',
     comoSeHizo: 'Cómo se hizo', proyectosNota: 'Cada proyecto responde una pregunta concreta. Su cifra principal lleva al margen la fuente y el método.',
     metodoNota: 'Los mismos cuatro pasos en cada proyecto, para que cualquiera pueda repetir el resultado.', ejemplo: 'Dónde se ve',
@@ -43,9 +50,14 @@ const L = {
     linkedin: 'LinkedIn', github: 'GitHub', correo: 'Correo'
   },
   en: {
+    campo: { titulo: 'Standard Model fields', fermion: 'Fermion', boson: 'Boson', espin: 'spin', masa: 'mass', uno: 'quantum', varios: 'quanta',
+      cuentaF: 'Two fermions cannot share a state: each quantum takes its own', cuentaB: 'Bosons share a state: quanta add up into a single wave',
+      ayuda: 'Pick up to four fields and compare how the same wave oscillates in each: the greater the mass, the faster.', grafica: 'Oscillation over time',
+      crear: 'Create a quantum', parar: 'Pause', mover: 'Resume',
+      pie: 'Each mesh is a slice of space with one field on it; a particle is a ripple travelling through that field. Fermion quanta take different states; boson quanta add up. Simplified scalar model (ω² = k² + m²), with mass on a logarithmic scale.' },
     saltar: 'Skip to content', nav: 'Main navigation', proyectos: 'Projects', metodo: 'How I work', investigacion: 'Research',
     experiencia: 'Experience', contacto: 'Contact', idioma: 'Language', temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
-    cv: 'Download CV', cvOtro: 'CV in Spanish', escribir: 'Email me', pista: 'Every number carries a margin note with its source and method. The blue number next to it jumps to the note.',
+    cv: 'Download CV', cvOtro: 'CV in Spanish', escribir: 'Email me', pista: 'Every number carries a margin note with its source and method. The coloured number next to it jumps to the note.',
     fuente: 'Source', metodoK: 'Method', verRepo: 'See it in the repository', pruebas: 'tests passing in CI', pruebasLocal: 'tests passing locally', codigo: 'Code', demo: 'Published page (Spanish)',
     comoSeHizo: 'How it was built', proyectosNota: 'Each project answers one concrete question. Its main number carries its source and method in the margin.',
     metodoNota: 'The same four steps in every project, so anyone can reproduce the result.', ejemplo: 'Where to see it',
@@ -114,16 +126,14 @@ ${alt}
 <meta name="twitter:title" content="${esc(titulo)}">
 <meta name="twitter:description" content="${esc(descripcion)}">
 <meta name="twitter:image" content="${og}">
-<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#07080D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/ibmplexsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fuentes.css">
 <link rel="stylesheet" href="/assets/css/sitio.css">
-<script>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 ${persona}
 </head>
 <body>
@@ -147,14 +157,15 @@ function barra(l, slug, anclasAbsolutas = false) {
 </header>`;
 }
 
-function pie(l) {
-  return `<footer class="pie">
+function pie(l, conCampo = false) {
+  return `${conCampo ? franja(l, 'otono') : ''}<footer class="pie">
   <div class="contenedor">
     <p>${esc(S.ia[l])}</p>
-    <p>© ${new Date().getFullYear()} ${esc(S.nombre)} · <a href="${S.contacto.github}/JohanGB.github.io">${l === 'es' ? 'Código de este sitio' : 'Source of this site'}</a></p>
+    <p>© ${new Date().getFullYear()} ${esc(S.nombre)} · <a href="${S.contacto.github}/JohanGB.github.io">${l === 'es' ? 'Código de este sitio' : 'Source of this site'}</a></p>${conCampo ? `
+    <p class="pie__creditos">${LAM.creditos[l]}</p>` : ''}
   </div>
 </footer>
-<script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/sitio.js" defer></script>${conCampo ? '\n<script src="/assets/js/campo.js" defer></script>\n<script src="/assets/js/datos-laminas.js" defer></script>\n<script src="/assets/js/laminas.js" defer></script>' : ''}
 </body>
 </html>
 `;
@@ -169,9 +180,36 @@ function obra(p, l) {
     <p class="obra__pregunta">${esc(t(p.pregunta, l))}</p>
     <div class="obra__resultado">${figura}<p>${esc(t(p.metrica.etiqueta, l))}</p></div>
     <p class="obra__pie"><a href="${det}">${L[l].comoSeHizo}</a>${p.enlaces?.codigo ? `<a href="${p.enlaces.codigo}">${L[l].codigo}</a>` : ''}${p.enlaces?.demo ? `<a href="${p.enlaces.demo}">${L[l].demo}</a>` : ''}<span><span class="num">${esc(t(p.pruebas, l))}</span> ${etqPruebas(p, l)}</span></p>
-  </div>
+  </div>${lamina(LAM.proyectos[p.slug], l)}
   ${nota}
 </li>`;
+}
+
+// Láminas de física (assets/js/laminas.js): junto a cada proyecto o en franja entre secciones.
+const lamina = (x, l) => (x ? `
+  <figure class="lamina"><canvas data-lamina="${x.id}" aria-hidden="true"></canvas><figcaption><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}</figcaption></figure>` : '');
+const franja = (l, id) => {
+  const x = LAM.franjas[id];
+  return `  <figure class="franja${x.noche ? ' franja--noche' : ''}${x.alta ? ' franja--alta' : ''}"><canvas data-lamina="${id}" data-franja${x.noche ? ' data-noche' : ''} aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}</p></figcaption></figure>
+`;
+};
+
+// Selector de los 17 campos del modelo estándar (solo se muestra si assets/js/campo.js arranca).
+function panelCampos(l) {
+  const x = L[l].campo;
+  const num = s => (l === 'es' ? s : s.replace(',', '.'));
+  const boton = (g, c) => {
+    const detalle = `${x[g.tipo]} · ${x.espin} ${c.espin ?? g.espin} · ${x.masa} ${num(c.masa)}`;
+    return `<button type="button" class="campo__b" data-familia="${g.id}" data-tipo="${g.tipo}" data-m="${c.m}" data-nombre="${esc(c.nombre[l])}" data-detalle="${esc(detalle)}" aria-label="${esc(c.nombre[l])}" aria-pressed="false"${c.inicial ? ' data-inicial' : ''}>${c.s}${c.sub ? `<sub>${c.sub}</sub>` : ''}</button>`;
+  };
+  return `      <div class="campo__panel" role="group" aria-label="${x.titulo}">
+        <div class="campo__grupos">
+${C.map(g => `          <div class="campo__grupo" data-familia="${g.id}"><p>${g.nombre[l]}</p><div>${g.campos.map(c => boton(g, c)).join('')}</div></div>`).join('\n')}
+        </div>
+        <div class="campo__guia"><p>${x.ayuda}</p><button type="button" class="btn" data-pausa data-parar="${x.parar}" data-mover="${x.mover}">${x.parar}</button></div>
+        <ul class="filas" data-filas data-uno="${x.uno}" data-varios="${x.varios}" data-crear="${x.crear}" data-grafica="${x.grafica}" data-fermion="${x.cuentaF}" data-boson="${x.cuentaB}"></ul>
+        <p class="campo__pie">${x.pie}</p>
+      </div>`;
 }
 
 // ---------- páginas ----------
@@ -181,9 +219,10 @@ function inicio(l) {
   let h = cabeza(l, { titulo: S.titulo[l], descripcion: S.descripcion[l] }) + barra(l);
   h += `
 <main id="contenido">
-  <section class="portada" aria-labelledby="titular">
-    <div class="contenedor pliego">
-      <div class="pliego__texto">
+  <section class="campo" aria-labelledby="titular" data-campo>
+    <canvas class="lienzo" aria-hidden="true"></canvas>
+    <div class="contenedor campo__in">
+      <div class="campo__texto">
         <p class="portada__nombre"><b>${esc(S.nombre)}</b>. ${esc(S.rol[l])}</p>
         <h1 class="portada__titular" id="titular">${esc(S.titular[l])}</h1>
         <p class="portada__cuerpo">${esc(S.cuerpo[l])}</p>
@@ -193,21 +232,21 @@ function inicio(l) {
           <a class="btn" href="${S.contacto.linkedin}">${L[l].linkedin}</a>
         </div>
       </div>
-      <p class="nota nota--clave">${L[l].pista}</p>
+${panelCampos(l)}
     </div>
   </section>
 
-  <section class="seccion" id="proyectos" aria-labelledby="t-proyectos">
+${franja(l, 'niebla')}  <section class="seccion" id="proyectos" aria-labelledby="t-proyectos">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-proyectos">${L[l].proyectos}</h2>
-      <p class="seccion__nota">${L[l].proyectosNota}</p>
+      <p class="seccion__nota">${L[l].pista}</p>
       <ol class="indice">
 ${P.map(p => obra(p, l)).join('\n')}
       </ol>
     </div>
   </section>
 
-  <section class="seccion" id="metodo" aria-labelledby="t-metodo">
+${franja(l, 'higgs')}  <section class="seccion" id="metodo" aria-labelledby="t-metodo">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-metodo">${L[l].metodo}</h2><p class="seccion__nota">${L[l].metodoNota}</p>
       <ol class="pasos">
@@ -216,16 +255,16 @@ ${S.metodo.map(m => `        <li class="paso"><h3>${esc(m.titulo[l])}</h3><p>${e
     </div>
   </section>
 
-  <section class="seccion" id="investigacion" aria-labelledby="t-inv">
+${franja(l, 'ondas')}  <section class="seccion" id="investigacion" aria-labelledby="t-inv">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-inv">${L[l].investigacion}</h2><p class="seccion__nota">${L[l].investigacionNota}</p>
       <div class="investigacion">
-${S.investigacion.map(r => `        <article class="estudio${r.imagen ? ' estudio--imagen' : ''}">
+${S.investigacion.map((r, i) => `        <article class="estudio${r.imagen ? ' estudio--imagen' : ''}">
           <div>
             <h3>${esc(r.titulo[l])}</h3>
             <p class="estudio__lugar">${esc(r.lugar[l])}</p>
             <ul class="lista">${r.puntos[l].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-            ${r.enlace ? `<p class="enlace-suelto"><a href="${r.enlace}">${L[l].verCodigo}</a></p>` : ''}
+            ${r.enlace ? `<p class="enlace-suelto"><a href="${r.enlace}">${L[l].verCodigo}</a></p>` : ''}${i ? '' : lamina(LAM.secciones.tesis, l)}
           </div>
           ${r.imagen ? `<figure class="figura"><img src="${r.imagen.src}" width="${r.imagen.ancho}" height="${r.imagen.alto}" alt="${esc(r.imagen.alt[l])}" loading="lazy" decoding="async"><figcaption>${esc(r.imagen.pie[l])}</figcaption></figure>` : ''}
         </article>`).join('\n')}
@@ -233,20 +272,20 @@ ${S.investigacion.map(r => `        <article class="estudio${r.imagen ? ' estudi
     </div>
   </section>
 
-  <section class="seccion" id="experiencia" aria-labelledby="t-exp">
+${franja(l, 'cascada')}  <section class="seccion" id="experiencia" aria-labelledby="t-exp">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-exp">${L[l].experiencia}</h2><p class="seccion__nota">${L[l].experienciaNota}</p>
       <ol class="trayectoria">
 ${S.experiencia.map(e => `        <li class="cargo"><div class="cargo__fechas num">${esc(e.fechas[l])}</div><div><h3>${esc(e.cargo[l])}</h3><p class="cargo__lugar">${esc(e.lugar)}</p><ul class="lista">${e.puntos[l].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></li>`).join('\n')}
       </ol>
-      <div class="extra">
+      <div class="extra"><div>
         <p><strong>${L[l].herramientas}:</strong> ${esc(l === 'es' ? S.herramientas : S.herramientasEn)}</p>
-        <p><strong>${L[l].certificaciones}:</strong> ${esc(S.certificaciones[l])}</p>
+        <p><strong>${L[l].certificaciones}:</strong> ${esc(S.certificaciones[l])}</p></div>${lamina(LAM.secciones.experiencia, l)}
       </div>
     </div>
   </section>
 
-  <section class="seccion" id="contacto" aria-labelledby="t-contacto">
+${franja(l, 'virgo')}  <section class="seccion" id="contacto" aria-labelledby="t-contacto">
     <div class="contenedor contacto">
       <div>
         <h2 class="seccion__titulo" id="t-contacto">${L[l].contactoTitulo}</h2>
@@ -271,7 +310,7 @@ ${S.ficha.map(f => `          <dt>${esc(f.k[l])}</dt><dd>${esc(f.v[l])}</dd>`).j
   </section>
 </main>
 `;
-  return h + pie(l);
+  return h + pie(l, true);
 }
 
 function detalle(p, l) {

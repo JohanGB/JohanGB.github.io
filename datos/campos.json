@@ -1,0 +1,25 @@
+{
+  "_nota": "Los 17 campos de partículas del modelo estándar. Masas en MeV, redondeadas (Particle Data Group, 2024). En los neutrinos, m es un valor ilustrativo: solo se conocen cotas (KATRIN, 2025: menos de 0,45 eV).",
+  "grupos": [
+    { "id": "quark", "nombre": { "es": "Quarks", "en": "Quarks" }, "tipo": "fermion", "espin": "1/2", "campos": [
+      { "s": "u", "m": 2.16, "masa": "2,16 MeV", "nombre": { "es": "Quark arriba", "en": "Up quark" } },
+      { "s": "d", "m": 4.7, "masa": "4,70 MeV", "nombre": { "es": "Quark abajo", "en": "Down quark" } },
+      { "s": "s", "m": 93.5, "masa": "93,5 MeV", "nombre": { "es": "Quark extraño", "en": "Strange quark" } },
+      { "s": "c", "m": 1273, "masa": "1,27 GeV", "nombre": { "es": "Quark encanto", "en": "Charm quark" } },
+      { "s": "b", "m": 4183, "masa": "4,18 GeV", "nombre": { "es": "Quark fondo", "en": "Bottom quark" } },
+      { "s": "t", "m": 172570, "masa": "172,6 GeV", "inicial": true, "nombre": { "es": "Quark cima", "en": "Top quark" } } ] },
+    { "id": "lepton", "nombre": { "es": "Leptones", "en": "Leptons" }, "tipo": "fermion", "espin": "1/2", "campos": [
+      { "s": "e", "m": 0.511, "masa": "0,511 MeV", "inicial": true, "nombre": { "es": "Electrón", "en": "Electron" } },
+      { "s": "μ", "m": 105.66, "masa": "105,7 MeV", "nombre": { "es": "Muon", "en": "Muon" } },
+      { "s": "τ", "m": 1776.9, "masa": "1,78 GeV", "nombre": { "es": "Tau", "en": "Tau" } },
+      { "s": "ν", "sub": "e", "m": 1e-7, "masa": "< 0,45 eV", "nombre": { "es": "Neutrino electrónico", "en": "Electron neutrino" } },
+      { "s": "ν", "sub": "μ", "m": 1e-7, "masa": "< 0,45 eV", "nombre": { "es": "Neutrino muónico", "en": "Muon neutrino" } },
+      { "s": "ν", "sub": "τ", "m": 1e-7, "masa": "< 0,45 eV", "nombre": { "es": "Neutrino tauónico", "en": "Tau neutrino" } } ] },
+    { "id": "boson", "nombre": { "es": "Bosones", "en": "Bosons" }, "tipo": "boson", "espin": "1", "campos": [
+      { "s": "γ", "m": 0, "masa": "0", "inicial": true, "nombre": { "es": "Fotón", "en": "Photon" } },
+      { "s": "g", "m": 0, "masa": "0", "nombre": { "es": "Gluon", "en": "Gluon" } },
+      { "s": "W", "m": 80369, "masa": "80,4 GeV", "nombre": { "es": "Bosón W", "en": "W boson" } },
+      { "s": "Z", "m": 91188, "masa": "91,2 GeV", "nombre": { "es": "Bosón Z", "en": "Z boson" } },
+      { "s": "H", "m": 125200, "masa": "125,2 GeV", "espin": "0", "nombre": { "es": "Bosón de Higgs", "en": "Higgs boson" } } ] }
+  ]
+}

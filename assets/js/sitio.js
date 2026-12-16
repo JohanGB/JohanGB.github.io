@@ -3,14 +3,12 @@
   'use strict';
   var root = document.documentElement;
 
-  // Tema: claro / oscuro / sistema. La preferencia es solo una comodidad local.
+  // Tema: oscuro por defecto, claro a elección. La preferencia es solo una comodidad local.
   var temaBtn = document.querySelector('[data-tema]');
   function leer(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function oscuroEfectivo() {
-    var t = root.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return root.getAttribute('data-theme') !== 'light';
   }
   function pintarTema() {
     if (!temaBtn) return;

@@ -25,16 +25,14 @@
 <meta name="twitter:title" content="Johan García · Traceable data">
 <meta name="twitter:description" content="Portfolio of Johan Esteban García Bautista: physicist and data analyst. Data, machine learning and software projects where every number can be traced back to its source.">
 <meta name="twitter:image" content="https://johangb.github.io/assets/img/og-en.png">
-<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10141D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#07080D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/ibmplexsans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fuentes.css">
 <link rel="stylesheet" href="/assets/css/sitio.css">
-<script>try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Johan Esteban García Bautista","url":"https://johangb.github.io/en/","email":"mailto:johanesteban2003@gmail.com","jobTitle":"Physicist and data analyst","alumniOf":{"@type":"CollegeOrUniversity","name":"Universidad de los Andes"},"address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"sameAs":["https://github.com/JohanGB","https://www.linkedin.com/in/johanegb"]}</script>
 </head>
 <body>
@@ -51,9 +49,10 @@
   </div>
 </header>
 <main id="contenido">
-  <section class="portada" aria-labelledby="titular">
-    <div class="contenedor pliego">
-      <div class="pliego__texto">
+  <section class="campo" aria-labelledby="titular" data-campo>
+    <canvas class="lienzo" aria-hidden="true"></canvas>
+    <div class="contenedor campo__in">
+      <div class="campo__texto">
         <p class="portada__nombre"><b>Johan Esteban García Bautista</b>. Physicist and data analyst. Looking for actuarial and data roles in insurance and banking.</p>
         <h1 class="portada__titular" id="titular">Data tools that show where every number comes from and how it was checked.</h1>
         <p class="portada__cuerpo">Seven personal projects, continuously updated, built on real Colombian data and local software: DIAN e-invoices, DANE prices, current labor law. In each one I separate what was measured from what was assumed, publish the limitations, and ship automated tests anyone can rerun.</p>
@@ -63,14 +62,24 @@
           <a class="btn" href="https://www.linkedin.com/in/johanegb">LinkedIn</a>
         </div>
       </div>
-      <p class="nota nota--clave">Every number carries a margin note with its source and method. The blue number next to it jumps to the note.</p>
+      <div class="campo__panel" role="group" aria-label="Standard Model fields">
+        <div class="campo__grupos">
+          <div class="campo__grupo" data-familia="quark"><p>Quarks</p><div><button type="button" class="campo__b" data-familia="quark" data-tipo="fermion" data-m="2.16" data-nombre="Up quark" data-detalle="Fermion · spin 1/2 · mass 2.16 MeV" aria-label="Up quark" aria-pressed="false">u</button><button type="button" class="campo__b" data-familia="quark" data-tipo="fermion" data-m="4.7" data-nombre="Down quark" data-detalle="Fermion · spin 1/2 · mass 4.70 MeV" aria-label="Down quark" aria-pressed="false">d</button><button type="button" class="campo__b" data-familia="quark" data-tipo="fermion" data-m="93.5" data-nombre="Strange quark" data-detalle="Fermion · spin 1/2 · mass 93.5 MeV" aria-label="Strange quark" aria-pressed="false">s</button><button type="button" class="campo__b" data-familia="quark" data-tipo="fermion" data-m="1273" data-nombre="Charm quark" data-detalle="Fermion · spin 1/2 · mass 1.27 GeV" aria-label="Charm quark" aria-pressed="false">c</button><button type="button" class="campo__b" data-familia="quark" data-tipo="fermion" data-m="4183" data-nombre="Bottom quark" data-detalle="Fermion · spin 1/2 · mass 4.18 GeV" aria-label="Bottom quark" aria-pressed="false">b</button><button type="button" class="campo__b" data-familia="quark" data-tipo="fermion" data-m="172570" data-nombre="Top quark" data-detalle="Fermion · spin 1/2 · mass 172.6 GeV" aria-label="Top quark" aria-pressed="false" data-inicial>t</button></div></div>
+          <div class="campo__grupo" data-familia="lepton"><p>Leptons</p><div><button type="button" class="campo__b" data-familia="lepton" data-tipo="fermion" data-m="0.511" data-nombre="Electron" data-detalle="Fermion · spin 1/2 · mass 0.511 MeV" aria-label="Electron" aria-pressed="false" data-inicial>e</button><button type="button" class="campo__b" data-familia="lepton" data-tipo="fermion" data-m="105.66" data-nombre="Muon" data-detalle="Fermion · spin 1/2 · mass 105.7 MeV" aria-label="Muon" aria-pressed="false">μ</button><button type="button" class="campo__b" data-familia="lepton" data-tipo="fermion" data-m="1776.9" data-nombre="Tau" data-detalle="Fermion · spin 1/2 · mass 1.78 GeV" aria-label="Tau" aria-pressed="false">τ</button><button type="button" class="campo__b" data-familia="lepton" data-tipo="fermion" data-m="1e-7" data-nombre="Electron neutrino" data-detalle="Fermion · spin 1/2 · mass &lt; 0.45 eV" aria-label="Electron neutrino" aria-pressed="false">ν<sub>e</sub></button><button type="button" class="campo__b" data-familia="lepton" data-tipo="fermion" data-m="1e-7" data-nombre="Muon neutrino" data-detalle="Fermion · spin 1/2 · mass &lt; 0.45 eV" aria-label="Muon neutrino" aria-pressed="false">ν<sub>μ</sub></button><button type="button" class="campo__b" data-familia="lepton" data-tipo="fermion" data-m="1e-7" data-nombre="Tau neutrino" data-detalle="Fermion · spin 1/2 · mass &lt; 0.45 eV" aria-label="Tau neutrino" aria-pressed="false">ν<sub>τ</sub></button></div></div>
+          <div class="campo__grupo" data-familia="boson"><p>Bosons</p><div><button type="button" class="campo__b" data-familia="boson" data-tipo="boson" data-m="0" data-nombre="Photon" data-detalle="Boson · spin 1 · mass 0" aria-label="Photon" aria-pressed="false" data-inicial>γ</button><button type="button" class="campo__b" data-familia="boson" data-tipo="boson" data-m="0" data-nombre="Gluon" data-detalle="Boson · spin 1 · mass 0" aria-label="Gluon" aria-pressed="false">g</button><button type="button" class="campo__b" data-familia="boson" data-tipo="boson" data-m="80369" data-nombre="W boson" data-detalle="Boson · spin 1 · mass 80.4 GeV" aria-label="W boson" aria-pressed="false">W</button><button type="button" class="campo__b" data-familia="boson" data-tipo="boson" data-m="91188" data-nombre="Z boson" data-detalle="Boson · spin 1 · mass 91.2 GeV" aria-label="Z boson" aria-pressed="false">Z</button><button type="button" class="campo__b" data-familia="boson" data-tipo="boson" data-m="125200" data-nombre="Higgs boson" data-detalle="Boson · spin 0 · mass 125.2 GeV" aria-label="Higgs boson" aria-pressed="false">H</button></div></div>
+        </div>
+        <div class="campo__guia"><p>Pick up to four fields and compare how the same wave oscillates in each: the greater the mass, the faster.</p><button type="button" class="btn" data-pausa data-parar="Pause" data-mover="Resume">Pause</button></div>
+        <ul class="filas" data-filas data-uno="quantum" data-varios="quanta" data-crear="Create a quantum" data-grafica="Oscillation over time" data-fermion="Two fermions cannot share a state: each quantum takes its own" data-boson="Bosons share a state: quanta add up into a single wave"></ul>
+        <p class="campo__pie">Each mesh is a slice of space with one field on it; a particle is a ripple travelling through that field. Fermion quanta take different states; boson quanta add up. Simplified scalar model (ω² = k² + m²), with mass on a logarithmic scale.</p>
+      </div>
     </div>
   </section>
 
+  <figure class="franja franja--noche"><canvas data-lamina="niebla" data-franja data-noche aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>Cloud chamber.</b> A photon creates an electron and a positron. The magnetic field bends them in opposite directions, and the spirals tighten as they lose energy.</p></figcaption></figure>
   <section class="seccion" id="proyectos" aria-labelledby="t-proyectos">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-proyectos">Projects</h2>
-      <p class="seccion__nota">Each project answers one concrete question. Its main number carries its source and method in the margin.</p>
+      <p class="seccion__nota">Every number carries a margin note with its source and method. The coloured number next to it jumps to the note.</p>
       <ol class="indice">
 <li class="obra pliego" id="mercado-al-dia">
   <div class="pliego__texto">
@@ -79,6 +88,7 @@
     <div class="obra__resultado"><span class="cifra num">9.7<small>%</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Note 1: source and method">1</a></span><p>typical error of the 1-month forecast</p></div>
     <p class="obra__pie"><a href="/en/projects/mercado-al-dia.html">How it was built</a><a href="https://github.com/JohanGB/NowMarket">Code</a><a href="/demo/mercado.html">Published page (Spanish)</a><span><span class="num">71</span> tests passing in CI</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="oscilacion" aria-hidden="true"></canvas><figcaption><b>Neutrino oscillation.</b> They change type along the way, at a rhythm that can be predicted.</figcaption></figure>
   <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> SIPSA wholesale prices (DANE) and ONI index (NOAA)</p><p><i>Method.</i> Calibrated naive (price stays, with an 80 % range), test 2023-11 to 2026-09 fixed in advance and already used twice; leak-free rolling origin; independent audit</p><a href="https://github.com/JohanGB/NowMarket">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="vektor-fx">
@@ -88,6 +98,7 @@
     <div class="obra__resultado"><span class="cifra num">0.977<small>CRPS/base</small><a class="llamada" href="#nota-2" id="llamada-2" aria-label="Note 2: source and method">2</a></span><p>at 1 day: the only confirmed hypothesis</p></div>
     <p class="obra__pie"><a href="/en/projects/vektor-fx.html">How it was built</a><a href="https://github.com/JohanGB/laboratorio-escenarios">Code</a><span><span class="num">400+</span> tests passing in CI</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="caminos" aria-hidden="true"></canvas><figcaption><b>Path integral.</b> Between two points every path counts, not just one.</figcaption></figure>
   <aside class="nota" id="nota-2" aria-label="Note 2"><span class="nota__n">2</span><p><i>Source.</i> The project's preregistered final test (reports/prueba_final.md)</p><p><i>Method.</i> lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit</p><a href="https://github.com/JohanGB/laboratorio-escenarios">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="factura-viva">
@@ -97,6 +108,7 @@
     <div class="obra__resultado"><span class="cifra num">9<small>checks</small><a class="llamada" href="#nota-3" id="llamada-3" aria-label="Note 3: source and method">3</a></span><p>per DIAN invoice parsed straight from the email ZIP</p></div>
     <p class="obra__pie"><a href="/en/projects/factura-viva.html">How it was built</a><a href="https://github.com/JohanGB/billive">Code</a><span><span class="num">93</span> tests passing in CI</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="beta" aria-hidden="true"></canvas><figcaption><b>Beta decay.</b> The energy did not add up, and that is how the neutrino was inferred.</figcaption></figure>
   <aside class="nota" id="nota-3" aria-label="Note 3"><span class="nota__n">3</span><p><i>Source.</i> DIAN e-invoices (UBL 2.1 XML) and PDF bank statements</p><p><i>Method.</i> Lines plus taxes equal total, CUFE and DIAN validation; each row points to its file and SHA-256 fingerprint</p><a href="https://github.com/JohanGB/billive">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="nomina-clara">
@@ -106,6 +118,7 @@
     <div class="obra__resultado"><span class="cifra num">36<small>rules</small><a class="llamada" href="#nota-4" id="llamada-4" aria-label="Note 4: source and method">4</a></span><p>with norm, article, official URL and literal quote</p></div>
     <p class="obra__pie"><a href="/en/projects/nomina-clara.html">How it was built</a><a href="https://github.com/JohanGB/nomina-clara">Code</a><span><span class="num">72</span> tests passing in CI</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="octete" aria-hidden="true"></canvas><figcaption><b>Baryon octet.</b> A few rules put every particle of the family in its place.</figcaption></figure>
   <aside class="nota" id="nota-4" aria-label="Note 4"><span class="nota__n">4</span><p><i>Source.</i> Law 2466 of 2025, Law 2101 of 2021 and official texts (Función Pública, Constitutional Court, UGPP)</p><p><i>Method.</i> Each rule stores value, validity, consultation date and quote; the loader rejects any rule marked verified without a primary source</p><a href="https://github.com/JohanGB/nomina-clara">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="mycents">
@@ -115,6 +128,7 @@
     <div class="obra__resultado"><span class="cifra num">11<small>ms</small><a class="llamada" href="#nota-5" id="llamada-5" aria-label="Note 5: source and method">5</a></span><p>monthly view over one million expenses</p></div>
     <p class="obra__pie"><a href="/en/projects/mycents.html">How it was built</a><a href="https://github.com/JohanGB/App_HomeFinance">Code</a><span><span class="num">195</span> tests passing in CI</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="colision" aria-hidden="true"></canvas><figcaption><b>Collision in a detector.</b> Among countless collisions, the one that matters has to be found fast.</figcaption></figure>
   <aside class="nota" id="nota-5" aria-label="Note 5"><span class="nota__n">5</span><p><i>Source.</i> Synthetic database of 1,000,000 expenses over 10 years (104 MB)</p><p><i>Method.</i> Covering SQLite index vs. 1,133 ms and 364 MB loading everything into pandas</p><a href="https://github.com/JohanGB/App_HomeFinance">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="seguimiento-de-mirada">
@@ -124,6 +138,7 @@
     <div class="obra__resultado"><span class="cifra num">87<small>px</small><a class="llamada" href="#nota-6" id="llamada-6" aria-label="Note 6: source and method">6</a></span><p>error with the head turned 20° (was 532 px)</p></div>
     <p class="obra__pie"><a href="/en/projects/seguimiento-de-mirada.html">How it was built</a><a href="https://github.com/JohanGB/visual-follower">Code</a><span><span class="num">85</span> tests passing in CI</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="cherenkov" aria-hidden="true"></canvas><figcaption><b>Cherenkov ring.</b> The shape of the light reveals where the particle was heading.</figcaption></figure>
   <aside class="nota" id="nota-6" aria-label="Note 6"><span class="nota__n">6</span><p><i>Source.</i> Simulator with known ground truth, 1920×1080 screen</p><p><i>Method.</i> 3D eye geometry vs. the classic method; median error</p><a href="https://github.com/JohanGB/visual-follower">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="huella">
@@ -133,12 +148,14 @@
     <div class="obra__resultado"><span class="cifra num">0<small>ms</small><a class="llamada" href="#nota-7" id="llamada-7" aria-label="Note 7: source and method">7</a></span><p>of CPU over 5 minutes of Gaming mode</p></div>
     <p class="obra__pie"><a href="/en/projects/huella.html">How it was built</a><a href="https://github.com/JohanGB/quietwatch">Code</a><span><span class="num">117</span> tests passing in CI</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="rendija" aria-hidden="true"></canvas><figcaption><b>Double slit.</b> Electrons, one at a time. Checking which way they go erases the pattern.</figcaption></figure>
   <aside class="nota" id="nota-7" aria-label="Note 7"><span class="nota__n">7</span><p><i>Source.</i> Daemon measurement on a 2-vCPU Linux VM (Python 3.13, psutil 7.2)</p><p><i>Method.</i> Process observed from outside with tools/bench.py: CPU, context switches and bytes written</p><a href="https://github.com/JohanGB/quietwatch">See it in the repository</a></aside>
 </li>
       </ol>
     </div>
   </section>
 
+  <figure class="franja"><canvas data-lamina="higgs" data-franja aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>Feynman diagram.</b> Two gluons create a Higgs boson through a triangle of top quarks; the Higgs decays into two photons.</p></figcaption></figure>
   <section class="seccion" id="metodo" aria-labelledby="t-metodo">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-metodo">How I work</h2><p class="seccion__nota">The same four steps in every project, so anyone can reproduce the result.</p>
@@ -151,6 +168,7 @@
     </div>
   </section>
 
+  <figure class="franja"><canvas data-lamina="ondas" data-franja aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>Gravitational waves.</b> Two black holes orbit faster and faster until they merge. Blue is the signal LIGO measured on 14 September 2015; gold is what general relativity predicts.</p></figcaption></figure>
   <section class="seccion" id="investigacion" aria-labelledby="t-inv">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-inv">Research</h2><p class="seccion__nota">Before business data, physics: simulation, statistics and comparison against experimental data.</p>
@@ -161,6 +179,7 @@
             <p class="estudio__lugar">Universidad de los Andes · 12/2023 – 12/2024</p>
             <ul class="lista"><li>Automated a Python simulation workflow connecting three scientific packages (SARAH, SPheno and micrOMEGAs) that explored 13 model variables, yielding 22,000 valid scenarios.</li><li>Random-walk and MCMC scans to study the relic density in the freeze-out scenario and its correlations with the model parameters.</li><li>Three dark matter candidates compared with the observed density (Ωh² = 0.1199 ± 0.0012), with direct-detection limits from the LZ experiment and lepton-flavor-violation limits (MEG: μ → eγ and μ → 3e).</li><li>Results communicated through visualizations and a technical report, with version-controlled code on GitHub.</li></ul>
             <p class="enlace-suelto"><a href="https://github.com/JohanGB/Proyect-Scotogenic-Model">See the thesis code</a></p>
+  <figure class="lamina"><canvas data-lamina="escotogenico" aria-hidden="true"></canvas><figcaption><b>The model in my thesis.</b> In the scotogenic model, the neutrino gets its mass from a loop of new particles. The lightest of them can be dark matter.</figcaption></figure>
           </div>
           <figure class="figura"><img src="/assets/img/tesis-densidad-reliquia.webp" width="800" height="600" alt="Relic density Ωh² versus mass for the three dark matter candidates, between 100 and 900 GeV, with the observed band" loading="lazy" decoding="async"><figcaption>MCMC scan: relic density of the three candidates versus their mass. Plot from the thesis repository.</figcaption></figure>
         </article>
@@ -177,6 +196,7 @@
     </div>
   </section>
 
+  <figure class="franja franja--noche franja--alta"><canvas data-lamina="cascada" data-franja data-noche aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>Cosmic-ray shower.</b> A proton hits the air about 20 km up and multiplies into thousands of particles: hadrons in coral, photons in gold, electrons in blue and muons in white. Schematic simulation, with exaggerated angles.</p></figcaption></figure>
   <section class="seccion" id="experiencia" aria-labelledby="t-exp">
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-exp">Experience</h2><p class="seccion__nota">A short track record; the full detail is in the CV.</p>
@@ -185,13 +205,15 @@
         <li class="cargo"><div class="cargo__fechas num">07/2026</div><div><h3>International Olympiad Evaluator</h3><p class="cargo__lugar">IPhO 2026 · Bucaramanga</p><ul class="lista"><li>Audited marking rubrics, assessed theoretical and experimental solutions from international delegations and reconciled scoring discrepancies between markers.</li></ul></div></li>
         <li class="cargo"><div class="cargo__fechas num">01/2022 – 12/2023</div><div><h3>Academic Data Analyst</h3><p class="cargo__lugar">Universidad de los Andes · Bogotá</p><ul class="lista"><li>Academic tracking dashboards for 50+ students across 3 courses; tutoring and lab sessions in Python, C++ and statistical methods.</li></ul></div></li>
       </ol>
-      <div class="extra">
+      <div class="extra"><div>
         <p><strong>Tools:</strong> Python (pandas, scikit-learn, LightGBM (evaluated in the experiment), statsmodels) · SQL · Power BI (DAX, Power Query) · Advanced Excel · R · Git</p>
-        <p><strong>Certifications:</strong> Google Data Analytics · IBM Data Analytics · Specialized Program in Data Science and Financial Analytics (Uniandes) · Statistical Process (DANE)</p>
+        <p><strong>Certifications:</strong> Google Data Analytics · IBM Data Analytics · Specialized Program in Data Science and Financial Analytics (Uniandes) · Statistical Process (DANE)</p></div>
+  <figure class="lamina"><canvas data-lamina="burbujas" aria-hidden="true"></canvas><figcaption><b>Bubble chamber.</b> The spirals are electrons losing energy as they turn in the magnetic field.</figcaption></figure>
       </div>
     </div>
   </section>
 
+  <figure class="franja franja--noche"><canvas data-lamina="virgo" data-franja data-noche aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>Virgo.</b> Its brightest star is Spica. M87 holds the first black hole ever imaged. Further down, already in Hydra, two neutron stars merged and were detected in both gravitational waves and light (GW170817).</p></figcaption></figure>
   <section class="seccion" id="contacto" aria-labelledby="t-contacto">
     <div class="contenedor contacto">
       <div>
@@ -219,12 +241,17 @@
     </div>
   </section>
 </main>
+  <figure class="franja franja--noche"><canvas data-lamina="otono" data-franja data-noche aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>Andromeda, Pegasus and Cygnus.</b> Every star is in its real position. The rotation of galaxy M31 gave one of the clues to dark matter; Cygnus holds the black hole Cygnus X-1.</p></figcaption></figure>
 <footer class="pie">
   <div class="contenedor">
     <p>I build with AI as a programming assistant. Decisions, assumptions and verification are mine; Factura Viva, Nómina Clara, NowMarket and Vektor FX document this in docs/uso_de_ia.md.</p>
     <p>© 2026 Johan Esteban García Bautista · <a href="https://github.com/JohanGB/JohanGB.github.io">Source of this site</a></p>
+    <p class="pie__creditos">The illustrations are drawn with original code; no image was copied. Data: GW150914 signal from <a href="https://gwosc.org/events/GW150914/">GWOSC</a> (LIGO, CC BY 4.0, downsampled) and stars from the <a href="http://tdc-www.harvard.edu/catalogs/bsc5.html">Yale Bright Star Catalogue</a>, 5th ed. (Hoffleit and Warren, 1991).</p>
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/campo.js" defer></script>
+<script src="/assets/js/datos-laminas.js" defer></script>
+<script src="/assets/js/laminas.js" defer></script>
 </body>
 </html>

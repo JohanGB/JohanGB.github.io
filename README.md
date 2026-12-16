@@ -11,8 +11,10 @@ Sitio estático bilingüe (español en `/`, inglés en `/en/`), sin frameworks n
 |---|---|
 | `datos/proyectos.json` | Un objeto por proyecto: pregunta, cifra principal con fuente y método, comprobaciones, pila y detalle (problema → datos → método → validación → limitaciones) |
 | `datos/sitio.json` | Perfil (con el titular de la portada), método de trabajo, investigación, experiencia y contacto |
+| `datos/campos.json` | Los 17 campos que se pueden elegir en la portada |
+| `datos/laminas.json` | Nombre y texto de las láminas de física, y los créditos del pie |
 | `herramientas/construir.mjs` | Genera las páginas HTML, `404.html`, `sitemap.xml` y `robots.txt` a partir de los JSON |
-| `assets/` | CSS (notas al margen, tema claro y oscuro), JS (tema e idioma), fuentes autoalojadas e imágenes |
+| `assets/` | CSS (notas al margen, tema claro y oscuro), JS (tema, campos de la portada en `campo.js`, láminas en `laminas.js` y sus datos en `datos-laminas.js`), fuentes autoalojadas e imágenes |
 | `cv/` | CV en español e inglés |
 | `demo/` | Página publicada de NowMarket (generada por ese proyecto) |
 
@@ -20,9 +22,15 @@ Las páginas generadas (`index.html`, `en/`, `proyectos/`) se versionan para que
 
 ## Diseño
 
-Cuaderno anotado: cada cifra lleva una llamada numerada en azul y su nota al margen con la fuente y el
-método (columna derecha en pantallas anchas, debajo de la cifra en el celular). El azul se reserva para
-las notas; el resto es tinta y grafito. Tipografías Newsreader (títulos y notas) e IBM Plex Sans (texto).
+Cada cifra lleva una llamada numerada y su nota al margen con la fuente y el método (columna derecha en
+pantallas anchas, debajo de la cifra en el celular). Tema oscuro por defecto, con opción clara.
+Tipografías IBM Plex Sans (títulos y texto) y Newsreader (notas).
+
+La portada muestra en 3D hasta cuatro campos cuánticos a la vez y compara cómo oscilan (modelo escalar
+simplificado, ω² = k² + m²). El resto de la página lleva láminas de física dibujadas en canvas, sin
+librerías: quarks y hadrones en coral, leptones en azul, bosones en dorado. Se dibujan una vez al entrar
+en pantalla, siempre iguales (semilla fija), y respetan la opción de reducir el movimiento. Sin JavaScript,
+el contenido se lee completo y las láminas no aparecen.
 
 ## Agregar un proyecto
 
@@ -42,6 +50,11 @@ npx serve .        # o cualquier servidor estático; las rutas empiezan por /
 ```
 
 ## Créditos
+
+Las láminas se dibujan con código propio; no se copió ninguna imagen. Datos de terceros:
+
+- Señal GW150914 en Hanford: [GWOSC](https://gwosc.org/events/GW150914/) (LIGO), CC BY 4.0, submuestreada.
+- Estrellas: [Yale Bright Star Catalogue](http://tdc-www.harvard.edu/catalogs/bsc5.html), 5.ª ed. (Hoffleit y Warren, 1991).
 
 Tipografías [Newsreader](https://github.com/productiontype/Newsreader) e [IBM Plex Sans](https://github.com/IBM/plex),
 ambas con licencia SIL Open Font License 1.1 (textos en `assets/fonts/`). Newsreader está instanciada y
