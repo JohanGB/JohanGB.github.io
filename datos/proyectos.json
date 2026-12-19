@@ -147,8 +147,8 @@
       "uso_de_ia": "https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md"
     },
     {
-      "slug": "factura-viva",
-      "nombre": { "es": "Factura Viva", "en": "Factura Viva" },
+      "slug": "billive",
+      "nombre": { "es": "Billive", "en": "Billive" },
       "tipo": { "es": "Finanzas personales y tributación", "en": "Personal finance and tax" },
       "pregunta": {
         "es": "¿En qué se fue la plata, cuánto salió de verdad de mis cuentas y cuánto puedo deducir en renta por mis facturas electrónicas?",
@@ -164,7 +164,7 @@
       },
       "comprobaciones": [
         {
-          "resultado": { "es": "Extractos de 5 productos bancarios", "en": "Statements from 5 bank products" },
+          "resultado": { "es": "Plantillas para 6 entidades financieras", "en": "Templates for 6 financial institutions" },
           "como": { "es": "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a revisión en vez de adivinar", "en": "Opening balance plus movements must equal closing balance; otherwise it goes to review instead of guessing" }
         },
         {
@@ -172,8 +172,8 @@
           "como": { "es": "Reglas tributarias como datos, con fuente y vigencia; cada fila apunta a su archivo y huella SHA-256", "en": "Tax rules as data with source and validity; each row points to its file and SHA-256 fingerprint" }
         }
       ],
-      "pruebas": 93,
-      "pila": ["Python", "pdfplumber", "UBL 2.1", "YAML"],
+      "pruebas": 138,
+      "pila": ["Python", "pdfplumber", "UBL 2.1", "YAML", "scikit-learn"],
       "nota": { "es": "Los datos personales nunca salen del equipo", "en": "Personal data never leaves the device" },
       "enlaces": { "codigo": "https://github.com/JohanGB/billive" },
       "flujo": {
@@ -186,20 +186,20 @@
           "en": ["It turns DIAN electronic invoices (the ZIP files that arrive by email) and bank statements into concrete answers: where the money went, how much really left the accounts, how much can be deducted for the 1 % of e-invoiced purchases, and which products went up in price."]
         },
         "datos": {
-          "es": ["Facturas: ZIP → XML AttachedDocument → factura UBL 2.1, sin duplicados por CUFE.", "Extractos: plantillas para AV Villas (tarjeta), Caja Social, Nequi, Nu cuenta y Nu tarjeta, y un lector genérico para bancos nuevos.", "Los datos personales no salen de la carpeta local; de las cuentas solo se guardan los últimos cuatro dígitos. Las contraseñas de los PDF se piden en pantalla y nunca se guardan."],
-          "en": ["Invoices: ZIP → AttachedDocument XML → UBL 2.1 invoice, de-duplicated by CUFE.", "Statements: templates for AV Villas (credit card), Caja Social, Nequi, Nu account and Nu card, plus a generic reader for new banks.", "Personal data never leaves the local folder; account numbers are kept as last four digits only. PDF passwords are requested at the prompt and never stored."]
+          "es": ["Facturas: ZIP → XML AttachedDocument → factura UBL 2.1, sin duplicados por CUFE.", "Extractos: plantillas para AV Villas (tarjeta), Bancolombia, BBVA, Caja Social, Nequi, Nu cuenta y Nu tarjeta, y un lector genérico para bancos nuevos.", "Los datos personales no salen de la carpeta local; de las cuentas solo se guardan los últimos cuatro dígitos. Las contraseñas de los PDF se piden en pantalla o se guardan cifradas con la cuenta de Windows, fuera del proyecto."],
+          "en": ["Invoices: ZIP → AttachedDocument XML → UBL 2.1 invoice, de-duplicated by CUFE.", "Statements: templates for AV Villas (credit card), Bancolombia, BBVA, Caja Social, Nequi, Nu account and Nu card, plus a generic reader for new banks.", "Personal data never leaves the local folder; account numbers are kept as last four digits only. PDF passwords are requested at the prompt or stored encrypted with the Windows account, outside the project."]
         },
         "metodo": {
-          "es": ["Categorías por reglas en YAML, registrando qué regla decidió.", "Salida real de dinero: egresos de los extractos menos transferencias entre productos propios.", "Deducción: 1 % de las compras con factura electrónica, con tope de 240 UVT (art. 336-5 del Estatuto Tributario).", "Alertas de precio: mismo producto y emisor, precio actual frente a la mediana anterior."],
-          "en": ["Rule-based categories in YAML, recording which rule decided.", "Real outflow: statement outflows minus transfers between my own products.", "Deduction: 1 % of e-invoiced purchases, capped at 240 UVT (art. 336-5, Tax Code).", "Price alerts: same product and issuer, current price vs. previous median."]
+          "es": ["Categorías por reglas en YAML, registrando qué regla decidió. Un modelo entrenado (TF-IDF y regresión logística) solo sugiere.", "Salida real de dinero: egresos de los extractos menos transferencias entre productos propios.", "Costo de las cuentas: 4x1000, comisiones, su IVA, cuota de manejo y retenciones, por cuenta y mes.", "Deducción: 1 % de las compras con factura electrónica, con tope de 240 UVT (art. 336-5 del Estatuto Tributario).", "Alertas de precio: mismo producto y emisor, precio actual frente a la mediana anterior."],
+          "en": ["Rule-based categories in YAML, recording which rule decided. A trained model (TF-IDF and logistic regression) only suggests.", "Real outflow: statement outflows minus transfers between my own products.", "Cost of the accounts: 4x1000 tax, fees, their VAT, card fees and withholdings, per account and month.", "Deduction: 1 % of e-invoiced purchases, capped at 240 UVT (art. 336-5, Tax Code).", "Price alerts: same product and issuer, current price vs. previous median."]
         },
         "validacion": {
-          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "95 pruebas automáticas; en la CI pasan 93 y 2 se omiten."],
-          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "95 automated tests; in CI, 93 pass and 2 are skipped."]
+          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "Costos bancarios comparados con un libro contable hecho a mano: coinciden 15 de 15 totales.", "143 pruebas automáticas; en la CI pasan 138 y 5 se omiten porque usan datos privados o Windows."],
+          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.", "143 automated tests; in CI, 138 pass and 5 are skipped because they use private data or Windows."]
         },
         "limitaciones": {
-          "es": ["Versión 0.2, fase 1: un MVP útil sin aprendizaje automático. Faltan 20 a 50 facturas etiquetadas para medir F1 por categoría y entrenar un modelo frente a la línea base de reglas.", "Las alertas de precio necesitan dos compras del mismo producto en fechas distintas.", "No es asesoría tributaria ni financiera."],
-          "en": ["Version 0.2, phase 1: a useful MVP without machine learning. It still needs 20 to 50 labelled invoices to measure per-category F1 and train a model against the rule baseline.", "Price alerts need two purchases of the same product on different dates.", "Not tax or financial advice."]
+          "es": ["Versión 0.3: el modelo entrenado no superó la línea base. En 85 textos de prueba, reglas más modelo acierta 39 % y la categoría habitual del emisor, 36 % (IC 95 % de la diferencia: −8 a +14 puntos). Por eso no decide ninguna cifra.", "Las alertas de precio necesitan dos compras del mismo producto en fechas distintas.", "No es asesoría tributaria ni financiera."],
+          "en": ["Version 0.3: the trained model did not beat the baseline. On 85 test texts, rules plus model get 39 % right and the issuer's usual category 36 % (95 % CI of the difference: −8 to +14 points). It therefore decides no figures.", "Price alerts need two purchases of the same product on different dates.", "Not tax or financial advice."]
         }
       },
       "uso_de_ia": "https://github.com/JohanGB/billive/blob/main/docs/uso_de_ia.md"

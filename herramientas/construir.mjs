@@ -402,6 +402,13 @@ const rotas = paginas.filter(([, html]) => /undefined|="null"/.test(html)).map((
 if (rotas.length) { console.error('Valores sin definir en: ' + rotas.join(', ')); process.exit(1); }
 for (const [f, html] of paginas) escribir(f, html);
 
+// Direcciones antiguas: reenvían a la página actual para no romper enlaces ya compartidos.
+const RENOMBRADOS = { 'factura-viva': 'billive' };
+for (const [viejo, nuevo] of Object.entries(RENOMBRADOS)) for (const l of IDIOMAS) {
+  const u = ruta(l, nuevo);
+  escribir(archivo(l, viejo), `<!doctype html>\n<html lang="${l}">\n<meta charset="utf-8">\n<title>${t(P.find(p => p.slug === nuevo).nombre, l)}</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="${S.url + u}">\n<meta http-equiv="refresh" content="0; url=${u}">\n<a href="${u}">${S.url + u}</a>\n</html>\n`);
+}
+
 const urls = [null, ...P.map(p => p.slug)].flatMap(slug => IDIOMAS.map(l => `  <url>
     <loc>${S.url + ruta(l, slug)}</loc>
     <lastmod>${HOY}</lastmod>
