@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billive · Johan García</title>
+<meta name="description" content="Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?">
+<meta name="author" content="Johan Esteban García Bautista">
+<link rel="canonical" href="https://johangb.github.io/en/projects/billive.html">
+<link rel="alternate" hreflang="es" href="https://johangb.github.io/proyectos/billive.html">
+<link rel="alternate" hreflang="en" href="https://johangb.github.io/en/projects/billive.html">
+<link rel="alternate" hreflang="x-default" href="https://johangb.github.io/proyectos/billive.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Johan García">
+<meta property="og:title" content="Billive · Johan García">
+<meta property="og:description" content="Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?">
+<meta property="og:url" content="https://johangb.github.io/en/projects/billive.html">
+<meta property="og:image" content="https://johangb.github.io/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Billive · Johan García">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Billive · Johan García">
+<meta name="twitter:description" content="Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?">
+<meta name="twitter:image" content="https://johangb.github.io/assets/img/og-en.png">
+<meta name="theme-color" content="#07080D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/ibmplexsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fuentes.css">
+<link rel="stylesheet" href="/assets/css/sitio.css">
+<script>try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a><header class="barra">
+  <div class="contenedor barra__in">
+    <a class="barra__marca" href="/en/">Johan García</a>
+    <nav class="barra__nav" aria-label="Main navigation">
+      <a href="/en/#proyectos">Projects</a><a href="/en/#metodo">How I work</a><a href="/en/#investigacion">Research</a><a href="/en/#experiencia">Experience</a><a href="/en/#contacto">Contact</a>
+    </nav>
+    <div class="controles">
+      <div class="seg" role="group" aria-label="Language"><a href="/proyectos/billive.html" hreflang="es" lang="es" data-idioma="es">ES</a><a href="/en/projects/billive.html" hreflang="en" lang="en" data-idioma="en" aria-current="true">EN</a></div>
+      <button class="icono-btn" type="button" data-tema data-etiqueta-oscuro="Switch to dark theme" data-etiqueta-claro="Switch to light theme" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/#proyectos">Projects</a> / <span aria-current="page">Billive</span></nav>
+    <header class="detalle__cabeza">
+      <p class="detalle__meta">Personal finance and tax, <span class="num">138</span> tests passing in CI</p>
+      <h1 class="detalle__titulo">Billive</h1>
+      <p class="detalle__pregunta">Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?</p>
+      <div class="acciones">
+        <a class="btn btn--primario" href="https://github.com/JohanGB/billive">Code</a>
+        
+      </div>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Main result</h2>
+          <span class="cifra num">9<small>checks</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Note 1: source and method">1</a></span>
+          <p>per DIAN invoice parsed straight from the email ZIP</p>
+          <h2 class="subtitulo">How it was checked</h2>
+          <ul class="chequeos"><li><strong>Templates for 6 financial institutions</strong>Opening balance plus movements must equal closing balance; otherwise it goes to review instead of guessing</li><li><strong>1 % income tax deduction (art. 336-5)</strong>Tax rules as data with source and validity; each row points to its file and SHA-256 fingerprint</li></ul>
+          <ol class="flujo" aria-label="Data flow"><li><span>Email ZIP</span></li><li><span>UBL 2.1 XML</span></li><li><span>9 checks</span></li><li><span>Balance check</span></li><li><span>Dashboard</span></li></ol>
+          <p class="pila">Python, pdfplumber, UBL 2.1, YAML, scikit-learn</p>
+        </div>
+        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> DIAN e-invoices (UBL 2.1 XML) and PDF bank statements</p><p><i>Method.</i> Lines plus taxes equal total, CUFE and DIAN validation; each row points to its file and SHA-256 fingerprint</p><a href="https://github.com/JohanGB/billive">See it in the repository</a></aside>
+      </div>
+      
+    </header>
+    <div class="capitulos">
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><p>It turns DIAN electronic invoices (the ZIP files that arrive by email) and bank statements into concrete answers: where the money went, how much really left the accounts, how much can be deducted for the 1 % of e-invoiced purchases, and which products went up in price.</p></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Data</h2><div class="capitulo__texto"><ul><li>Invoices: ZIP → AttachedDocument XML → UBL 2.1 invoice, de-duplicated by CUFE.</li><li>Statements: templates for AV Villas (credit card), Bancolombia, BBVA, Caja Social, Nequi, Nu account and Nu card, plus a generic reader for new banks.</li><li>Personal data never leaves the local folder; account numbers are kept as last four digits only. PDF passwords are requested at the prompt or stored encrypted with the Windows account, outside the project.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Method</h2><div class="capitulo__texto"><ul><li>Rule-based categories in YAML, recording which rule decided. A trained model (TF-IDF and logistic regression) only suggests.</li><li>Real outflow: statement outflows minus transfers between my own products.</li><li>Cost of the accounts: 4x1000 tax, fees, their VAT, card fees and withholdings, per account and month.</li><li>Deduction: 1 % of e-invoiced purchases, capped at 240 UVT (art. 336-5, Tax Code).</li><li>Price alerts: same product and issuer, current price vs. previous median.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.</li><li>Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.</li><li>Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.</li><li>Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.</li><li>143 automated tests; in CI, 138 pass and 5 are skipped because they use private data or Windows.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitations</h2><div class="capitulo__texto"><ul><li>Version 0.3: the trained model did not beat the baseline. On 85 test texts, rules plus model get 39 % right and the issuer's usual category 36 % (95 % CI of the difference: −8 to +14 points). It therefore decides no figures.</li><li>Price alerts need two purchases of the same product on different dates.</li><li>Not tax or financial advice.</li></ul></div></section>
+    </div>
+    <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/billive/blob/main/docs/uso_de_ia.md">AI usage documented in this project</a></p>
+    <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
+      <h2 class="seccion__titulo" id="t-otros">Other projects</h2>
+      <ul class="otros">
+        <li><a href="/en/projects/mercado-al-dia.html"><b>NowMarket</b><span>What is cheap this month at Bogotá's wholesale market, what will it cost next month, and what is worth waiting for?</span></a></li>
+        <li><a href="/en/projects/vektor-fx.html"><b>Vektor FX</b><span>What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?</span></a></li>
+        <li><a href="/en/projects/nomina-clara.html"><b>Nómina Clara</b><span>What does a shift, an overtime hour or a contract settlement really cost now that Colombia's Law 2466 changes the rules on staggered dates?</span></a></li>
+        <li><a href="/en/projects/mycents.html"><b>MyCents</b><span>Personal finance that lives on your device and backs up to Google Drive without ever overwriting your data.</span></a></li>
+        <li><a href="/en/projects/seguimiento-de-mirada.html"><b>Gaze tracker</b><span>Where on the screen are you looking, using only a webcam and without a single frame leaving the computer?</span></a></li>
+        <li><a href="/en/projects/huella.html"><b>Quietwatch</b><span>Which application is eating the computer's memory or CPU, without the measuring itself spending those same resources?</span></a></li>
+      </ul>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/en/#proyectos">All projects</a></p>
+    </section>
+  </div>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <p>I build with AI as a programming assistant. Decisions, assumptions and verification are mine; Billive, Nómina Clara, NowMarket and Vektor FX document this in docs/uso_de_ia.md.</p>
+    <p>© 2026 Johan Esteban García Bautista · <a href="https://github.com/JohanGB/JohanGB.github.io">Source of this site</a></p>
+  </div>
+</footer>
+<script src="/assets/js/sitio.js" defer></script>
+</body>
+</html>

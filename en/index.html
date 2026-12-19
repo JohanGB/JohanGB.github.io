@@ -101,12 +101,12 @@
   <figure class="lamina"><canvas data-lamina="caminos" aria-hidden="true"></canvas><figcaption><b>Path integral.</b> Between two points every path counts, not just one.</figcaption></figure>
   <aside class="nota" id="nota-2" aria-label="Note 2"><span class="nota__n">2</span><p><i>Source.</i> The project's preregistered tests (reports/prueba_final.md and reports/prueba_multidivisa.md)</p><p><i>Method.</i> lightgbm_cuantiles at h = 1 vs. the baseline; preregistration locked by SHA-256 hash and independent audit</p><a href="https://github.com/JohanGB/laboratorio-escenarios">See it in the repository</a></aside>
 </li>
-<li class="obra pliego" id="factura-viva">
+<li class="obra pliego" id="billive">
   <div class="pliego__texto">
-    <h3 class="obra__nombre"><a href="/en/projects/factura-viva.html">Factura Viva</a></h3>
+    <h3 class="obra__nombre"><a href="/en/projects/billive.html">Billive</a></h3>
     <p class="obra__pregunta">Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?</p>
     <div class="obra__resultado"><span class="cifra num">9<small>checks</small><a class="llamada" href="#nota-3" id="llamada-3" aria-label="Note 3: source and method">3</a></span><p>per DIAN invoice parsed straight from the email ZIP</p></div>
-    <p class="obra__pie"><a href="/en/projects/factura-viva.html">How it was built</a><a href="https://github.com/JohanGB/billive">Code</a><span><span class="num">93</span> tests passing in CI</span></p>
+    <p class="obra__pie"><a href="/en/projects/billive.html">How it was built</a><a href="https://github.com/JohanGB/billive">Code</a><span><span class="num">138</span> tests passing in CI</span></p>
   </div>
   <figure class="lamina"><canvas data-lamina="beta" aria-hidden="true"></canvas><figcaption><b>Beta decay.</b> The energy did not add up, and that is how the neutrino was inferred.</figcaption></figure>
   <aside class="nota" id="nota-3" aria-label="Note 3"><span class="nota__n">3</span><p><i>Source.</i> DIAN e-invoices (UBL 2.1 XML) and PDF bank statements</p><p><i>Method.</i> Lines plus taxes equal total, CUFE and DIAN validation; each row points to its file and SHA-256 fingerprint</p><a href="https://github.com/JohanGB/billive">See it in the repository</a></aside>
@@ -160,8 +160,8 @@
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-metodo">How I work</h2><p class="seccion__nota">The same four steps in every project, so anyone can reproduce the result.</p>
       <ol class="pasos">
-        <li class="paso"><h3>Fingerprinted source</h3><p>Every value points to its file, sheet, row or line and its SHA-256 fingerprint. If a raw file changes, the pipeline stops.</p><small>Where to see it: NowMarket, Factura Viva</small></li>
-        <li class="paso"><h3>Assumptions as data</h3><p>Tax, labor and category rules live in versioned files with source, validity and verification status. Nothing legal is hard-coded.</p><small>Where to see it: Nómina Clara, Factura Viva</small></li>
+        <li class="paso"><h3>Fingerprinted source</h3><p>Every value points to its file, sheet, row or line and its SHA-256 fingerprint. If a raw file changes, the pipeline stops.</p><small>Where to see it: NowMarket, Billive</small></li>
+        <li class="paso"><h3>Assumptions as data</h3><p>Tax, labor and category rules live in versioned files with source, validity and verification status. Nothing legal is hard-coded.</p><small>Where to see it: Nómina Clara, Billive</small></li>
         <li class="paso"><h3>Validation fixed before looking</h3><p>The protocol is written before seeing the test: leak-free rolling origin, a single held-out test and measurement points that never enter training.</p><small>Where to see it: NowMarket, Gaze tracker</small></li>
         <li class="paso"><h3>Better to abstain than to be wrong</h3><p>Whatever does not reconcile goes to review instead of being guessed, and every project publishes its limitations and automated tests anyone can rerun.</p><small>Where to see it: All seven projects</small></li>
       </ol>
@@ -248,7 +248,7 @@
   <figure class="franja franja--noche"><canvas data-lamina="otono" data-franja data-noche aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>Andromeda, Pegasus and Cygnus.</b> Every star is in its real position. The rotation of galaxy M31 gave one of the clues to dark matter; Cygnus holds the black hole Cygnus X-1.</p></figcaption></figure>
 <footer class="pie">
   <div class="contenedor">
-    <p>I build with AI as a programming assistant. Decisions, assumptions and verification are mine; Factura Viva, Nómina Clara, NowMarket and Vektor FX document this in docs/uso_de_ia.md.</p>
+    <p>I build with AI as a programming assistant. Decisions, assumptions and verification are mine; Billive, Nómina Clara, NowMarket and Vektor FX document this in docs/uso_de_ia.md.</p>
     <p>© 2026 Johan Esteban García Bautista · <a href="https://github.com/JohanGB/JohanGB.github.io">Source of this site</a></p>
     <p class="pie__creditos">The illustrations are drawn with original code; no image was copied. Data: GW150914 signal from <a href="https://gwosc.org/events/GW150914/">GWOSC</a> (LIGO, CC BY 4.0, downsampled) and stars from the <a href="http://tdc-www.harvard.edu/catalogs/bsc5.html">Yale Bright Star Catalogue</a>, 5th ed. (Hoffleit and Warren, 1991).</p>
   </div>

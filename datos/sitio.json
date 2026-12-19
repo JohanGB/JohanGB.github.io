@@ -84,8 +84,8 @@
         "en": "Every value points to its file, sheet, row or line and its SHA-256 fingerprint. If a raw file changes, the pipeline stops."
       },
       "ejemplo": {
-        "es": "NowMarket, Factura Viva",
-        "en": "NowMarket, Factura Viva"
+        "es": "NowMarket, Billive",
+        "en": "NowMarket, Billive"
       }
     },
     {
@@ -98,8 +98,8 @@
         "en": "Tax, labor and category rules live in versioned files with source, validity and verification status. Nothing legal is hard-coded."
       },
       "ejemplo": {
-        "es": "Nómina Clara, Factura Viva",
-        "en": "Nómina Clara, Factura Viva"
+        "es": "Nómina Clara, Billive",
+        "en": "Nómina Clara, Billive"
       }
     },
     {
@@ -267,7 +267,7 @@
     "en": "Away from data: football, training and cooking. What I keep reading for fun: particle physics and new technology."
   },
   "ia": {
-    "es": "Desarrollo con inteligencia artificial como asistente de programación. Las decisiones, los supuestos y la verificación son míos; Factura Viva, Nómina Clara, NowMarket y Vektor FX lo documentan en docs/uso_de_ia.md.",
-    "en": "I build with AI as a programming assistant. Decisions, assumptions and verification are mine; Factura Viva, Nómina Clara, NowMarket and Vektor FX document this in docs/uso_de_ia.md."
+    "es": "Desarrollo con inteligencia artificial como asistente de programación. Las decisiones, los supuestos y la verificación son míos; Billive, Nómina Clara, NowMarket y Vektor FX lo documentan en docs/uso_de_ia.md.",
+    "en": "I build with AI as a programming assistant. Decisions, assumptions and verification are mine; Billive, Nómina Clara, NowMarket and Vektor FX document this in docs/uso_de_ia.md."
   }
 }
