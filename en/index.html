@@ -111,45 +111,54 @@
   <figure class="lamina"><canvas data-lamina="beta" aria-hidden="true"></canvas><figcaption><b>Beta decay.</b> The energy did not add up, and that is how the neutrino was inferred.</figcaption></figure>
   <aside class="nota" id="nota-3" aria-label="Note 3"><span class="nota__n">3</span><p><i>Source.</i> DIAN e-invoices (UBL 2.1 XML) and PDF bank statements</p><p><i>Method.</i> Lines plus taxes equal total, CUFE and DIAN validation; each row points to its file and SHA-256 fingerprint</p><a href="https://github.com/JohanGB/billive">See it in the repository</a></aside>
 </li>
+<li class="obra pliego" id="leaveby">
+  <div class="pliego__texto">
+    <h3 class="obra__nombre"><a href="/en/projects/leaveby.html">LeaveBy</a></h3>
+    <p class="obra__pregunta">What time do I have to leave to arrive on time by TransMilenio?</p>
+    <div class="obra__resultado"><span class="cifra num">8,495<small></small><a class="llamada" href="#nota-4" id="llamada-4" aria-label="Note 4: source and method">4</a></span><p>daily smart-card files, 2020–2026, aggregated and published</p></div>
+    <p class="obra__pie"><a href="/en/projects/leaveby.html">How it was built</a><a href="https://github.com/JohanGB/LeaveBy">Code</a><a href="https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico">Published data</a><span><span class="num">157</span> tests passing locally</span></p>
+  </div>
+  <aside class="nota" id="nota-4" aria-label="Note 4"><span class="nota__n">4</span><p><i>Source.</i> Daily SITP validations, TRANSMILENIO S.A. (CC BY 4.0)</p><p><i>Method.</i> Counts per station or stop every 15 minutes; 98.2 % of the 8,655 files expected from 1 Jan 2020 to 18 Dec 2026. The other 160 were never published or came empty</p><a href="https://github.com/JohanGB/LeaveBy">See it in the repository</a></aside>
+</li>
 <li class="obra pliego" id="nomina-clara">
   <div class="pliego__texto">
     <h3 class="obra__nombre"><a href="/en/projects/nomina-clara.html">Nómina Clara</a></h3>
     <p class="obra__pregunta">What does a shift, an overtime hour or a contract settlement really cost now that Colombia's Law 2466 changes the rules on staggered dates?</p>
-    <div class="obra__resultado"><span class="cifra num">36<small>rules</small><a class="llamada" href="#nota-4" id="llamada-4" aria-label="Note 4: source and method">4</a></span><p>with norm, article, official URL and literal quote</p></div>
+    <div class="obra__resultado"><span class="cifra num">36<small>rules</small><a class="llamada" href="#nota-5" id="llamada-5" aria-label="Note 5: source and method">5</a></span><p>with norm, article, official URL and literal quote</p></div>
     <p class="obra__pie"><a href="/en/projects/nomina-clara.html">How it was built</a><a href="https://github.com/JohanGB/nomina-clara">Code</a><span><span class="num">72</span> tests passing in CI</span></p>
   </div>
   <figure class="lamina"><canvas data-lamina="octete" aria-hidden="true"></canvas><figcaption><b>Baryon octet.</b> A few rules put every particle of the family in its place.</figcaption></figure>
-  <aside class="nota" id="nota-4" aria-label="Note 4"><span class="nota__n">4</span><p><i>Source.</i> Law 2466 of 2025, Law 2101 of 2021 and official texts (Función Pública, Constitutional Court, UGPP)</p><p><i>Method.</i> Each rule stores value, validity, consultation date and quote; the loader rejects any rule marked verified without a primary source</p><a href="https://github.com/JohanGB/nomina-clara">See it in the repository</a></aside>
+  <aside class="nota" id="nota-5" aria-label="Note 5"><span class="nota__n">5</span><p><i>Source.</i> Law 2466 of 2025, Law 2101 of 2021 and official texts (Función Pública, Constitutional Court, UGPP)</p><p><i>Method.</i> Each rule stores value, validity, consultation date and quote; the loader rejects any rule marked verified without a primary source</p><a href="https://github.com/JohanGB/nomina-clara">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="mycents">
   <div class="pliego__texto">
     <h3 class="obra__nombre"><a href="/en/projects/mycents.html">MyCents</a></h3>
     <p class="obra__pregunta">Personal finance that lives on your device and backs up to Google Drive without ever overwriting your data.</p>
-    <div class="obra__resultado"><span class="cifra num">11<small>ms</small><a class="llamada" href="#nota-5" id="llamada-5" aria-label="Note 5: source and method">5</a></span><p>monthly view over one million expenses</p></div>
+    <div class="obra__resultado"><span class="cifra num">11<small>ms</small><a class="llamada" href="#nota-6" id="llamada-6" aria-label="Note 6: source and method">6</a></span><p>monthly view over one million expenses</p></div>
     <p class="obra__pie"><a href="/en/projects/mycents.html">How it was built</a><a href="https://github.com/JohanGB/App_HomeFinance">Code</a><span><span class="num">195</span> tests passing in CI</span></p>
   </div>
   <figure class="lamina"><canvas data-lamina="colision" aria-hidden="true"></canvas><figcaption><b>Collision in a detector.</b> Among countless collisions, the one that matters has to be found fast.</figcaption></figure>
-  <aside class="nota" id="nota-5" aria-label="Note 5"><span class="nota__n">5</span><p><i>Source.</i> Synthetic database of 1,000,000 expenses over 10 years (104 MB)</p><p><i>Method.</i> Covering SQLite index vs. 1,133 ms and 364 MB loading everything into pandas</p><a href="https://github.com/JohanGB/App_HomeFinance">See it in the repository</a></aside>
+  <aside class="nota" id="nota-6" aria-label="Note 6"><span class="nota__n">6</span><p><i>Source.</i> Synthetic database of 1,000,000 expenses over 10 years (104 MB)</p><p><i>Method.</i> Covering SQLite index vs. 1,133 ms and 364 MB loading everything into pandas</p><a href="https://github.com/JohanGB/App_HomeFinance">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="seguimiento-de-mirada">
   <div class="pliego__texto">
     <h3 class="obra__nombre"><a href="/en/projects/seguimiento-de-mirada.html">Gaze tracker</a></h3>
     <p class="obra__pregunta">Where on the screen are you looking, using only a webcam and without a single frame leaving the computer?</p>
-    <div class="obra__resultado"><span class="cifra num">87<small>px</small><a class="llamada" href="#nota-6" id="llamada-6" aria-label="Note 6: source and method">6</a></span><p>error with the head turned 20° (was 532 px)</p></div>
+    <div class="obra__resultado"><span class="cifra num">87<small>px</small><a class="llamada" href="#nota-7" id="llamada-7" aria-label="Note 7: source and method">7</a></span><p>error with the head turned 20° (was 532 px)</p></div>
     <p class="obra__pie"><a href="/en/projects/seguimiento-de-mirada.html">How it was built</a><a href="https://github.com/JohanGB/visual-follower">Code</a><span><span class="num">85</span> tests passing in CI</span></p>
   </div>
   <figure class="lamina"><canvas data-lamina="cherenkov" aria-hidden="true"></canvas><figcaption><b>Cherenkov ring.</b> The shape of the light reveals where the particle was heading.</figcaption></figure>
-  <aside class="nota" id="nota-6" aria-label="Note 6"><span class="nota__n">6</span><p><i>Source.</i> Simulator with known ground truth, 1920×1080 screen</p><p><i>Method.</i> 3D eye geometry vs. the classic method; median error</p><a href="https://github.com/JohanGB/visual-follower">See it in the repository</a></aside>
+  <aside class="nota" id="nota-7" aria-label="Note 7"><span class="nota__n">7</span><p><i>Source.</i> Simulator with known ground truth, 1920×1080 screen</p><p><i>Method.</i> 3D eye geometry vs. the classic method; median error</p><a href="https://github.com/JohanGB/visual-follower">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="huella">
   <div class="pliego__texto">
     <h3 class="obra__nombre"><a href="/en/projects/huella.html">Quietwatch</a></h3>
     <p class="obra__pregunta">Which application is eating the computer's memory or CPU, without the measuring itself spending those same resources?</p>
-    <div class="obra__resultado"><span class="cifra num">0<small>ms</small><a class="llamada" href="#nota-7" id="llamada-7" aria-label="Note 7: source and method">7</a></span><p>of CPU over 5 minutes of Gaming mode</p></div>
+    <div class="obra__resultado"><span class="cifra num">0<small>ms</small><a class="llamada" href="#nota-8" id="llamada-8" aria-label="Note 8: source and method">8</a></span><p>of CPU over 5 minutes of Gaming mode</p></div>
     <p class="obra__pie"><a href="/en/projects/huella.html">How it was built</a><a href="https://github.com/JohanGB/quietwatch">Code</a><span><span class="num">117</span> tests passing in CI</span></p>
   </div>
   <figure class="lamina"><canvas data-lamina="rendija" aria-hidden="true"></canvas><figcaption><b>Double slit.</b> Electrons, one at a time. Checking which way they go erases the pattern.</figcaption></figure>
-  <aside class="nota" id="nota-7" aria-label="Note 7"><span class="nota__n">7</span><p><i>Source.</i> Daemon measurement on a 2-vCPU Linux VM (Python 3.13, psutil 7.2)</p><p><i>Method.</i> Process observed from outside with tools/bench.py: CPU, context switches and bytes written</p><a href="https://github.com/JohanGB/quietwatch">See it in the repository</a></aside>
+  <aside class="nota" id="nota-8" aria-label="Note 8"><span class="nota__n">8</span><p><i>Source.</i> Daemon measurement on a 2-vCPU Linux VM (Python 3.13, psutil 7.2)</p><p><i>Method.</i> Process observed from outside with tools/bench.py: CPU, context switches and bytes written</p><a href="https://github.com/JohanGB/quietwatch">See it in the repository</a></aside>
 </li>
       </ol>
     </div>
