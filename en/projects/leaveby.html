@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeaveBy · Johan García</title>
+<meta name="description" content="What time do I have to leave to arrive on time by TransMilenio?">
+<meta name="author" content="Johan Esteban García Bautista">
+<link rel="canonical" href="https://johangb.github.io/en/projects/leaveby.html">
+<link rel="alternate" hreflang="es" href="https://johangb.github.io/proyectos/leaveby.html">
+<link rel="alternate" hreflang="en" href="https://johangb.github.io/en/projects/leaveby.html">
+<link rel="alternate" hreflang="x-default" href="https://johangb.github.io/proyectos/leaveby.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Johan García">
+<meta property="og:title" content="LeaveBy · Johan García">
+<meta property="og:description" content="What time do I have to leave to arrive on time by TransMilenio?">
+<meta property="og:url" content="https://johangb.github.io/en/projects/leaveby.html">
+<meta property="og:image" content="https://johangb.github.io/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LeaveBy · Johan García">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeaveBy · Johan García">
+<meta name="twitter:description" content="What time do I have to leave to arrive on time by TransMilenio?">
+<meta name="twitter:image" content="https://johangb.github.io/assets/img/og-en.png">
+<meta name="theme-color" content="#07080D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/ibmplexsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fuentes.css">
+<link rel="stylesheet" href="/assets/css/sitio.css">
+<script>try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a><header class="barra">
+  <div class="contenedor barra__in">
+    <a class="barra__marca" href="/en/">Johan García</a>
+    <nav class="barra__nav" aria-label="Main navigation">
+      <a href="/en/#proyectos">Projects</a><a href="/en/#metodo">How I work</a><a href="/en/#investigacion">Research</a><a href="/en/#experiencia">Experience</a><a href="/en/#contacto">Contact</a>
+    </nav>
+    <div class="controles">
+      <div class="seg" role="group" aria-label="Language"><a href="/proyectos/leaveby.html" hreflang="es" lang="es" data-idioma="es">ES</a><a href="/en/projects/leaveby.html" hreflang="en" lang="en" data-idioma="en" aria-current="true">EN</a></div>
+      <button class="icono-btn" type="button" data-tema data-etiqueta-oscuro="Switch to dark theme" data-etiqueta-claro="Switch to light theme" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/#proyectos">Projects</a> / <span aria-current="page">LeaveBy</span></nav>
+    <header class="detalle__cabeza">
+      <p class="detalle__meta">Bogotá public transport, <span class="num">157</span> tests passing locally</p>
+      <h1 class="detalle__titulo">LeaveBy</h1>
+      <p class="detalle__pregunta">What time do I have to leave to arrive on time by TransMilenio?</p>
+      <div class="acciones">
+        <a class="btn btn--primario" href="https://github.com/JohanGB/LeaveBy">Code</a>
+        <a class="btn" href="https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico">Published data</a>
+      </div>
+      <div class="detalle__resultado pliego">
+        <div class="pliego__texto">
+          <h2 class="subtitulo">Main result</h2>
+          <span class="cifra num">8,495<small></small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Note 1: source and method">1</a></span>
+          <p>daily smart-card files, 2020–2026, aggregated and published</p>
+          <h2 class="subtitulo">How it was checked</h2>
+          <ul class="chequeos"><li><strong>40 incomplete or empty days, confirmed at the source</strong>Every original file read again: same SHA-256 and same rows; 21 are missing whole operators</li><li><strong>0 published cells with fewer than 10 validations</strong>Privacy check over all 8,495 files; card numbers are never loaded</li></ul>
+          <ol class="flujo" aria-label="Data flow"><li><span>Daily file</span></li><li><span>SHA-256 fingerprint</span></li><li><span>15-min counts</span></li><li><span>Suppression &lt; 10</span></li><li><span>Quality per day</span></li></ol>
+          <p class="pila">Python, Polars, PyArrow, DuckDB, GitHub Actions, Kaggle</p>
+        </div>
+        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> Daily SITP validations, TRANSMILENIO S.A. (CC BY 4.0)</p><p><i>Method.</i> Counts per station or stop every 15 minutes; 98.2 % of the 8,655 files expected from 1 Jan 2020 to 18 Dec 2026. The other 160 were never published or came empty</p><a href="https://github.com/JohanGB/LeaveBy">See it in the repository</a></aside>
+      </div>
+      
+    </header>
+    <div class="capitulos">
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><ul><li>Route apps give an arrival time but not how often it holds. The goal is to answer &quot;leave at this time and you arrive on time on 9 out of 10 days like today&quot;.</li><li>Today it gives a first answer for 6 test trips on the BRT network, with a margin measured on real buses. It does not give that probability yet.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Data</h2><div class="capitulo__texto"><ul><li>GTFS timetable, real-time bus positions (21 recorded days, with gaps) and daily smart-card validations for BRT, zonal, dual and cable services.</li><li>The aggregated 2020–2026 history is a public Kaggle dataset, with a table flagging days that are missing or incomplete.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Method</h2><div class="capitulo__texto"><ul><li>Own RAPTOR router that finds the latest departure that still arrives on time.</li><li>Empirical margin from recorded gaps between buses.</li><li>Validations are read in blocks: only allowed columns are loaded, counts are per 15 minutes and every cell under 10 is suppressed. Raw files are deleted in the same job.</li><li>A daily GitHub Actions workflow adds new days and reprocesses files that change.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>Very low days were compared with the original file, operator by operator. In 21 cases whole operators are missing at the source; for example, 16 of 20 in the zonal file for 29 Apr 2023.</li><li>A day's total is summed over all files: on 17 Dec 2026, 20 % of zonal records arrived in later files.</li><li>Router test pairs checked against the official timetable, and 157 automated tests, including property-based ones.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitations</h2><div class="capitulo__texto"><ul><li>Not an official TRANSMILENIO S.A. service. These are validations, not people, and fare evasion is not included.</li><li>For zonal services, privacy suppression hides about half of a weekday's validations.</li><li>A small missing operator may go unflagged, especially in 2020 and 2021. Bus recording is paused: the margin rests on 21 days.</li></ul></div></section>
+    </div>
+    <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/LeaveBy/blob/main/docs/uso_de_ia.md">AI usage documented in this project</a></p>
+    <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
+      <h2 class="seccion__titulo" id="t-otros">Other projects</h2>
+      <ul class="otros">
+        <li><a href="/en/projects/mercado-al-dia.html"><b>NowMarket</b><span>What is cheap this month at Bogotá's wholesale market, what will it cost next month, and what is worth waiting for?</span></a></li>
+        <li><a href="/en/projects/vektor-fx.html"><b>Vektor FX</b><span>What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?</span></a></li>
+        <li><a href="/en/projects/billive.html"><b>Billive</b><span>Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?</span></a></li>
+        <li><a href="/en/projects/nomina-clara.html"><b>Nómina Clara</b><span>What does a shift, an overtime hour or a contract settlement really cost now that Colombia's Law 2466 changes the rules on staggered dates?</span></a></li>
+        <li><a href="/en/projects/mycents.html"><b>MyCents</b><span>Personal finance that lives on your device and backs up to Google Drive without ever overwriting your data.</span></a></li>
+        <li><a href="/en/projects/seguimiento-de-mirada.html"><b>Gaze tracker</b><span>Where on the screen are you looking, using only a webcam and without a single frame leaving the computer?</span></a></li>
+        <li><a href="/en/projects/huella.html"><b>Quietwatch</b><span>Which application is eating the computer's memory or CPU, without the measuring itself spending those same resources?</span></a></li>
+      </ul>
+      <p class="enlace-suelto" style="margin-top:24px"><a href="/en/#proyectos">All projects</a></p>
+    </section>
+  </div>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <p>I build with AI as a programming assistant. Decisions, assumptions and verification are mine; Billive, Nómina Clara, NowMarket and Vektor FX document this in docs/uso_de_ia.md.</p>
+    <p>© 2026 Johan Esteban García Bautista · <a href="https://github.com/JohanGB/JohanGB.github.io">Source of this site</a></p>
+  </div>
+</footer>
+<script src="/assets/js/sitio.js" defer></script>
+</body>
+</html>

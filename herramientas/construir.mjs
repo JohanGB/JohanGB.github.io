@@ -36,7 +36,7 @@ const L = {
     saltar: 'Saltar al contenido', nav: 'Navegación principal', proyectos: 'Proyectos', metodo: 'Cómo trabajo', investigacion: 'Investigación',
     experiencia: 'Experiencia', contacto: 'Contacto', idioma: 'Idioma', temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
     cv: 'Descargar CV', cvOtro: 'CV en inglés', escribir: 'Escribirme', pista: 'Cada cifra lleva una nota al margen con su fuente y su método. El número de color junto a la cifra lleva a su nota.',
-    fuente: 'Fuente', metodoK: 'Método', verRepo: 'Ver en el repositorio', pruebas: 'pruebas en CI', pruebasLocal: 'pruebas locales', codigo: 'Código', demo: 'Página publicada',
+    fuente: 'Fuente', metodoK: 'Método', verRepo: 'Ver en el repositorio', pruebas: 'pruebas en CI', pruebasLocal: 'pruebas locales', codigo: 'Código', demo: 'Página publicada', datosPub: 'Datos publicados',
     comoSeHizo: 'Cómo se hizo', proyectosNota: 'Cada proyecto responde una pregunta concreta. Su cifra principal lleva al margen la fuente y el método.',
     metodoNota: 'Los mismos cuatro pasos en cada proyecto, para que cualquiera pueda repetir el resultado.', ejemplo: 'Dónde se ve',
     investigacionNota: 'Antes de los datos de negocio, la física: simulación, estadística y contraste con datos experimentales.',
@@ -56,7 +56,7 @@ const L = {
     saltar: 'Skip to content', nav: 'Main navigation', proyectos: 'Projects', metodo: 'How I work', investigacion: 'Research',
     experiencia: 'Experience', contacto: 'Contact', idioma: 'Language', temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
     cv: 'Download CV', cvOtro: 'CV in Spanish', escribir: 'Email me', pista: 'Every number carries a margin note with its source and method. The coloured number next to it jumps to the note.',
-    fuente: 'Source', metodoK: 'Method', verRepo: 'See it in the repository', pruebas: 'tests passing in CI', pruebasLocal: 'tests passing locally', codigo: 'Code', demo: 'Published page (Spanish)',
+    fuente: 'Source', metodoK: 'Method', verRepo: 'See it in the repository', pruebas: 'tests passing in CI', pruebasLocal: 'tests passing locally', codigo: 'Code', demo: 'Published page (Spanish)', datosPub: 'Published data',
     comoSeHizo: 'How it was built', proyectosNota: 'Each project answers one concrete question. Its main number carries its source and method in the margin.',
     metodoNota: 'The same four steps in every project, so anyone can reproduce the result.', ejemplo: 'Where to see it',
     investigacionNota: 'Before business data, physics: simulation, statistics and comparison against experimental data.',
@@ -177,7 +177,7 @@ function obra(p, l) {
     <h3 class="obra__nombre"><a href="${det}">${esc(t(p.nombre, l))}</a></h3>
     <p class="obra__pregunta">${esc(t(p.pregunta, l))}</p>
     <div class="obra__resultado">${figura}<p>${esc(t(p.metrica.etiqueta, l))}</p></div>
-    <p class="obra__pie"><a href="${det}">${L[l].comoSeHizo}</a>${p.enlaces?.codigo ? `<a href="${p.enlaces.codigo}">${L[l].codigo}</a>` : ''}${p.enlaces?.demo ? `<a href="${p.enlaces.demo}">${L[l].demo}</a>` : ''}<span><span class="num">${esc(t(p.pruebas, l))}</span> ${etqPruebas(p, l)}</span></p>
+    <p class="obra__pie"><a href="${det}">${L[l].comoSeHizo}</a>${p.enlaces?.codigo ? `<a href="${p.enlaces.codigo}">${L[l].codigo}</a>` : ''}${p.enlaces?.demo ? `<a href="${p.enlaces.demo}">${L[l].demo}</a>` : ''}${p.enlaces?.datos ? `<a href="${p.enlaces.datos}">${L[l].datosPub}</a>` : ''}<span><span class="num">${esc(t(p.pruebas, l))}</span> ${etqPruebas(p, l)}</span></p>
   </div>${lamina(LAM.proyectos[p.slug], l)}
   ${nota}
 </li>`;
@@ -329,7 +329,7 @@ function detalle(p, l) {
       <p class="detalle__pregunta">${esc(t(p.pregunta, l))}</p>
       ${p.enlaces?.codigo ? `<div class="acciones">
         <a class="btn btn--primario" href="${p.enlaces.codigo}">${L[l].codigo}</a>
-        ${p.enlaces.demo ? `<a class="btn" href="${p.enlaces.demo}">${L[l].demo}</a>` : ''}
+        ${p.enlaces.demo ? `<a class="btn" href="${p.enlaces.demo}">${L[l].demo}</a>` : ''}${p.enlaces.datos ? `<a class="btn" href="${p.enlaces.datos}">${L[l].datosPub}</a>` : ''}
       </div>` : `<p class="seccion__nota" style="margin-bottom:0">${esc(t(p.nota, l))}</p>`}
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
