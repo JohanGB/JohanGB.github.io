@@ -250,7 +250,7 @@
       "pruebas": 157,
       "ci": false,
       "pila": ["Python", "Polars", "PyArrow", "DuckDB", "GitHub Actions", "Kaggle"],
-      "nota": { "es": "En desarrollo. Datos: TRANSMILENIO S.A.", "en": "In progress. Data: TRANSMILENIO S.A." },
+      "nota": { "es": "Datos: TRANSMILENIO S.A.", "en": "Data: TRANSMILENIO S.A." },
       "enlaces": {
         "codigo": "https://github.com/JohanGB/LeaveBy",
         "datos": "https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico"
