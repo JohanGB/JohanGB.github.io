@@ -52,7 +52,7 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/#proyectos">Projects</a> / <span aria-current="page">Vektor FX</span></nav>
     <header class="detalle__cabeza">
-      <p class="detalle__meta">Probabilistic forecasting of the COP/USD rate, <span class="num">400+</span> tests passing in CI</p>
+      <p class="detalle__meta">Probabilistic forecasting of the COP/USD rate, <span class="num">500+</span> tests passing in CI</p>
       <h1 class="detalle__titulo">Vektor FX</h1>
       <p class="detalle__pregunta">What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?</p>
       <div class="acciones">
@@ -76,8 +76,8 @@
     <div class="capitulos">
       <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><p>It tests models that describe the uncertainty of the TRM (Colombian pesos per US dollar) and of six other currencies in pesos, with tests fixed in advance and run only once.</p></div></section>
       <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Data</h2><div class="capitulo__texto"><p>The TRM series (Colombian pesos per US dollar).</p></div></section>
-      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Method</h2><div class="capitulo__texto"><p>Preregistration locked by SHA-256 hash: hypotheses and metrics fixed before opening the test data.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>Dollar: the improvement was confirmed at 1 day (lightgbm_cuantiles, CRPS/base 0.977). At 5, 21 and 63 days it was not.</li><li>Second test (9 Dec 2026), at 1 day: improvement confirmed for the euro, yen, yuan, Swiss franc and Brazilian real (CRPS/base from 0.979 to 0.991). For the Mexican peso it was not confirmed.</li><li>Independent audit of the final test.</li><li>More than 400 automated tests in CI (GitHub Actions), on every change.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Method</h2><div class="capitulo__texto"><p>Preregistration locked by SHA-256 hash: hypotheses and metrics fixed before opening the test data. A traffic light computed from those tests blocks central forecasts wherever no hypothesis was confirmed (6 of 42 cells have one).</p></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>Dollar: the improvement was confirmed at 1 day (lightgbm_cuantiles, CRPS/base 0.977). At 5, 21 and 63 days it was not.</li><li>Second test (9 Dec 2026), at 1 day: improvement confirmed for the euro, yen, yuan, Swiss franc and Brazilian real (CRPS/base from 0.979 to 0.991). For the Mexican peso it was not confirmed.</li><li>Independent audit of the final test.</li><li>More than 500 automated tests in CI (GitHub Actions), on every change.</li></ul></div></section>
       <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitations</h2><div class="capitulo__texto"><ul><li>The improvements are small: between 1% and 2% against the baseline.</li><li>The second test is retrospective and partly seen: the TRM, which is part of every cross rate, was already known.</li><li>Not financial advice; the ranges describe uncertainty.</li></ul></div></section>
     </div>
     <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md">AI usage documented in this project</a></p>

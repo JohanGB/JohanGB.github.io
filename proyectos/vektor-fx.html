@@ -52,7 +52,7 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/#proyectos">Proyectos</a> / <span aria-current="page">Vektor FX</span></nav>
     <header class="detalle__cabeza">
-      <p class="detalle__meta">Pronóstico probabilístico de la TRM, <span class="num">más de 400</span> pruebas en CI</p>
+      <p class="detalle__meta">Pronóstico probabilístico de la TRM, <span class="num">más de 500</span> pruebas en CI</p>
       <h1 class="detalle__titulo">Vektor FX</h1>
       <p class="detalle__pregunta">¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?</p>
       <div class="acciones">
@@ -76,8 +76,8 @@
     <div class="capitulos">
       <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problema</h2><div class="capitulo__texto"><p>Pone a prueba, con pruebas fijadas de antemano y corridas una sola vez, modelos que describen la incertidumbre de la TRM (pesos por dólar) y de otras seis divisas en pesos.</p></div></section>
       <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Datos</h2><div class="capitulo__texto"><p>Serie de la TRM (pesos por dólar).</p></div></section>
-      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Método</h2><div class="capitulo__texto"><p>Prerregistro con candado por hash SHA-256: hipótesis y métricas fijadas antes de abrir los datos de prueba.</p></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validación</h2><div class="capitulo__texto"><ul><li>Dólar: se confirmó la mejora a 1 día (lightgbm_cuantiles, CRPS/base 0,977). A 5, 21 y 63 días no se confirmó.</li><li>Segunda prueba (9-dic-2026), a 1 día: mejora confirmada en euro, yen, yuan, franco suizo y real (CRPS/base de 0,979 a 0,991). En el peso mexicano no se confirmó.</li><li>Auditoría independiente de la prueba final.</li><li>Más de 400 pruebas automáticas en CI (GitHub Actions), en cada cambio.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Método</h2><div class="capitulo__texto"><p>Prerregistro con candado por hash SHA-256: hipótesis y métricas fijadas antes de abrir los datos de prueba. Un semáforo calculado de esas pruebas impide mostrar un pronóstico central donde no hay una hipótesis aprobada (6 de 42 casillas la tienen).</p></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validación</h2><div class="capitulo__texto"><ul><li>Dólar: se confirmó la mejora a 1 día (lightgbm_cuantiles, CRPS/base 0,977). A 5, 21 y 63 días no se confirmó.</li><li>Segunda prueba (9-dic-2026), a 1 día: mejora confirmada en euro, yen, yuan, franco suizo y real (CRPS/base de 0,979 a 0,991). En el peso mexicano no se confirmó.</li><li>Auditoría independiente de la prueba final.</li><li>Más de 500 pruebas automáticas en CI (GitHub Actions), en cada cambio.</li></ul></div></section>
       <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitaciones</h2><div class="capitulo__texto"><ul><li>Las mejoras son pequeñas: entre el 1 % y el 2 % frente a la línea base.</li><li>La segunda prueba es retrospectiva y parcialmente vista: la TRM, que es parte de cada cruce, ya se conocía.</li><li>No es asesoría financiera; los rangos describen incertidumbre.</li></ul></div></section>
     </div>
     <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md">Uso de IA documentado en este proyecto</a></p>
