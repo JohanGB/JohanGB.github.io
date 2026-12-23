@@ -52,7 +52,7 @@
   <div class="contenedor">
     <nav class="migas" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/#proyectos">Projects</a> / <span aria-current="page">Nómina Clara</span></nav>
     <header class="detalle__cabeza">
-      <p class="detalle__meta">Labor compliance, <span class="num">72</span> tests passing in CI</p>
+      <p class="detalle__meta">Labor compliance, <span class="num">198</span> tests passing in CI</p>
       <h1 class="detalle__titulo">Nómina Clara</h1>
       <p class="detalle__pregunta">What does a shift, an overtime hour or a contract settlement really cost now that Colombia's Law 2466 changes the rules on staggered dates?</p>
       <div class="acciones">
@@ -62,10 +62,10 @@
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
           <h2 class="subtitulo">Main result</h2>
-          <span class="cifra num">36<small>rules</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Note 1: source and method">1</a></span>
-          <p>with norm, article, official URL and literal quote</p>
+          <span class="cifra num">55<small>rules</small><a class="llamada" href="#nota-1" id="llamada-1" aria-label="Note 1: source and method">1</a></span>
+          <p>with validity dates and source; 63 of their 67 versions verified against the official text</p>
           <h2 class="subtitulo">How it was checked</h2>
-          <ul class="chequeos"><li><strong>Surcharges computed minute by minute with the rule in force that day</strong>36 rules with norm, article, official URL, consultation date and literal quote</li><li><strong>Full settlement: severance, interest, bonus, vacation and indemnity</strong>The loader rejects any rule marked verified without a primary source</li></ul>
+          <ul class="chequeos"><li><strong>Surcharges computed minute by minute with the rule in force that day</strong>55 rules with validity dates and source; verified ones store official URL, consultation date and literal quote</li><li><strong>Full settlement: severance, interest, bonus, vacation and indemnity</strong>The loader rejects any rule marked verified without a primary source</li></ul>
           <ol class="flujo" aria-label="Data flow"><li><span>Official norm</span></li><li><span>Rule in YAML</span></li><li><span>Rule in force by date</span></li><li><span>Minute by minute</span></li><li><span>Result with citation</span></li></ol>
           <p class="pila">Python, hypothesis, YAML</p>
         </div>
@@ -74,11 +74,11 @@
       
     </header>
     <div class="capitulos">
-      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><ul><li>Laws 2466 of 2025 and 2101 of 2021 change the rules on staggered dates: night work starts at 7 p.m. from 25 December 2025; the Sunday surcharge rises from 75 % to 80 %, 90 % and 100 % between 2025 and 2027; the maximum week drops from 47 to 42 hours.</li><li>The same shift is paid differently depending on its date, so the engine evaluates every minute with the rule in force that day.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Data</h2><div class="capitulo__texto"><ul><li>36 rules in reglas/parametros.yaml with value, validity window, source, status, norm, article, official URL, consultation date and literal quote. No legal value is hard-coded in Python.</li><li>Colombian holidays and the shift roster to compute.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><ul><li>Laws 2466 of 2025 and 2101 of 2021 change the rules on staggered dates: night work starts at 7 p.m. from 26 December 2025; the Sunday surcharge rises from 75 % to 80 %, 90 % and 100 % between 2025 and 2027; the maximum week drops from 47 to 42 hours.</li><li>The same shift is paid differently depending on its date, so the engine evaluates every minute with the rule in force that day.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-datos"><h2 id="c-datos"><span>2</span>Data</h2><div class="capitulo__texto"><ul><li>55 rules (67 dated versions) in reglas/parametros.yaml with value, validity date, source and status; the 63 verified versions also store the official URL, consultation date and a literal quote. No legal value is hard-coded in Python.</li><li>Colombian holidays and the shift roster to compute.</li></ul></div></section>
       <section class="capitulo" aria-labelledby="c-metodo"><h2 id="c-metodo"><span>3</span>Method</h2><div class="capitulo__texto"><ul><li>Surcharges and overtime minute by minute, split by component (night, overtime, Sunday), with daily and weekly cap alerts.</li><li>Occasional and habitual compensatory rest; part-time work with proportional minimum wage (Decree 2616 of 2013).</li><li>Employer cost with contributions, the art. 114-1 exemption and the IBC cap.</li><li>Settlement for indefinite, fixed-term and per-project contracts: severance, interest, bonus, vacation, art. 64 indemnity and art. 65 late-payment penalty.</li></ul></div></section>
-      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>&quot;Verified&quot; means the value and validity were read from a primary source on the recorded date; the loader rejects a verified rule without URL and date.</li><li>Every result line carries its citations.</li><li>72 automated tests, including property-based tests with hypothesis.</li></ul></div></section>
-      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitations</h2><div class="capitulo__texto"><ul><li>Not every rule is verified yet: those that are not stay marked &quot;to verify&quot; with the exact link to their source.</li><li>Version 0.3: employer view only for now; the employee view comes next.</li><li>Not legal advice. Every citation links to the official text; check it before a real case.</li></ul></div></section>
+      <section class="capitulo" aria-labelledby="c-validacion"><h2 id="c-validacion"><span>4</span>Validation</h2><div class="capitulo__texto"><ul><li>&quot;Verified&quot; means the value and validity were read from a primary source on the recorded date; the loader rejects a verified rule without URL and date.</li><li>Every result line carries its citations.</li><li>198 automated tests in CI, including property-based tests with hypothesis.</li></ul></div></section>
+      <section class="capitulo capitulo--limites" aria-labelledby="c-limitaciones"><h2 id="c-limitaciones"><span>5</span>Limitations</h2><div class="capitulo__texto"><ul><li>4 of the 67 rule versions are still marked &quot;to verify&quot;, with the reason stated.</li><li>Version 1.2.0: covers the employer, worker and settlement views; it does not yet model the 36 consecutive hours or the voluntary 100 % Sunday surcharge.</li><li>Not legal advice. Every citation links to the official text; check it before a real case.</li></ul></div></section>
     </div>
     <p class="enlace-suelto" style="margin-top:32px"><a href="https://github.com/JohanGB/nomina-clara/blob/main/docs/uso_de_ia.md">AI usage documented in this project</a></p>
     <section class="seccion" style="margin-top:72px" aria-labelledby="t-otros">
