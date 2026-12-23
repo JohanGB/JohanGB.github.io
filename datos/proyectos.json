@@ -33,7 +33,7 @@
           }
         }
       ],
-      "pruebas": 71,
+      "pruebas": 74,
       "pila": ["Python", "pandas", "LightGBM (evaluado)", "statsmodels", "JAX"],
       "nota": { "es": "Datos: SIPSA (DANE), NOAA", "en": "Data: SIPSA (DANE), NOAA" },
       "enlaces": { "codigo": "https://github.com/JohanGB/NowMarket", "demo": "/demo/mercado.html" },
@@ -60,8 +60,8 @@
           "en": ["Seasonal profile with a 2×12 moving average on log prices.", "Calibrated naive at 1, 2 and 3 months, with 80 % intervals from conformal calibration (CQR). LightGBM improved on validation but did not pass the deployment rule at 1 month (90 % CI [−0.7 %; +8.6 %]).", "SARIMAX with the ONI index gave no significant gain over naive; N-BEATS lost on every horizon."]
         },
         "validacion": {
-          "es": ["Protocolo fijado antes de ver la prueba: origen rodante sin fuga, selección en validación (2021-11 a 2023-10), regla de despliegue con IC 90 % por bootstrap en bloques y prueba 2023-11 a 2026-09. Una auditoría independiente encontró errores de método (D-030); se corrigieron y la prueba se repitió una sola vez, así que ya no sirve para decidir de nuevo.", "Resultado en la prueba (versión 1.1.0): ingenuo calibrado a los tres horizontes; 1 mes, error típico 9,7 % y cobertura 80,6 %; 2 meses, 16,0 % y 82,8 %; 3 meses, 20,2 % y 82,3 %.", "El consejo «suele subir/bajar» acierta el 78,2 % de las veces frente al 73,7 % de la línea base.", "72 pruebas automáticas que corren sin internet. Con JAX instalado, 71 pasan y 1 es un fallo esperado documentado; en Windows, donde la CI no instala JAX, se omiten 3 pruebas de N-BEATS y pasan 68."],
-          "en": ["Protocol fixed before seeing the test: leak-free rolling origin, selection on validation (2021-11 to 2023-10), a deployment rule with a 90 % block-bootstrap CI, and a test on 2023-11 to 2026-09. An independent audit found method errors (D-030); they were fixed and the test was rerun once, so it can no longer be used to decide again.", "Test results (version 1.1.0): calibrated naive on all three horizons; 1 month, typical error 9.7 % and coverage 80.6 %; 2 months, 16.0 % and 82.8 %; 3 months, 20.2 % and 82.3 %.", "The \"usually goes up/down\" advice is right 78.2 % of the time vs. a 73.7 % baseline.", "72 automated tests that run offline. With JAX installed, 71 pass and 1 is a documented expected failure; on Windows, where CI does not install JAX, 3 N-BEATS tests are skipped and 68 pass."]
+          "es": ["Protocolo fijado antes de ver la prueba: origen rodante sin fuga, selección en validación (2021-11 a 2023-10), regla de despliegue con IC 90 % por bootstrap en bloques y prueba 2023-11 a 2026-09. Una auditoría independiente encontró errores de método (D-030); se corrigieron y la prueba se repitió una sola vez, así que ya no sirve para decidir de nuevo.", "Resultado en la prueba (versión 1.1.0): ingenuo calibrado a los tres horizontes; 1 mes, error típico 9,7 % y cobertura 80,6 %; 2 meses, 16,0 % y 82,8 %; 3 meses, 20,2 % y 82,3 %.", "El consejo «suele subir/bajar» acierta el 78,2 % de las veces frente al 73,7 % de la línea base.", "74 pruebas automáticas que corren sin internet. Con JAX instalado pasan todas; en Windows, donde la CI no instala JAX, se omiten 3 pruebas de N-BEATS y pasan 71."],
+          "en": ["Protocol fixed before seeing the test: leak-free rolling origin, selection on validation (2021-11 to 2023-10), a deployment rule with a 90 % block-bootstrap CI, and a test on 2023-11 to 2026-09. An independent audit found method errors (D-030); they were fixed and the test was rerun once, so it can no longer be used to decide again.", "Test results (version 1.1.0): calibrated naive on all three horizons; 1 month, typical error 9.7 % and coverage 80.6 %; 2 months, 16.0 % and 82.8 %; 3 months, 20.2 % and 82.3 %.", "The \"usually goes up/down\" advice is right 78.2 % of the time vs. a 73.7 % baseline.", "74 automated tests that run offline. With JAX installed they all pass; on Windows, where CI does not install JAX, 3 N-BEATS tests are skipped and 71 pass."]
         },
         "limitaciones": {
           "es": ["El SIPSA mide el precio de venta mayorista en la central de abastos, con IVA, en pesos de cada mes. En una tienda el precio es mayor (transporte, mermas, margen). Sirve para anticipar subidas, bajadas y temporadas, no para saber cuánto pagará en la tienda.", "No es asesoría financiera."],
@@ -99,7 +99,7 @@
           "como": { "es": "Revisión independiente de la prueba final", "en": "Independent review of the final test" }
         }
       ],
-      "pruebas": { "es": "más de 400", "en": "400+" },
+      "pruebas": { "es": "más de 500", "en": "500+" },
       "ci": true,
       "pila": ["Python", "pandas", "statsmodels", "arch", "LightGBM"],
       "nota": { "es": "No es asesoría financiera", "en": "Not financial advice" },
@@ -126,14 +126,14 @@
           "en": ["The TRM series (Colombian pesos per US dollar)."]
         },
         "metodo": {
-          "es": ["Prerregistro con candado por hash SHA-256: hipótesis y métricas fijadas antes de abrir los datos de prueba."],
-          "en": ["Preregistration locked by SHA-256 hash: hypotheses and metrics fixed before opening the test data."]
+          "es": ["Prerregistro con candado por hash SHA-256: hipótesis y métricas fijadas antes de abrir los datos de prueba. Un semáforo calculado de esas pruebas impide mostrar un pronóstico central donde no hay una hipótesis aprobada (6 de 42 casillas la tienen)."],
+          "en": ["Preregistration locked by SHA-256 hash: hypotheses and metrics fixed before opening the test data. A traffic light computed from those tests blocks central forecasts wherever no hypothesis was confirmed (6 of 42 cells have one)."]
         },
         "validacion": {
           "es": ["Dólar: se confirmó la mejora a 1 día (lightgbm_cuantiles, CRPS/base 0,977). A 5, 21 y 63 días no se confirmó.",
-            "Segunda prueba (9-dic-2026), a 1 día: mejora confirmada en euro, yen, yuan, franco suizo y real (CRPS/base de 0,979 a 0,991). En el peso mexicano no se confirmó.", "Auditoría independiente de la prueba final.", "Más de 400 pruebas automáticas en CI (GitHub Actions), en cada cambio."],
+            "Segunda prueba (9-dic-2026), a 1 día: mejora confirmada en euro, yen, yuan, franco suizo y real (CRPS/base de 0,979 a 0,991). En el peso mexicano no se confirmó.", "Auditoría independiente de la prueba final.", "Más de 500 pruebas automáticas en CI (GitHub Actions), en cada cambio."],
           "en": ["Dollar: the improvement was confirmed at 1 day (lightgbm_cuantiles, CRPS/base 0.977). At 5, 21 and 63 days it was not.",
-            "Second test (9 Dec 2026), at 1 day: improvement confirmed for the euro, yen, yuan, Swiss franc and Brazilian real (CRPS/base from 0.979 to 0.991). For the Mexican peso it was not confirmed.", "Independent audit of the final test.", "More than 400 automated tests in CI (GitHub Actions), on every change."]
+            "Second test (9 Dec 2026), at 1 day: improvement confirmed for the euro, yen, yuan, Swiss franc and Brazilian real (CRPS/base from 0.979 to 0.991). For the Mexican peso it was not confirmed.", "Independent audit of the final test.", "More than 500 automated tests in CI (GitHub Actions), on every change."]
         },
         "limitaciones": {
           "es": ["Las mejoras son pequeñas: entre el 1 % y el 2 % frente a la línea base.",
@@ -172,7 +172,7 @@
           "como": { "es": "Reglas tributarias como datos, con fuente y vigencia; cada fila apunta a su archivo y huella SHA-256", "en": "Tax rules as data with source and validity; each row points to its file and SHA-256 fingerprint" }
         }
       ],
-      "pruebas": 138,
+      "pruebas": 144,
       "pila": ["Python", "pdfplumber", "UBL 2.1", "YAML", "scikit-learn"],
       "nota": { "es": "Los datos personales nunca salen del equipo", "en": "Personal data never leaves the device" },
       "enlaces": { "codigo": "https://github.com/JohanGB/billive" },
@@ -190,12 +190,12 @@
           "en": ["Invoices: ZIP → AttachedDocument XML → UBL 2.1 invoice, de-duplicated by CUFE.", "Statements: templates for AV Villas (credit card), Bancolombia, BBVA, Caja Social, Nequi, Nu account and Nu card, plus a generic reader for new banks.", "Personal data never leaves the local folder; account numbers are kept as last four digits only. PDF passwords are requested at the prompt or stored encrypted with the Windows account, outside the project."]
         },
         "metodo": {
-          "es": ["Categorías por reglas en YAML, registrando qué regla decidió. Un modelo entrenado (TF-IDF y regresión logística) solo sugiere.", "Salida real de dinero: egresos de los extractos menos transferencias entre productos propios.", "Costo de las cuentas: 4x1000, comisiones, su IVA, cuota de manejo y retenciones, por cuenta y mes.", "Deducción: 1 % de las compras con factura electrónica, con tope de 240 UVT (art. 336-5 del Estatuto Tributario).", "Alertas de precio: mismo producto y emisor, precio actual frente a la mediana anterior."],
-          "en": ["Rule-based categories in YAML, recording which rule decided. A trained model (TF-IDF and logistic regression) only suggests.", "Real outflow: statement outflows minus transfers between my own products.", "Cost of the accounts: 4x1000 tax, fees, their VAT, card fees and withholdings, per account and month.", "Deduction: 1 % of e-invoiced purchases, capped at 240 UVT (art. 336-5, Tax Code).", "Price alerts: same product and issuer, current price vs. previous median."]
+          "es": ["Categorías por reglas en YAML, registrando qué regla decidió. Un modelo entrenado (TF-IDF y regresión logística) solo sugiere.", "Salida real de dinero: egresos de los extractos menos transferencias entre productos propios. Se exporta a MyCents en un CSV cuya suma es ese mismo valor.", "Costo de las cuentas: 4x1000, comisiones, su IVA, cuota de manejo y retenciones, por cuenta y mes.", "Deducción: 1 % de las compras con factura electrónica, con IVA incluido (Concepto DIAN 003313 de 2024) y tope de 240 UVT (art. 336-5 del Estatuto Tributario). Regla leída en la fuente oficial.", "Alertas de precio: mismo producto y emisor, precio actual frente a la mediana anterior."],
+          "en": ["Rule-based categories in YAML, recording which rule decided. A trained model (TF-IDF and logistic regression) only suggests.", "Real outflow: statement outflows minus transfers between my own products. It is exported to MyCents as a CSV that adds up to that same figure.", "Cost of the accounts: 4x1000 tax, fees, their VAT, card fees and withholdings, per account and month.", "Deduction: 1 % of e-invoiced purchases, VAT included (DIAN opinion 003313 of 2024), capped at 240 UVT (art. 336-5, Tax Code). Rule read in the official source.", "Price alerts: same product and issuer, current price vs. previous median."]
         },
         "validacion": {
-          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "Costos bancarios comparados con un libro contable hecho a mano: coinciden 15 de 15 totales.", "143 pruebas automáticas; en la CI pasan 138 y 5 se omiten porque usan datos privados o Windows."],
-          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.", "143 automated tests; in CI, 138 pass and 5 are skipped because they use private data or Windows."]
+          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "Costos bancarios comparados con un libro contable hecho a mano: coinciden 15 de 15 totales.", "149 pruebas automáticas; en la CI pasan 144 y 5 se omiten porque usan datos privados o Windows."],
+          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.", "149 automated tests; in CI, 144 pass and 5 are skipped because they use private data or Windows."]
         },
         "limitaciones": {
           "es": ["Versión 0.3: el modelo entrenado no superó la línea base. En 85 textos de prueba, reglas más modelo acierta 39 % y la categoría habitual del emisor, 36 % (IC 95 % de la diferencia: −8 a +14 puntos). Por eso no decide ninguna cifra.", "Las alertas de precio necesitan dos compras del mismo producto en fechas distintas.", "No es asesoría tributaria ni financiera."],
@@ -347,7 +347,7 @@
           "como": { "es": "El cargador rechaza una regla marcada como verificada si no tiene fuente primaria", "en": "The loader rejects any rule marked verified without a primary source" }
         }
       ],
-      "pruebas": 198,
+      "pruebas": 203,
       "pila": ["Python", "hypothesis", "YAML"],
       "nota": { "es": "No es asesoría jurídica", "en": "Not legal advice" },
       "enlaces": { "codigo": "https://github.com/JohanGB/nomina-clara" },
@@ -369,8 +369,8 @@
           "en": ["Surcharges and overtime minute by minute, split by component (night, overtime, Sunday), with daily and weekly cap alerts.", "Occasional and habitual compensatory rest; part-time work with proportional minimum wage (Decree 2616 of 2013).", "Employer cost with contributions, the art. 114-1 exemption and the IBC cap.", "Settlement for indefinite, fixed-term and per-project contracts: severance, interest, bonus, vacation, art. 64 indemnity and art. 65 late-payment penalty."]
         },
         "validacion": {
-          "es": ["«Verificado» significa que el valor y la vigencia se leyeron en una fuente primaria en la fecha registrada; el cargador rechaza una regla verificada sin URL y fecha.", "Cada línea del resultado lleva sus citas.", "198 pruebas automáticas en CI, incluidas pruebas de propiedades con hypothesis."],
-          "en": ["\"Verified\" means the value and validity were read from a primary source on the recorded date; the loader rejects a verified rule without URL and date.", "Every result line carries its citations.", "198 automated tests in CI, including property-based tests with hypothesis."]
+          "es": ["«Verificado» significa que el valor y la vigencia se leyeron en una fuente primaria en la fecha registrada; el cargador rechaza una regla verificada sin URL y fecha.", "Cada línea del resultado lleva sus citas.", "203 pruebas automáticas en CI, incluidas pruebas de propiedades con hypothesis."],
+          "en": ["\"Verified\" means the value and validity were read from a primary source on the recorded date; the loader rejects a verified rule without URL and date.", "Every result line carries its citations.", "203 automated tests in CI, including property-based tests with hypothesis."]
         },
         "limitaciones": {
           "es": ["4 de las 67 versiones de reglas siguen «por verificar», con el motivo escrito.", "Versión 1.2.0: incluye las vistas de empleador, trabajador y liquidación; aún no modela las 36 horas sucesivas ni el 100 % dominical voluntario.", "No es asesoría jurídica. Cada cita enlaza el texto oficial; hay que revisarlo antes de un caso real."],
@@ -401,7 +401,7 @@
           "como": { "es": "Matriz local/remoto con conflicto explícito; descargas validadas con MD5 e integridad antes de reemplazar", "en": "Local/remote matrix with explicit conflicts; downloads validated with MD5 and integrity checks before replacing" }
         }
       ],
-      "pruebas": 195,
+      "pruebas": 214,
       "pila": ["Python", "Flet", "SQLite", "Google Drive API"],
       "nota": { "es": "Windows y Android", "en": "Windows and Android" },
       "enlaces": { "codigo": "https://github.com/JohanGB/App_HomeFinance" },
@@ -429,12 +429,12 @@
           "en": ["MVC architecture: the controller does not import Flet and is tested on its own.", "Analytics with GROUP BY on a covering index, never Pandas.", "Read-only enforced by SQLite (mode=ro, query_only=ON); editing requires a 5-minute session.", "Sync never merges: it compares the local fingerprint with Drive's headRevisionId; if both changed, nothing is overwritten and the user chooses.", "drive.file as the only permission; the token is stored in the OS credential store."]
         },
         "validacion": {
-          "es": ["Vista mensual completa: 11 ms con índice cubriente frente a 1.133 ms y 364 MB cargando todo en pandas (7.386 filas en Python frente a 1.000.000).", "Descargas atómicas validadas con MD5, integrity_check, foreign_key_check e identificador de entorno.", "Una prueba demuestra que el esquema nuevo y el migrado son idénticos.", "Windows y la sincronización se probaron contra Google Drive real. 195 pruebas automáticas."],
-          "en": ["Full monthly view: 11 ms with a covering index vs. 1,133 ms and 364 MB loading everything into pandas (7,386 rows in Python vs. 1,000,000).", "Atomic downloads validated with MD5, integrity_check, foreign_key_check and environment id.", "A test proves new and migrated schemas are identical.", "Windows and sync were tested against real Google Drive. 195 automated tests."]
+          "es": ["Vista mensual completa: 11 ms con índice cubriente frente a 1.133 ms y 364 MB cargando todo en pandas (7.386 filas en Python frente a 1.000.000).", "Descargas atómicas validadas con MD5, integrity_check, foreign_key_check e identificador de entorno.", "Una prueba demuestra que el esquema nuevo y el migrado son idénticos.", "Windows y la sincronización se probaron contra Google Drive real. 214 pruebas automáticas, en Linux y Windows."],
+          "en": ["Full monthly view: 11 ms with a covering index vs. 1,133 ms and 364 MB loading everything into pandas (7,386 rows in Python vs. 1,000,000).", "Atomic downloads validated with MD5, integrity_check, foreign_key_check and environment id.", "A test proves new and migrated schemas are identical.", "Windows and sync were tested against real Google Drive. 214 automated tests, on Linux and Windows."]
         },
         "limitaciones": {
-          "es": ["El archivo .db todavía no está cifrado: el PIN protege la aplicación, no el archivo.", "Android no se ha probado en un teléfono físico.", "La API de Drive no permite subidas condicionales, así que existe una carrera estrecha en la que gana el último en escribir (Drive conserva unos 30 días de revisiones).", "Un .db abierto por equipo: no hay fusión multiusuario concurrente."],
-          "en": ["The .db file is not encrypted yet: the PIN protects the app, not the file.", "Android has not been tested on a physical phone.", "Drive API v3 has no conditional upload, so a narrow last-writer-wins race exists (Drive keeps about 30 days of revisions).", "One open .db per device: no concurrent multi-user merge."]
+          "es": ["El archivo .db todavía no está cifrado: el PIN protege la aplicación, no el archivo.", "El APK de Android compila en la CI, pero no se ha probado en un teléfono físico.", "La API de Drive no permite subidas condicionales, así que existe una carrera estrecha en la que gana el último en escribir (Drive conserva unos 30 días de revisiones).", "Un .db abierto por equipo: no hay fusión multiusuario concurrente."],
+          "en": ["The .db file is not encrypted yet: the PIN protects the app, not the file.", "The Android APK builds in CI, but has not been tested on a physical phone.", "Drive API v3 has no conditional upload, so a narrow last-writer-wins race exists (Drive keeps about 30 days of revisions).", "One open .db per device: no concurrent multi-user merge."]
         }
       }
     },
@@ -545,12 +545,12 @@
           "en": ["One clock: only the collector thread has a timer; analyzer and writer wait on a queue without a timeout. That is why Gaming mode reaches zero.", "A leak is three conditions on the per-minute minimum over 30 minutes: growth of at least 64 MB and 10 %, Kendall tau ≥ 0.70, and a Theil-Sen slope over the last third of at least 33 % of the total, which separates a leak from a cache that fills up."]
         },
         "validacion": {
-          "es": ["Modo Gaming, 5 minutos: 0 ms de CPU, 0 cambios de contexto y 0 KB escritos (demonio). Activo: 0,04 % de CPU y 22,6 MB de RSS.", "Disco: el demonio real escribió unos 5,8 MB al día; en la simulación, los agregados piden 151 veces menos que una fila por proceso y tick.", "«Solo lectura» se comprueba: una prueba recorre el código y falla si aparece kill, terminate, subprocess, socket y similares.", "117 pruebas automáticas que pasan en la CI de GitHub; una es intermitente (depende de tiempos reales) y está pendiente de revisar."],
-          "en": ["Gaming mode, 5 minutes: 0 ms CPU, 0 context switches and 0 KB written (daemon). Active: 0.04 % CPU and 22.6 MB RSS.", "Disk: the real daemon wrote about 5.8 MB a day; in simulation, aggregates request 151 times less than one row per process and tick.", "\"Read-only\" is tested: a test walks the code and fails if kill, terminate, subprocess, socket and similar appear.", "117 automated tests that pass in GitHub CI; one is flaky (it depends on real timing) and is pending review."]
+          "es": ["Modo Gaming, 5 minutos: 0 ms de CPU, 0 cambios de contexto y 0 KB escritos (demonio). Activo: 0,04 % de CPU y 22,6 MB de RSS.", "Disco: el demonio real escribió unos 5,8 MB al día; en la simulación, los agregados piden 151 veces menos que una fila por proceso y tick.", "«Solo lectura» se comprueba: una prueba recorre el código y falla si aparece kill, terminate, subprocess, socket y similares.", "121 pruebas automáticas en la CI de GitHub: pasan 117 en Linux y 119 en Windows; el resto es propio del otro sistema. Una fuga de memoria provocada se detecta en los dos."],
+          "en": ["Gaming mode, 5 minutes: 0 ms CPU, 0 context switches and 0 KB written (daemon). Active: 0.04 % CPU and 22.6 MB RSS.", "Disk: the real daemon wrote about 5.8 MB a day; in simulation, aggregates request 151 times less than one row per process and tick.", "\"Read-only\" is tested: a test walks the code and fails if kill, terminate, subprocess, socket and similar appear.", "121 automated tests in GitHub CI: 117 pass on Linux and 119 on Windows; the rest belong to the other system. A memory leak created on purpose is detected on both."]
         },
         "limitaciones": {
-          "es": ["Las cifras son de Linux; en Windows solo se probó con dobles de prueba, no en un equipo real.", "Cero de CPU, no de RAM: en modo Gaming el proceso sigue en memoria.", "Los umbrales de fugas se calibraron con series sintéticas; un paseo aleatorio dispara alertas en el 2,3–6,1 % de los casos."],
-          "en": ["Figures are from Linux; on Windows it was only tested with test doubles, not on a real machine.", "Zero CPU, not zero RAM: in Gaming mode the process stays in memory.", "Leak thresholds were calibrated on synthetic series; a random walk triggers alerts in 2.3–6.1 % of cases."]
+          "es": ["Las cifras son de Linux. En Windows pasan las pruebas en un servidor real, pero falta usarlo a diario en un escritorio.", "Cero de CPU, no de RAM: en modo Gaming el proceso sigue en memoria.", "Los umbrales de fugas se calibraron con series sintéticas; un paseo aleatorio dispara alertas en el 2,3–6,1 % de los casos."],
+          "en": ["Figures are from Linux. On Windows the tests pass on a real server, but everyday desktop use is still pending.", "Zero CPU, not zero RAM: in Gaming mode the process stays in memory.", "Leak thresholds were calibrated on synthetic series; a random walk triggers alerts in 2.3–6.1 % of cases."]
         }
       }
     }
