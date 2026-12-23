@@ -247,7 +247,7 @@
           }
         }
       ],
-      "pruebas": 157,
+      "pruebas": 164,
       "ci": false,
       "pila": ["Python", "Polars", "PyArrow", "DuckDB", "GitHub Actions", "Kaggle"],
       "nota": { "es": "Datos: TRANSMILENIO S.A.", "en": "Data: TRANSMILENIO S.A." },
@@ -263,11 +263,11 @@
         "problema": {
           "es": [
             "Las aplicaciones de rutas dan una hora de llegada, pero no dicen qué tan seguido se cumple. La meta es responder «sal a esta hora y llegas a tiempo en 9 de cada 10 días como hoy».",
-            "Hoy da una primera respuesta para 6 trayectos troncales de prueba, con un margen medido en buses reales. Todavía no da esa probabilidad."
+            "Hoy da una primera respuesta entre cualquier par de estaciones, con un margen medido en buses reales. Todavía no da esa probabilidad."
           ],
           "en": [
             "Route apps give an arrival time but not how often it holds. The goal is to answer \"leave at this time and you arrive on time on 9 out of 10 days like today\".",
-            "Today it gives a first answer for 6 test trips on the BRT network, with a margin measured on real buses. It does not give that probability yet."
+            "Today it gives a first answer between any pair of BRT stations, with a margin measured on real buses. It does not give that probability yet."
           ]
         },
         "datos": {
@@ -283,13 +283,13 @@
         "metodo": {
           "es": [
             "Enrutador RAPTOR propio que busca la salida más tardía que aún llega a tiempo.",
-            "Margen empírico a partir de los intervalos entre buses grabados.",
+            "Margen empírico a partir de los intervalos entre buses grabados, medido aparte en troncal, dual, alimentador y zonal.",
             "Lectura de las validaciones por bloques: se cargan solo columnas permitidas, se cuenta cada 15 minutos y se suprime toda celda menor de 10. El crudo se borra en el mismo trabajo.",
             "Un flujo diario en GitHub Actions agrega los días nuevos y reprocesa los archivos que cambien."
           ],
           "en": [
             "Own RAPTOR router that finds the latest departure that still arrives on time.",
-            "Empirical margin from recorded gaps between buses.",
+            "Empirical margin from recorded gaps between buses, measured separately for BRT, dual, feeder and zonal services.",
             "Validations are read in blocks: only allowed columns are loaded, counts are per 15 minutes and every cell under 10 is suppressed. Raw files are deleted in the same job.",
             "A daily GitHub Actions workflow adds new days and reprocesses files that change."
           ]
@@ -298,12 +298,12 @@
           "es": [
             "Los días muy bajos se compararon con el archivo original, operador por operador. En 21 casos faltan operadores completos desde la fuente; por ejemplo, 16 de 20 en el zonal del 29-abr-2023.",
             "El total de un día se suma sobre todos los archivos: el 17-dic-2026, el 20 % del zonal llegó en archivos posteriores.",
-            "Pares de prueba del enrutador verificados contra el horario oficial y 157 pruebas automáticas, con pruebas por propiedades."
+            "Pares de prueba del enrutador verificados contra el horario oficial y 164 pruebas automáticas, con pruebas por propiedades."
           ],
           "en": [
             "Very low days were compared with the original file, operator by operator. In 21 cases whole operators are missing at the source; for example, 16 of 20 in the zonal file for 29 Apr 2023.",
             "A day's total is summed over all files: on 17 Dec 2026, 20 % of zonal records arrived in later files.",
-            "Router test pairs checked against the official timetable, and 157 automated tests, including property-based ones."
+            "Router test pairs checked against the official timetable, and 164 automated tests, including property-based ones."
           ]
         },
         "limitaciones": {
