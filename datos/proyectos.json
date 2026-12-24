@@ -147,6 +147,130 @@
       "uso_de_ia": "https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md"
     },
     {
+      "slug": "futbol",
+      "nombre": {"es": "Probabilidades de fútbol", "en": "Football probabilities"},
+      "tipo": {"es": "Modelo predictivo de resultados", "en": "Predictive model for match results"},
+      "pregunta": {
+        "es": "¿Qué tan probable es que gane el local, que empaten o que haya más de dos goles, antes de que ruede el balón?",
+        "en": "How likely is a home win, a draw or more than two goals, before the ball starts rolling?"
+      },
+      "metrica": {
+        "valor": {"es": "8,5", "en": "8.5"},
+        "unidad": "%",
+        "etiqueta": {
+          "es": "menos error que las frecuencias de cada liga al decir quién gana",
+          "en": "less error than each league’s frequencies on who wins"
+        },
+        "fuente": {
+          "es": "Prueba final del proyecto: 3.504 partidos de 2024-25 y 2025-26 en cinco ligas (reports/prueba_final.md)",
+          "en": "The project’s final test: 3,504 matches from 2024-25 and 2025-26 in five leagues (reports/prueba_final.md)"
+        },
+        "metodo": {
+          "es": "Log loss del modelo frente a las frecuencias históricas de cada liga; Diebold-Mariano con ajuste de Holm, p < 0,0001; una sola corrida con plan y código sellados antes",
+          "en": "Log loss of the model against each league’s historical frequencies; Diebold-Mariano with Holm adjustment, p < 0.0001; a single run with plan and code sealed beforehand"
+        },
+        "destacada": false
+      },
+      "comprobaciones": [
+        {
+          "resultado": {
+            "es": "Cuando dijo 75 %, pasó el 74 % de las veces",
+            "en": "When it said 75 %, it happened 74 % of the time"
+          },
+          "como": {
+            "es": "Calibración sobre las temporadas de prueba; pendientes de 0,97 a 1,06 en quién gana (ideal: 1)",
+            "en": "Calibration on the test seasons; slopes from 0.97 to 1.06 on who wins (ideal: 1)"
+          }
+        },
+        {
+          "resultado": {
+            "es": "Cuatro de cinco mercados superan las frecuencias; «ambos marcan» no",
+            "en": "Four of five markets beat the frequencies; “both teams score” does not"
+          },
+          "como": {
+            "es": "El criterio de éxito se escribió antes de abrir los datos y el resultado negativo también se publica",
+            "en": "The success rule was written before opening the data, and the negative result is published too"
+          }
+        },
+        {
+          "resultado": {
+            "es": "Un detector atrapa 9 de 9 fugas de información sembradas a propósito",
+            "en": "A detector catches 9 of 9 information leaks planted on purpose"
+          },
+          "como": {
+            "es": "Cada pronóstico usa solo lo que se sabía a las 23:59 del día anterior al partido",
+            "en": "Each forecast uses only what was known at 23:59 on the day before the match"
+          }
+        }
+      ],
+      "pruebas": 153,
+      "pila": ["Python", "pandas", "SciPy", "LightGBM", "GitHub Actions"],
+      "nota": {"es": "El código se abre en los próximos días. No es asesoría de apuestas.", "en": "The code will be opened in the next few days. Not betting advice."},
+      "enlaces": {"demo": "/demo/futbol.html", "demo_en": "/demo/futbol.html?en"},
+      "flujo": {
+        "es": [
+          "Datos abiertos",
+          "Corte del día anterior",
+          "Escalera de modelos",
+          "Prueba final sellada",
+          "Pronóstico antes del partido"
+        ],
+        "en": ["Open data", "Day-before cut-off", "Ladder of models", "Sealed final test", "Forecast before the match"]
+      },
+      "detalle": {
+        "problema": {
+          "es": [
+            "Dar probabilidades honestas de un partido: quién gana, cuántos goles habrá, si marcan ambos, y los córners y tarjetas. No se busca adivinar el resultado, sino que un 60 % ocurra 6 de cada 10 veces."
+          ],
+          "en": [
+            "Give honest probabilities for a match: who wins, how many goals there will be, whether both teams score, and corners and cards. The aim is not to guess the result but for a 60 % to happen 6 times out of 10."
+          ]
+        },
+        "datos": {
+          "es": [
+            "32.691 partidos de 2006-07 a 2023-24 para desarrollar y 3.504 de 2024-25 y 2025-26 para la prueba, en las primeras divisiones de Inglaterra, España, Italia, Alemania y Francia.",
+            "Fuentes abiertas: football-datasets (PDDL) y openfootball (dominio público). Cada archivo tiene su huella SHA-256."
+          ],
+          "en": [
+            "32,691 matches from 2006-07 to 2023-24 for development and 3,504 from 2024-25 and 2025-26 for the test, in the top divisions of England, Spain, Italy, Germany and France.",
+            "Open sources: football-datasets (PDDL) and openfootball (public domain). Every file has its SHA-256 fingerprint."
+          ]
+        },
+        "metodo": {
+          "es": [
+            "Una escalera: frecuencias de la liga, Elo, Poisson, Dixon-Coles, binomial negativa y gradient boosting con calibración. Un modelo más complejo solo avanza si le gana al anterior con significancia.",
+            "Reentrenamiento cada lunes con todo lo anterior, sin mirar el futuro.",
+            "Los modelos ganadores quedaron sellados con sus huellas. Con ellos se pronostican los partidos que vienen; cada pronóstico queda fijo desde el día del partido y después se califica."
+          ],
+          "en": [
+            "A ladder: league frequencies, Elo, Poisson, Dixon-Coles, negative binomial and calibrated gradient boosting. A more complex model only moves up if it beats the previous one significantly.",
+            "Retraining every Monday with everything before it, never looking ahead.",
+            "The winning models were sealed with their fingerprints. They forecast the upcoming matches; each forecast is frozen from match day on and graded afterwards."
+          ]
+        },
+        "validacion": {
+          "es": [
+            "Plan prerregistrado y prueba final corrida una sola vez: quién gana 8,5 %, tarjetas 6,1 %, córners 2,0 % y goles 1,8 % mejor que las frecuencias; ambos marcan 0,6 %, no confirmado.",
+            "Un análisis posterior mostró que en córners la mejora no se distingue de usar simplemente las frecuencias del último año."
+          ],
+          "en": [
+            "Preregistered plan and a final test run only once: who wins 8.5 %, cards 6.1 %, corners 2.0 % and goals 1.8 % better than the frequencies; both teams score 0.6 %, not confirmed.",
+            "A later analysis showed that for corners the gain cannot be told apart from simply using last year’s frequencies."
+          ]
+        },
+        "limitaciones": {
+          "es": [
+            "Los resultados de la temporada en curso llegan con retraso: el 24 de diciembre de 2026 la fuente abierta iba hasta el 20 de septiembre. La página dice siempre hasta qué fecha sabe el modelo.",
+            "No se comparó con las casas de apuestas, porque no hay cuotas gratuitas con fecha válida, ni conoce lesiones ni alineaciones. No es asesoría de apuestas."
+          ],
+          "en": [
+            "Results for the current season arrive late: on 24 December 2026 the open source went up to 20 September. The page always states the date up to which the model knows.",
+            "It was not compared with bookmakers, because there are no free odds with a valid date, and it knows nothing about injuries or line-ups. Not betting advice."
+          ]
+        }
+      }
+    },
+    {
       "slug": "billive",
       "nombre": { "es": "Billive", "en": "Billive" },
       "tipo": { "es": "Finanzas personales y tributación", "en": "Personal finance and tax" },
@@ -172,7 +296,7 @@
           "como": { "es": "Reglas tributarias como datos, con fuente y vigencia; cada fila apunta a su archivo y huella SHA-256", "en": "Tax rules as data with source and validity; each row points to its file and SHA-256 fingerprint" }
         }
       ],
-      "pruebas": 147,
+      "pruebas": 168,
       "pila": ["Python", "pdfplumber", "UBL 2.1", "YAML", "scikit-learn"],
       "nota": { "es": "Los datos personales nunca salen del equipo", "en": "Personal data never leaves the device" },
       "enlaces": { "codigo": "https://github.com/JohanGB/billive" },

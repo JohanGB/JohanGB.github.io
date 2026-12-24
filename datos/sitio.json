@@ -19,8 +19,8 @@
     "en": "Data tools that show where every number comes from and how it was checked."
   },
   "cuerpo": {
-    "es": "Siete proyectos propios, en constante actualización, con datos reales de Colombia y software local: facturas de la DIAN, precios del DANE, normas laborales vigentes. En cada uno separo lo medido de lo supuesto, publico las limitaciones y dejo pruebas automáticas que cualquiera puede repetir.",
-    "en": "Seven personal projects, continuously updated, built on real Colombian data and local software: DIAN e-invoices, DANE prices, current labor law. In each one I separate what was measured from what was assumed, publish the limitations, and ship automated tests anyone can rerun."
+    "es": "Nueve proyectos propios, en constante actualización, con datos reales de Colombia y software local: facturas de la DIAN, precios del DANE, normas laborales vigentes. En cada uno separo lo medido de lo supuesto, publico las limitaciones y dejo pruebas automáticas que cualquiera puede repetir.",
+    "en": "Nine personal projects, continuously updated, built on real Colombian data and local software: DIAN e-invoices, DANE prices, current labor law. In each one I separate what was measured from what was assumed, publish the limitations, and ship automated tests anyone can rerun."
   },
   "ficha": [
     {
@@ -126,8 +126,8 @@
         "en": "Whatever does not reconcile goes to review instead of being guessed, and every project publishes its limitations and automated tests anyone can rerun."
       },
       "ejemplo": {
-        "es": "Los siete proyectos",
-        "en": "All seven projects"
+        "es": "Los nueve proyectos",
+        "en": "All nine projects"
       }
     }
   ],
@@ -155,20 +155,7 @@
           "Results communicated through visualizations and a technical report, with version-controlled code on GitHub."
         ]
       },
-      "enlace": "https://github.com/JohanGB/Proyect-Scotogenic-Model",
-      "imagen": {
-        "src": "/assets/img/tesis-densidad-reliquia.webp",
-        "ancho": 800,
-        "alto": 600,
-        "alt": {
-          "es": "Densidad reliquia Ωh² frente a la masa de los tres candidatos a materia oscura, entre 100 y 900 GeV, con la banda observada",
-          "en": "Relic density Ωh² versus mass for the three dark matter candidates, between 100 and 900 GeV, with the observed band"
-        },
-        "pie": {
-          "es": "Barrido MCMC: densidad reliquia de los tres candidatos frente a su masa. Gráfica del repositorio de la tesis.",
-          "en": "MCMC scan: relic density of the three candidates versus their mass. Plot from the thesis repository."
-        }
-      }
+      "enlace": "https://github.com/JohanGB/Proyect-Scotogenic-Model"
     },
     {
       "titulo": {
