@@ -205,8 +205,8 @@
       ],
       "pruebas": 153,
       "pila": ["Python", "pandas", "SciPy", "LightGBM", "GitHub Actions"],
-      "nota": {"es": "El código se abre en los próximos días. No es asesoría de apuestas.", "en": "The code will be opened in the next few days. Not betting advice."},
-      "enlaces": {"demo": "/demo/futbol.html", "demo_en": "/demo/futbol.html?en"},
+      "nota": {"es": "No es asesoría de apuestas", "en": "Not betting advice"},
+      "enlaces": {"codigo": "https://github.com/JohanGB/futbol", "demo": "/demo/futbol.html", "demo_en": "/demo/futbol.html?en"},
       "flujo": {
         "es": [
           "Datos abiertos",
@@ -217,6 +217,7 @@
         ],
         "en": ["Open data", "Day-before cut-off", "Ladder of models", "Sealed final test", "Forecast before the match"]
       },
+      "imagen": {"src": "/assets/img/futbol.webp", "ancho": 1200, "alto": 750, "alt": {"es": "Página de pronósticos con las probabilidades de cada partido", "en": "Forecast page with the probabilities of each match"}, "pie": {"es": "La página de pronósticos, con los partidos del 26 de diciembre de 2026.", "en": "The forecast page, with the matches of 26 December 2026."}},
       "detalle": {
         "problema": {
           "es": [
@@ -304,6 +305,7 @@
         "es": ["ZIP del correo", "XML UBL 2.1", "9 chequeos", "Cuadre de saldos", "Tablero"],
         "en": ["Email ZIP", "UBL 2.1 XML", "9 checks", "Balance check", "Dashboard"]
       },
+      "imagen": {"src": "/assets/img/billive.webp", "ancho": 1200, "alto": 750, "alt": {"es": "Tablero de Billive: gasto por categoría y por mes", "en": "Billive dashboard: spending by category and month"}, "pie": {"es": "El tablero que genera el programa, con datos inventados.", "en": "The dashboard the program generates, with made-up data."}},
       "detalle": {
         "problema": {
           "es": ["Convierte las facturas electrónicas de la DIAN (los ZIP que llegan al correo) y los extractos bancarios en respuestas concretas: en qué se fue la plata, cuánto salió de verdad de las cuentas, cuánto se puede deducir en renta por el 1 % de compras con factura electrónica y qué productos subieron de precio."],
@@ -318,8 +320,8 @@
           "en": ["Rule-based categories in YAML, recording which rule decided. A trained model (TF-IDF and logistic regression) only suggests.", "Real outflow: statement outflows minus transfers between my own products. It is exported to MyCents as a CSV that adds up to that same figure.", "Cost of the accounts: 4x1000 tax, fees, their VAT, card fees and withholdings, per account and month.", "Deduction: 1 % of e-invoiced purchases, VAT included (DIAN opinion 003313 of 2024), capped at 240 UVT (art. 336-5, Tax Code). Rule read in the official source.", "Price alerts: same product and issuer, current price vs. previous median."]
         },
         "validacion": {
-          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "Costos bancarios comparados con un libro contable hecho a mano: coinciden 15 de 15 totales.", "Probado con 47 facturas reales de 10 emisores: las 47 concilian.", "152 pruebas automáticas; en la CI pasan 147 y 5 se omiten porque usan datos privados o Windows."],
-          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.", "Tested on 47 real invoices from 10 issuers: all 47 reconcile.", "152 automated tests; in CI, 147 pass and 5 are skipped because they use private data or Windows."]
+          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "Costos bancarios comparados con un libro contable hecho a mano: coinciden 15 de 15 totales.", "Probado con 47 facturas reales de 10 emisores: las 47 concilian.", "168 pruebas automáticas; en la CI pasan 163 y 5 se omiten porque usan datos privados o Windows."],
+          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.", "Tested on 47 real invoices from 10 issuers: all 47 reconcile.", "168 automated tests; in CI, 163 pass and 5 are skipped because they use private data or Windows."]
         },
         "limitaciones": {
           "es": ["Versión 0.3: el modelo entrenado no superó la línea base. En 85 textos de prueba, reglas más modelo acierta 39 % y la categoría habitual del emisor, 36 % (IC 95 % de la diferencia: −8 a +14 puntos). Por eso no decide ninguna cifra.", "Las alertas de precio necesitan dos compras del mismo producto en fechas distintas.", "No es asesoría tributaria ni financiera."],
@@ -479,6 +481,7 @@
         "es": ["Norma oficial", "Regla en YAML", "Regla vigente por fecha", "Minuto a minuto", "Resultado con cita"],
         "en": ["Official norm", "Rule in YAML", "Rule in force by date", "Minute by minute", "Result with citation"]
       },
+      "imagen": {"src": "/assets/img/nomina-clara.webp", "ancho": 1200, "alto": 640, "alt": {"es": "Inicio de Nómina Clara con tres preguntas: quincena, liquidación y cuadro de turnos", "en": "Nómina Clara home with three questions: pay slip, settlement and shift roster"}, "pie": {"es": "La página del programa, que funciona en el navegador. Está en español.", "en": "The program’s page, which runs in the browser. It is in Spanish."}},
       "detalle": {
         "problema": {
           "es": ["La Ley 2466 de 2025 y la Ley 2101 de 2021 cambian las reglas en fechas escalonadas: el trabajo nocturno empieza a las 7 p. m. desde el 26 de diciembre de 2025; el recargo dominical sube de 75 % a 80 %, 90 % y 100 % entre 2025 y 2027; la jornada máxima baja de 47 a 42 horas semanales.", "Un mismo turno se paga distinto según su fecha, así que el motor evalúa cada minuto con la regla vigente ese día."],

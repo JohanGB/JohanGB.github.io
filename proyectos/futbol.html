@@ -56,7 +56,10 @@
       <p class="detalle__meta">Modelo predictivo de resultados, <span class="num">153</span> pruebas en CI</p>
       <h1 class="detalle__titulo">Probabilidades de fútbol</h1>
       <p class="detalle__pregunta">¿Qué tan probable es que gane el local, que empaten o que haya más de dos goles, antes de que ruede el balón?</p>
-      <div class="acciones"><a class="btn btn--primario" href="/demo/futbol.html">Página publicada</a></div><p class="seccion__nota" style="margin:16px 0 0">El código se abre en los próximos días. No es asesoría de apuestas.</p>
+      <div class="acciones">
+        <a class="btn btn--primario" href="https://github.com/JohanGB/futbol">Código</a>
+        <a class="btn" href="/demo/futbol.html">Página publicada</a>
+      </div>
     </header>
     <section class="historia historia--a h-futbol" aria-labelledby="h-futbol">
   <div class="historia__in">
@@ -73,6 +76,19 @@
     <p class="historia__limite">No es asesoría de apuestas y no se comparó con las casas de apuestas.</p>
   </div>
 </section>
+    <section class="probar h-futbol" aria-labelledby="p-futbol">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="p-futbol">Juega el mismo partido 100 veces</h2>
+    <p class="historia__entrada">Una probabilidad no dice qué va a pasar: dice qué tan seguido pasaría. Elige un partido, juégalo y mira cuántas veces falla el favorito.</p>
+    <div class="probar__caja" data-probar="futbol" data-datos="https://raw.githubusercontent.com/JohanGB/futbol/main/pronosticos/web.json /demo/futbol-datos.json"><noscript>Esta parte necesita JavaScript.</noscript></div>
+  </div>
+</section>
+    <section class="resultados h-futbol" aria-labelledby="r-futbol">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="r-futbol">En cuatro de cinco preguntas, el modelo sabe más que el promedio</h2>
+    <figure class="historia__fig"><div class="historia__ancha"><svg viewBox="0 0 1000 350" role="img" aria-label="En cuatro de cinco preguntas, el modelo sabe más que el promedio. Cuánto baja el error frente a usar solo las frecuencias de cada liga, en los 3.504 partidos de la prueba final. La barra vacía no pasó el examen."><text x="230" y="31" class="r-et" text-anchor="end">Quién gana</text><rect x="250" y="0" width="624.1" height="46" class="r-fuerte"/><text x="888.1" y="33" class="r-num">8,5 %</text><text x="230" y="105" class="r-et" text-anchor="end">Tarjetas</text><rect x="250" y="74" width="447.3" height="46" class="r-fuerte"/><text x="711.3" y="107" class="r-num">6,1 %</text><text x="230" y="179" class="r-et" text-anchor="end">Córners</text><rect x="250" y="148" width="145.2" height="46" class="r-fuerte"/><text x="409.2" y="181" class="r-num">2,0 %</text><text x="230" y="253" class="r-et" text-anchor="end">Más de 2,5 goles</text><rect x="250" y="222" width="129.1" height="46" class="r-fuerte"/><text x="393.1" y="255" class="r-num">1,8 %</text><text x="230" y="327" class="r-et" text-anchor="end">Ambos marcan</text><rect x="250" y="296" width="41.8" height="46" class="r-hueco"/><text x="305.8" y="329" class="r-num">0,6 %</text><text x="409.8" y="326" class="r-nota">puede ser casualidad</text></svg></div><div class="historia__alta"><svg viewBox="0 0 380 330" role="img" aria-label="En cuatro de cinco preguntas, el modelo sabe más que el promedio. Cuánto baja el error frente a usar solo las frecuencias de cada liga, en los 3.504 partidos de la prueba final. La barra vacía no pasó el examen."><text x="0" y="14" class="r-et">Quién gana</text><rect x="0" y="20" width="306.4" height="28" class="r-fuerte"/><text x="314.4" y="40" class="r-num">8,5 %</text><text x="0" y="80" class="r-et">Tarjetas</text><rect x="0" y="86" width="219.6" height="28" class="r-fuerte"/><text x="227.6" y="106" class="r-num">6,1 %</text><text x="0" y="146" class="r-et">Córners</text><rect x="0" y="152" width="71.3" height="28" class="r-fuerte"/><text x="79.3" y="172" class="r-num">2,0 %</text><text x="0" y="212" class="r-et">Más de 2,5 goles</text><rect x="0" y="218" width="63.4" height="28" class="r-fuerte"/><text x="71.4" y="238" class="r-num">1,8 %</text><text x="0" y="278" class="r-et">Ambos marcan</text><rect x="0" y="284" width="20.5" height="28" class="r-hueco"/><text x="28.5" y="304" class="r-num">0,6 %</text><text x="86.5" y="303" class="r-nota">puede ser casualidad</text></svg></div><figcaption>Cuánto baja el error frente a usar solo las frecuencias de cada liga, en los 3.504 partidos de la prueba final. La barra vacía no pasó el examen.</figcaption></figure>
+  </div>
+</section>
     <div class="detalle__cuerpo">
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
@@ -84,9 +100,9 @@
           <ol class="flujo" aria-label="Flujo de datos"><li><span>Datos abiertos</span></li><li><span>Corte del día anterior</span></li><li><span>Escalera de modelos</span></li><li><span>Prueba final sellada</span></li><li><span>Pronóstico antes del partido</span></li></ol>
           <p class="pila">Python, pandas, SciPy, LightGBM, GitHub Actions</p>
         </div>
-        <aside class="nota" id="nota-1" aria-label="Nota 1"><span class="nota__n">1</span><p><i>Fuente.</i> Prueba final del proyecto: 3.504 partidos de 2024-25 y 2025-26 en cinco ligas (reports/prueba_final.md)</p><p><i>Método.</i> Log loss del modelo frente a las frecuencias históricas de cada liga; Diebold-Mariano con ajuste de Holm, p &lt; 0,0001; una sola corrida con plan y código sellados antes</p></aside>
+        <aside class="nota" id="nota-1" aria-label="Nota 1"><span class="nota__n">1</span><p><i>Fuente.</i> Prueba final del proyecto: 3.504 partidos de 2024-25 y 2025-26 en cinco ligas (reports/prueba_final.md)</p><p><i>Método.</i> Log loss del modelo frente a las frecuencias históricas de cada liga; Diebold-Mariano con ajuste de Holm, p &lt; 0,0001; una sola corrida con plan y código sellados antes</p><a href="https://github.com/JohanGB/futbol">Ver en el repositorio</a></aside>
       </div>
-      
+      <figure class="figura detalle__figura"><img src="/assets/img/futbol.webp" width="1200" height="750" alt="Página de pronósticos con las probabilidades de cada partido" decoding="async"><figcaption>La página de pronósticos, con los partidos del 26 de diciembre de 2026.</figcaption></figure>
     </div>
     <div class="capitulos">
       <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problema</h2><div class="capitulo__texto"><p>Dar probabilidades honestas de un partido: quién gana, cuántos goles habrá, si marcan ambos, y los córners y tarjetas. No se busca adivinar el resultado, sino que un 60 % ocurra 6 de cada 10 veces.</p></div></section>
@@ -119,5 +135,6 @@
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

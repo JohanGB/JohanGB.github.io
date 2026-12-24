@@ -56,7 +56,10 @@
       <p class="detalle__meta">Predictive model for match results, <span class="num">153</span> tests passing in CI</p>
       <h1 class="detalle__titulo">Football probabilities</h1>
       <p class="detalle__pregunta">How likely is a home win, a draw or more than two goals, before the ball starts rolling?</p>
-      <div class="acciones"><a class="btn btn--primario" href="/demo/futbol.html?en">Published page</a></div><p class="seccion__nota" style="margin:16px 0 0">The code will be opened in the next few days. Not betting advice.</p>
+      <div class="acciones">
+        <a class="btn btn--primario" href="https://github.com/JohanGB/futbol">Code</a>
+        <a class="btn" href="/demo/futbol.html?en">Published page</a>
+      </div>
     </header>
     <section class="historia historia--a h-futbol" aria-labelledby="h-futbol">
   <div class="historia__in">
@@ -73,6 +76,19 @@
     <p class="historia__limite">Not betting advice, and not compared with bookmakers.</p>
   </div>
 </section>
+    <section class="probar h-futbol" aria-labelledby="p-futbol">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="p-futbol">Play the same match 100 times</h2>
+    <p class="historia__entrada">A probability does not say what will happen: it says how often it would. Pick a match, play it and see how often the favourite fails.</p>
+    <div class="probar__caja" data-probar="futbol" data-datos="https://raw.githubusercontent.com/JohanGB/futbol/main/pronosticos/web.json /demo/futbol-datos.json"><noscript>This part needs JavaScript.</noscript></div>
+  </div>
+</section>
+    <section class="resultados h-futbol" aria-labelledby="r-futbol">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="r-futbol">On four out of five questions, the model knows more than the average</h2>
+    <figure class="historia__fig"><div class="historia__ancha"><svg viewBox="0 0 1000 350" role="img" aria-label="On four out of five questions, the model knows more than the average. How much the error drops compared with using only each league’s frequencies, over the 3,504 matches of the final test. The empty bar did not pass the exam."><text x="230" y="31" class="r-et" text-anchor="end">Who wins</text><rect x="250" y="0" width="624.1" height="46" class="r-fuerte"/><text x="888.1" y="33" class="r-num">8.5 %</text><text x="230" y="105" class="r-et" text-anchor="end">Cards</text><rect x="250" y="74" width="447.3" height="46" class="r-fuerte"/><text x="711.3" y="107" class="r-num">6.1 %</text><text x="230" y="179" class="r-et" text-anchor="end">Corners</text><rect x="250" y="148" width="145.2" height="46" class="r-fuerte"/><text x="409.2" y="181" class="r-num">2.0 %</text><text x="230" y="253" class="r-et" text-anchor="end">More than 2.5 goals</text><rect x="250" y="222" width="129.1" height="46" class="r-fuerte"/><text x="393.1" y="255" class="r-num">1.8 %</text><text x="230" y="327" class="r-et" text-anchor="end">Both teams score</text><rect x="250" y="296" width="41.8" height="46" class="r-hueco"/><text x="305.8" y="329" class="r-num">0.6 %</text><text x="409.8" y="326" class="r-nota">could be chance</text></svg></div><div class="historia__alta"><svg viewBox="0 0 380 330" role="img" aria-label="On four out of five questions, the model knows more than the average. How much the error drops compared with using only each league’s frequencies, over the 3,504 matches of the final test. The empty bar did not pass the exam."><text x="0" y="14" class="r-et">Who wins</text><rect x="0" y="20" width="306.4" height="28" class="r-fuerte"/><text x="314.4" y="40" class="r-num">8.5 %</text><text x="0" y="80" class="r-et">Cards</text><rect x="0" y="86" width="219.6" height="28" class="r-fuerte"/><text x="227.6" y="106" class="r-num">6.1 %</text><text x="0" y="146" class="r-et">Corners</text><rect x="0" y="152" width="71.3" height="28" class="r-fuerte"/><text x="79.3" y="172" class="r-num">2.0 %</text><text x="0" y="212" class="r-et">More than 2.5 goals</text><rect x="0" y="218" width="63.4" height="28" class="r-fuerte"/><text x="71.4" y="238" class="r-num">1.8 %</text><text x="0" y="278" class="r-et">Both teams score</text><rect x="0" y="284" width="20.5" height="28" class="r-hueco"/><text x="28.5" y="304" class="r-num">0.6 %</text><text x="86.5" y="303" class="r-nota">could be chance</text></svg></div><figcaption>How much the error drops compared with using only each league’s frequencies, over the 3,504 matches of the final test. The empty bar did not pass the exam.</figcaption></figure>
+  </div>
+</section>
     <div class="detalle__cuerpo">
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
@@ -84,9 +100,9 @@
           <ol class="flujo" aria-label="Data flow"><li><span>Open data</span></li><li><span>Day-before cut-off</span></li><li><span>Ladder of models</span></li><li><span>Sealed final test</span></li><li><span>Forecast before the match</span></li></ol>
           <p class="pila">Python, pandas, SciPy, LightGBM, GitHub Actions</p>
         </div>
-        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> The project’s final test: 3,504 matches from 2024-25 and 2025-26 in five leagues (reports/prueba_final.md)</p><p><i>Method.</i> Log loss of the model against each league’s historical frequencies; Diebold-Mariano with Holm adjustment, p &lt; 0.0001; a single run with plan and code sealed beforehand</p></aside>
+        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> The project’s final test: 3,504 matches from 2024-25 and 2025-26 in five leagues (reports/prueba_final.md)</p><p><i>Method.</i> Log loss of the model against each league’s historical frequencies; Diebold-Mariano with Holm adjustment, p &lt; 0.0001; a single run with plan and code sealed beforehand</p><a href="https://github.com/JohanGB/futbol">See it in the repository</a></aside>
       </div>
-      
+      <figure class="figura detalle__figura"><img src="/assets/img/futbol.webp" width="1200" height="750" alt="Forecast page with the probabilities of each match" decoding="async"><figcaption>The forecast page, with the matches of 26 December 2026.</figcaption></figure>
     </div>
     <div class="capitulos">
       <section class="capitulo" aria-labelledby="c-problema"><h2 id="c-problema"><span>1</span>Problem</h2><div class="capitulo__texto"><p>Give honest probabilities for a match: who wins, how many goals there will be, whether both teams score, and corners and cards. The aim is not to guess the result but for a 60 % to happen 6 times out of 10.</p></div></section>
@@ -119,5 +135,6 @@
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

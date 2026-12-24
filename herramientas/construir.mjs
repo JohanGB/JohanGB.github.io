@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { historia, HISTORIAS } from '../historias/historia.mjs';
+import { historia, probar, resultados, HISTORIAS, PROBAR } from '../historias/historia.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const leer = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
@@ -11,7 +11,8 @@ const S = leer('datos/sitio.json');
 const P = leer('datos/proyectos.json').proyectos;
 const C = leer('datos/campos.json').grupos;
 const LAM = leer('datos/laminas.json');
-const H = leer('datos/historias.json');   // cifras de las historias (herramientas/datos_historias.py)
+const RES = { historias: leer('datos/historias.json'), resultados: leer('datos/resultados.json') };   // gráficas de resultados (herramientas/datos_probar.py)
+const H = RES.historias;   // cifras de las historias (herramientas/datos_historias.py)
 const IDIOMAS = ['es', 'en'];
 const HOY = new Date().toISOString().slice(0, 10);
 
@@ -168,6 +169,7 @@ function pie(l, conCampo = false) {
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>${conCampo ? '\n<script src="/assets/js/campo.js" defer></script>\n<script src="/assets/js/datos-laminas.js" defer></script>\n<script src="/assets/js/laminas.js" defer></script>' : ''}
+<script src="/assets/js/probar.js" defer></script>
 </body>
 </html>
 `;
@@ -272,7 +274,7 @@ ${S.investigacion.map((r, i) => `        <article class="estudio${r.imagen ? ' e
             ${r.enlace ? `<p class="enlace-suelto"><a href="${r.enlace}">${L[l].verCodigo}</a></p>` : ''}
           </div>
           ${r.imagen ? `<figure class="figura"><img src="${r.imagen.src}" width="${r.imagen.ancho}" height="${r.imagen.alto}" alt="${esc(r.imagen.alt[l])}" loading="lazy" decoding="async"><figcaption>${esc(r.imagen.pie[l])}</figcaption></figure>` : ''}
-        </article>${i ? '' : `\n      </div>\n      ${historia('escotogenico', H, l)}\n    </div>\n${franja(l, 'escotogenico')}    <div class="contenedor">\n      <div class="investigacion">`}`).join('\n')}
+        </article>${i ? '' : `\n      </div>\n      ${historia('escotogenico', H, l)}\n      ${probar('escotogenico', l)}\n    </div>\n${franja(l, 'escotogenico')}    <div class="contenedor">\n      <div class="investigacion">`}`).join('\n')}
       </div>
     </div>
   </section>
@@ -340,6 +342,8 @@ function detalle(p, l) {
       </div>` : `${p.enlaces?.demo ? `<div class="acciones"><a class="btn btn--primario" href="${demo(p, l)}">${L[l].demo}</a></div>` : ''}<p class="seccion__nota" style="margin:16px 0 0">${esc(t(p.nota, l))}</p>`}
     </header>
     ${historia(p.slug, H, l)}
+    ${probar(p.slug, l)}
+    ${resultados(p.slug, RES, l)}
     <div class="detalle__cuerpo">
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
@@ -399,6 +403,7 @@ for (const p of P) {
   if (!p.enlaces?.codigo && !IDIOMAS.every(l => t(p.nota, l))) errores.push(`${p.slug}: sin enlaces.codigo, la nota (es y en) es obligatoria: explica por qué no hay código.`);
 }
 for (const p of P) if (!HISTORIAS[p.slug]) errores.push(`${p.slug}: falta su historia en historias/textos.mjs`);
+for (const p of P) if (!PROBAR[p.slug]?.rt) errores.push(`${p.slug}: falta su parte interactiva o de resultados en historias/textos_probar.mjs`);
 for (const s of Object.keys(HISTORIAS)) for (const l of IDIOMAS) if (!fs.existsSync(path.join(RAIZ, `assets/historias/${s}-${l}.png`))) errores.push(`${s}: falta la imagen (${l}); corre herramientas/carteles.mjs`);
 if (new Set(P.map(p => p.slug)).size !== P.length) errores.push('Hay slugs repetidos.');
 if (errores.length) { console.error('Errores en los datos:\n- ' + errores.join('\n- ')); process.exit(1); }
