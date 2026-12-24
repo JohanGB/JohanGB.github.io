@@ -538,11 +538,95 @@
     linea(g, p, tramo(t, .3, 1), C.boson, 2);
   };
 
+  // ---------- efecto túnel ----------
+  // Paquete de onda contra una barrera más alta que su energía. Ecuación de Schrödinger en una dimensión,
+  // resuelta con Crank-Nicolson (ħ = m = 1), que conserva la probabilidad. La barrera va de A0 a A1.
+  var TUNEL = { L: 220, N: 881, A0: 110, A1: 112.5, V: .65, k: 1, x0: 58, s: 11, dt: .25, pasos: 430, cada: 5 };
+  function resolverTunel() {
+    var q = TUNEL, N = q.N, dx = q.L / (N - 1), a = new Float64Array(N), b = new Float64Array(N), V = new Float64Array(N), i, n, F = [];
+    var u = new Float64Array(N), w = new Float64Array(N), cr = new Float64Array(N), ci = new Float64Array(N), dr = new Float64Array(N), di = new Float64Array(N), m = 0;
+    for (i = 0; i < N; i++) {
+      var x = i * dx, e = Math.exp(-Math.pow((x - q.x0) / q.s, 2) / 4);
+      a[i] = e * Math.cos(q.k * x); b[i] = e * Math.sin(q.k * x); V[i] = x > q.A0 && x < q.A1 ? q.V : (x === q.A0 || x === q.A1 ? q.V / 2 : 0); m += e * e * dx;
+    }
+    for (i = 0, m = Math.sqrt(m); i < N; i++) { a[i] /= m; b[i] /= m; }
+    a[0] = b[0] = a[N - 1] = b[N - 1] = 0;
+    // (1 + i dt H/2) ψ' = (1 − i dt H/2) ψ, con H = −½ d²/dx² + V
+    var r = q.dt / (4 * dx * dx);
+    function guarda() { F.push([Float32Array.from(a), Float32Array.from(b)]); }
+    guarda();
+    for (n = 1; n <= q.pasos; n++) {
+      for (i = 1; i < N - 1; i++) {
+        var g = 2 * r + q.dt * V[i] / 2;                     // parte diagonal de dt H/2
+        u[i] = a[i] + g * b[i] - r * (b[i - 1] + b[i + 1]); w[i] = b[i] - g * a[i] + r * (a[i - 1] + a[i + 1]);
+      }
+      cr[0] = ci[0] = dr[0] = di[0] = 0;
+      for (i = 1; i < N - 1; i++) {                          // Thomas con números complejos: fuera de la diagonal, −i r
+        var pr = 1 - r * ci[i - 1], pi = 2 * r + q.dt * V[i] / 2 + r * cr[i - 1];
+        var h = pr * pr + pi * pi, nr = u[i] - r * di[i - 1], ni = w[i] + r * dr[i - 1];
+        cr[i] = -r * pi / h; ci[i] = -r * pr / h; dr[i] = (nr * pr + ni * pi) / h; di[i] = (ni * pr - nr * pi) / h;
+      }
+      for (i = N - 2; i > 0; i--) { a[i] = dr[i] - (cr[i] * a[i + 1] - ci[i] * b[i + 1]); b[i] = di[i] - (cr[i] * b[i + 1] + ci[i] * a[i + 1]); }
+      if (n % q.cada === 0) guarda();
+    }
+    var pasa = 0, total = 0;
+    for (i = 0; i < N; i++) { var d = (a[i] * a[i] + b[i] * b[i]) * dx; total += d; if (i * dx > q.A1) pasa += d; }
+    return { F: F, dx: dx, pasa: pasa, total: total };
+  }
+  D.tunel = function (g, W, H, t, G) {
+    var q = TUNEL, R = G.q || (G.q = resolverTunel()), f = R.F[Math.min(R.F.length - 1, Math.round(t * (R.F.length - 1)))], cy = H * .52, i, x, y, m;
+    var X = function (v) { return (v - 8) / (q.L - 16) * W; }, k = H * .44 / .36, arriba = [], abajo = [], onda = [];
+    for (i = 0; i < q.N; i += 2) {
+      x = X(i * R.dx); if (x < -2 || x > W + 2) continue;
+      m = Math.hypot(f[0][i], f[1][i]) * k; arriba.push([x, cy - m]); abajo.push([x, cy + m]); onda.push([x, cy - f[0][i] * k]);
+    }
+    // barrera
+    var b0 = X(q.A0) - 3, b1 = X(q.A1) + 3;
+    g.fillStyle = C.boson; g.globalAlpha = .22; g.fillRect(b0, H * .06, b1 - b0, H * .92); g.globalAlpha = 1;
+    linea(g, [[b0, H * .98], [b0, H * .06], [b1, H * .06], [b1, H * .98]], 1, C.boson, 1.8);
+    // envolvente y onda
+    g.fillStyle = C.lepton; g.globalAlpha = .2; g.beginPath(); arriba.concat(abajo.slice().reverse()).forEach(function (p, j) { if (j) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.fill(); g.globalAlpha = 1;
+    linea(g, arriba, 1, C.lepton, 1, .55); linea(g, abajo, 1, C.lepton, 1, .55); linea(g, onda, 1, C.lepton, 1.8);
+    var v = tramo(t, .86, 1), P = Math.round(100 * R.pasa);
+    rotulo(g, (document.documentElement.lang === 'en' ? 'bounces ' : 'rebota ') + (100 - P) + '\u00a0%', b0 - 12, H * .1, v, 'right'); rotulo(g, (document.documentElement.lang === 'en' ? 'gets through ' : 'pasa ') + P + '\u00a0%', b1 + 12, H * .1, v, 'left');
+  };
+
+  // ---------- entrelazamiento ----------
+  // Pares en estado singlete medidos en el mismo eje: cada lado da arriba o abajo al azar, y siempre lo contrario del otro.
+  D.entrelazado = function (g, W, H, t) {
+    var r = azar(2), n = 9, S = [], i, y = H * .33, xa = 28, xb = W - 28, cx = W / 2, fase = Math.min(n - 1e-6, t * n), k = Math.floor(fase), u = fase - k;
+    for (i = 0; i < n; i++) S.push(r() < .5 ? 1 : -1);
+    function espin(x, y, s, L, color, alfa, ancho) {
+      g.globalAlpha = alfa; g.strokeStyle = g.fillStyle = color; g.lineWidth = ancho; g.beginPath(); g.moveTo(x, y + s * L); g.lineTo(x, y - s * L * .5); g.stroke();
+      g.beginPath(); g.moveTo(x, y - s * L * 1.15); g.lineTo(x - L * .42, y - s * L * .35); g.lineTo(x + L * .42, y - s * L * .35); g.fill(); g.globalAlpha = 1;
+    }
+    var col = function (s) { return s > 0 ? C.quark : C.lepton; }, viaje = Math.min(1, u / .62), medido = u >= .62 || t === 1, d = (xb - cx - 24) * viaje, l = cx - 8 - d, q = cx + 8 + d;
+    // detectores
+    [xa, xb].forEach(function (x, j) {
+      var s = S[k] * (j ? -1 : 1);
+      if (medido) { punto(g, x, y, 24, col(s), .16); espin(x, y, s, 12, col(s), 1, 3); }
+      g.strokeStyle = medido ? col(s) : C.lapiz; g.lineWidth = 1.8; g.beginPath(); g.arc(x, y, 24, 0, TAU); g.stroke();
+    });
+    punto(g, cx, y, 3.5, C.boson); g.globalAlpha = .5; g.strokeStyle = C.boson; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, y, 9, 0, TAU); g.stroke(); g.globalAlpha = 1;
+    if (!medido) {
+      // el lazo que las une y, en cada una, las dos orientaciones a la vez
+      var p = []; for (i = 0; i <= 160; i++) { var z = i / 160; p.push([l + (q - l) * z, y + Math.sin(z * TAU * 5 + u * 26) * 7 * Math.sin(Math.PI * z)]); }
+      linea(g, p, 1, C.boson, 1.6, .9);
+      [l, q].forEach(function (x, j) { var a = .5 + .4 * Math.sin(u * 40 + j * Math.PI); punto(g, x, y, 11, C.boson, .16); espin(x, y, 1, 8, col(1), a, 2); espin(x, y, -1, 8, col(-1), 1 - a, 2); });
+    }
+    // lo medido hasta ahora
+    var hechos = k + (medido ? 1 : 0), an = Math.min(26, (W - 60) / n), x0 = cx - an * (n - 1) / 2, ya = H * .7, yb = H * .9;
+    rotulo(g, 'A', x0 - an * .95, ya, 1, 'center', 13); rotulo(g, 'B', x0 - an * .95, yb, 1, 'center', 13);
+    for (i = 0; i < n; i++) [ya, yb].forEach(function (Y, j) { if (i < hechos) espin(x0 + i * an, Y, S[i] * (j ? -1 : 1), 8, col(S[i] * (j ? -1 : 1)), 1, 2.4); else punto(g, x0 + i * an, Y, 1.8, C.lapiz, .7); });
+    g.globalAlpha = 1;
+  };
+
   // ---------- montaje ----------
   // Ciclo: se dibuja, espera y vuelve a empezar con un fundido. Solo avanzan las láminas a la vista.
   // Con movimiento reducido salen terminadas y quietas hasta que se pulse «Reanudar».
+  var DURA = { tunel: 6000, entrelazado: 9000 };
   var ESPERA = 3500, FUNDIDO = 700, pausa = window.matchMedia('(prefers-reduced-motion: reduce)').matches, cuadro = 0, antes = 0;
-  lienzos = lienzos.map(function (c) { return { c: c, t: pausa ? 1 : 0, guarda: {}, dura: c.hasAttribute('data-franja') ? 3600 : 2000, reloj: pausa ? 1e4 : 0, foto: null, visto: false, ojo: false }; });
+  lienzos = lienzos.map(function (c) { return { c: c, t: pausa ? 1 : 0, guarda: {}, dura: DURA[c.dataset.lamina] || (c.hasAttribute('data-franja') ? 3600 : 2000), reloj: pausa ? 1e4 : 0, foto: null, visto: false, ojo: false }; });
   function pintar(x) {
     var c = x.c, d = Math.min(window.devicePixelRatio || 1, 2), W = c.clientWidth, H = c.clientHeight, g = c.getContext('2d');
     if (!W || !H) return;
@@ -557,7 +641,7 @@
     x.foto = f; x.reloj = 0; x.guarda.otra = true;
   }
   function paso(ahora) {
-    cuadro = 0;
+    cuadro = 0; if (pausa) return;
     var dt = Math.min(50, ahora - antes); antes = ahora;
     lienzos.forEach(function (x) {
       if (!x.visto || !x.ojo) return;
@@ -586,6 +670,11 @@
   var talla = new ResizeObserver(function (es) { es.forEach(function (e) { repintar(de(e.target)); }); });
   lienzos.forEach(function (x) { ojo.observe(x.c); talla.observe(x.c); });
   document.addEventListener('pausa', function (e) { pausa = e.detail; seguir(); });
+  // en las páginas de proyecto cada lámina trae su propio botón de pausa
+  [].forEach.call(document.querySelectorAll('[data-pausa-lamina]'), function (b) {
+    function pon() { b.textContent = b.dataset[pausa ? 'mover' : 'parar']; }
+    b.addEventListener('click', function () { pausa = !pausa; pon(); seguir(); }); b.hidden = false; pon();
+  });
   new MutationObserver(function () { leerColores(); lienzos.forEach(function (x) { x.foto = null; repintar(x); }); })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();

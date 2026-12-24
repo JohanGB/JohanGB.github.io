@@ -168,7 +168,7 @@ function pie(l, conCampo = false) {
     <p class="pie__creditos">${LAM.creditos[l]}</p>` : ''}
   </div>
 </footer>
-<script src="/assets/js/sitio.js" defer></script>${conCampo ? '\n<script src="/assets/js/campo.js" defer></script>\n<script src="/assets/js/datos-laminas.js" defer></script>\n<script src="/assets/js/laminas.js" defer></script>' : ''}
+<script src="/assets/js/sitio.js" defer></script>${conCampo ? '\n<script src="/assets/js/campo.js" defer></script>\n<script src="/assets/js/datos-laminas.js" defer></script>\n<script src="/assets/js/laminas.js" defer></script>' : '\n<script src="/assets/js/laminas.js" defer></script>'}
 <script src="/assets/js/probar.js" defer></script>
 </body>
 </html>
@@ -190,8 +190,8 @@ function obra(p, l) {
 }
 
 // Láminas de física (assets/js/laminas.js): junto a cada proyecto o en franja entre secciones.
-const lamina = (x, l) => (x ? `
-  <figure class="lamina"><canvas data-lamina="${x.id}" aria-hidden="true"></canvas><figcaption><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}</figcaption></figure>` : '');
+const lamina = (x, l, pausa) => (x ? `
+  <figure class="lamina"><canvas data-lamina="${x.id}" aria-hidden="true"></canvas><figcaption><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}${pausa ? ` <button type="button" class="lamina__pausa" data-pausa-lamina data-parar="${L[l].campo.parar}" data-mover="${L[l].campo.mover}" hidden></button>` : ''}</figcaption></figure>` : '');
 const franja = (l, id) => {
   const x = LAM.franjas[id];
   return `  <figure class="franja${x.noche ? ' franja--noche' : ''}${x.alta ? ' franja--alta' : ''}${x.baja ? ' franja--baja' : ''}"><canvas data-lamina="${id}" data-franja${x.noche ? ' data-noche' : ''} aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>${esc(x.nombre[l])}.</b> ${esc(x.texto[l])}</p></figcaption></figure>
@@ -332,7 +332,8 @@ function detalle(p, l) {
 <main id="contenido">
   <div class="contenedor">
     <nav class="migas" aria-label="${l === 'es' ? 'Ruta' : 'Breadcrumb'}"><a href="${ruta(l)}">${L[l].inicio}</a> / <a href="${ruta(l)}#proyectos">${L[l].proyectos}</a> / <span aria-current="page">${esc(nombre)}</span></nav>
-    <header class="detalle__cabeza">
+    <header class="detalle__cabeza${LAM.proyectos[p.slug] ? ' detalle__cabeza--lamina' : ''}">
+      <div>
       <p class="detalle__meta">${esc(t(p.tipo, l))}, <span class="num">${esc(t(p.pruebas, l))}</span> ${etqPruebas(p, l)}</p>
       <h1 class="detalle__titulo">${esc(nombre)}</h1>
       <p class="detalle__pregunta">${esc(t(p.pregunta, l))}</p>
@@ -340,6 +341,7 @@ function detalle(p, l) {
         <a class="btn btn--primario" href="${p.enlaces.codigo}">${L[l].codigo}</a>
         ${p.enlaces.demo ? `<a class="btn" href="${demo(p, l)}">${L[l].demo}</a>` : ''}${p.enlaces.datos ? `<a class="btn" href="${p.enlaces.datos}">${L[l].datosPub}</a>` : ''}
       </div>` : `${p.enlaces?.demo ? `<div class="acciones"><a class="btn btn--primario" href="${demo(p, l)}">${L[l].demo}</a></div>` : ''}<p class="seccion__nota" style="margin:16px 0 0">${esc(t(p.nota, l))}</p>`}
+      </div>${lamina(LAM.proyectos[p.slug], l, true)}
     </header>
     ${historia(p.slug, H, l)}
     ${probar(p.slug, l)}
@@ -420,7 +422,7 @@ if (rotas.length) { console.error('Valores sin definir en: ' + rotas.join(', '))
 for (const [f, html] of paginas) escribir(f, html);
 
 // Direcciones antiguas: reenvían a la página actual para no romper enlaces ya compartidos.
-const RENOMBRADOS = { 'factura-viva': 'billive' };
+const RENOMBRADOS = { 'factura-viva': 'billive', futbol: 'bet' };
 for (const [viejo, nuevo] of Object.entries(RENOMBRADOS)) for (const l of IDIOMAS) {
   const u = ruta(l, nuevo);
   escribir(archivo(l, viejo), `<!doctype html>\n<html lang="${l}">\n<meta charset="utf-8">\n<title>${t(P.find(p => p.slug === nuevo).nombre, l)}</title>\n<meta name="robots" content="noindex">\n<link rel="canonical" href="${S.url + u}">\n<meta http-equiv="refresh" content="0; url=${u}">\n<a href="${u}">${S.url + u}</a>\n</html>\n`);

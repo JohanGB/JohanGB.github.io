@@ -22,7 +22,7 @@ Sitio estático bilingüe (español en `/`, inglés en `/en/`), sin frameworks n
 | `herramientas/construir.mjs` | Genera las páginas HTML, `404.html`, `sitemap.xml` y `robots.txt` a partir de los JSON |
 | `assets/` | CSS (notas al margen, tema claro y oscuro), JS (tema, campos de la portada en `campo.js`, láminas en `laminas.js` y sus datos en `datos-laminas.js`), fuentes autoalojadas e imágenes |
 | `cv/` | CV en español e inglés |
-| `demo/` | Páginas publicadas: precios (NowMarket), rangos (Vektor FX) y pronósticos de fútbol |
+| `demo/` | Páginas publicadas: precios (NowMarket), rangos (Vektor FX) y pronósticos de fútbol (Bet) |
 
 Las páginas generadas (`index.html`, `en/`, `proyectos/`) se versionan para que GitHub Pages las sirva tal cual.
 

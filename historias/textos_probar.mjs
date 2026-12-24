@@ -1,6 +1,6 @@
 // Textos de la pieza interactiva (probar) y de la gráfica de resultados de cada proyecto.
 export const PROBAR = {
-  futbol: {
+  bet: {
     t: { es: 'Juega el mismo partido 100 veces', en: 'Play the same match 100 times' },
     g: { es: 'Una probabilidad no dice qué va a pasar: dice qué tan seguido pasaría. Elige un partido, juégalo y mira cuántas veces falla el favorito.', en: 'A probability does not say what will happen: it says how often it would. Pick a match, play it and see how often the favourite fails.' },
     rt: { es: 'En cuatro de cinco preguntas, el modelo sabe más que el promedio', en: 'On four out of five questions, the model knows more than the average' },

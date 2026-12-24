@@ -84,7 +84,7 @@
       <ul class="portadas">
         <li><a href="/proyectos/mercado-al-dia.html" style="background:#FFE11A"><img src="/assets/historias/mercado-al-dia-es-mini.jpg" width="800" height="420" alt="NowMarket: ¿Qué está barato este mes en la plaza?" loading="lazy" decoding="async"></a></li>
         <li><a href="/proyectos/vektor-fx.html" style="background:#DCEBE0"><img src="/assets/historias/vektor-fx-es-mini.jpg" width="800" height="420" alt="Vektor FX: El dólar, sin bola de cristal" loading="lazy" decoding="async"></a></li>
-        <li><a href="/proyectos/futbol.html" style="background:#0E4F33"><img src="/assets/historias/futbol-es-mini.jpg" width="800" height="420" alt="Probabilidades de fútbol: Un modelo que dice qué puede pasar, y con cuánta seguridad" loading="lazy" decoding="async"></a></li>
+        <li><a href="/proyectos/bet.html" style="background:#0E4F33"><img src="/assets/historias/bet-es-mini.jpg" width="800" height="420" alt="Bet: Un modelo que dice qué puede pasar, y con cuánta seguridad" loading="lazy" decoding="async"></a></li>
         <li><a href="/proyectos/billive.html" style="background:#2340C8"><img src="/assets/historias/billive-es-mini.jpg" width="800" height="420" alt="Billive: Tus facturas ya saben cuánto puedes deducir" loading="lazy" decoding="async"></a></li>
         <li><a href="/proyectos/leaveby.html" style="background:#B80F24"><img src="/assets/historias/leaveby-es-mini.jpg" width="800" height="420" alt="LeaveBy: Bogotá se mueve así, estación por estación" loading="lazy" decoding="async"></a></li>
         <li><a href="/proyectos/nomina-clara.html" style="background:#2A1540"><img src="/assets/historias/nomina-clara-es-mini.jpg" width="800" height="420" alt="Nómina Clara: Mismo turno, mismo salario, cuatro pagos distintos" loading="lazy" decoding="async"></a></li>
@@ -113,14 +113,15 @@
   <figure class="lamina"><canvas data-lamina="caminos" aria-hidden="true"></canvas><figcaption><b>Integral de caminos.</b> Entre dos puntos cuentan todas las trayectorias, no una sola.</figcaption></figure>
   <aside class="nota" id="nota-2" aria-label="Nota 2"><span class="nota__n">2</span><p><i>Fuente.</i> Pruebas prerregistradas del proyecto (reports/prueba_final.md y reports/prueba_multidivisa.md)</p><p><i>Método.</i> lightgbm_cuantiles a h = 1 frente a la línea base; prerregistro con candado por hash SHA-256 y auditoría independiente</p><a href="https://github.com/JohanGB/laboratorio-escenarios">Ver en el repositorio</a></aside>
 </li>
-<li class="obra pliego" id="futbol">
+<li class="obra pliego" id="bet">
   <div class="pliego__texto">
-    <h3 class="obra__nombre"><a href="/proyectos/futbol.html">Probabilidades de fútbol</a></h3>
+    <h3 class="obra__nombre"><a href="/proyectos/bet.html">Bet</a></h3>
     <p class="obra__pregunta">¿Qué tan probable es que gane el local, que empaten o que haya más de dos goles, antes de que ruede el balón?</p>
     <div class="obra__resultado"><span class="cifra num">8,5<small>%</small><a class="llamada" href="#nota-3" id="llamada-3" aria-label="Nota 3: fuente y método">3</a></span><p>menos error que las frecuencias de cada liga al decir quién gana</p></div>
-    <p class="obra__pie"><a href="/proyectos/futbol.html">Ver la historia</a><a href="https://github.com/JohanGB/futbol">Código</a><a href="/demo/futbol.html">Página publicada</a><span><span class="num">153</span> pruebas en CI</span></p>
+    <p class="obra__pie"><a href="/proyectos/bet.html">Ver la historia</a><a href="https://github.com/JohanGB/Bet">Código</a><a href="/demo/bet.html">Página publicada</a><span><span class="num">153</span> pruebas en CI</span></p>
   </div>
-  <aside class="nota" id="nota-3" aria-label="Nota 3"><span class="nota__n">3</span><p><i>Fuente.</i> Prueba final del proyecto: 3.504 partidos de 2024-25 y 2025-26 en cinco ligas (reports/prueba_final.md)</p><p><i>Método.</i> Log loss del modelo frente a las frecuencias históricas de cada liga; Diebold-Mariano con ajuste de Holm, p &lt; 0,0001; una sola corrida con plan y código sellados antes</p><a href="https://github.com/JohanGB/futbol">Ver en el repositorio</a></aside>
+  <figure class="lamina"><canvas data-lamina="entrelazado" aria-hidden="true"></canvas><figcaption><b>Entrelazamiento cuántico.</b> Cada medición sale al azar, pero en el mismo eje las dos partículas siempre dan resultados opuestos.</figcaption></figure>
+  <aside class="nota" id="nota-3" aria-label="Nota 3"><span class="nota__n">3</span><p><i>Fuente.</i> Prueba final del proyecto: 3.504 partidos de 2024-25 y 2025-26 en cinco ligas (reports/prueba_final.md)</p><p><i>Método.</i> Log loss del modelo frente a las frecuencias históricas de cada liga; Diebold-Mariano con ajuste de Holm, p &lt; 0,0001; una sola corrida con plan y código sellados antes</p><a href="https://github.com/JohanGB/Bet">Ver en el repositorio</a></aside>
 </li>
 <li class="obra pliego" id="billive">
   <div class="pliego__texto">
@@ -139,6 +140,7 @@
     <div class="obra__resultado"><span class="cifra num">8.495<small></small><a class="llamada" href="#nota-5" id="llamada-5" aria-label="Nota 5: fuente y método">5</a></span><p>archivos diarios de validaciones, 2020–2026, agregados y publicados</p></div>
     <p class="obra__pie"><a href="/proyectos/leaveby.html">Ver la historia</a><a href="https://github.com/JohanGB/LeaveBy">Código</a><a href="https://www.kaggle.com/datasets/johanegarciabautista/leaveby-validaciones-historico">Datos publicados</a><span><span class="num">164</span> pruebas locales</span></p>
   </div>
+  <figure class="lamina"><canvas data-lamina="tunel" aria-hidden="true"></canvas><figcaption><b>Efecto túnel.</b> Sin energía para saltar la barrera, la onda igual tiene cierta probabilidad de llegar al otro lado.</figcaption></figure>
   <aside class="nota" id="nota-5" aria-label="Nota 5"><span class="nota__n">5</span><p><i>Fuente.</i> Validaciones Diarias SITP, TRANSMILENIO S.A. (CC BY 4.0)</p><p><i>Método.</i> Conteos por estación o parada cada 15 minutos; 98,2 % de los 8.655 archivos esperados del 1-ene-2020 al 18-dic-2026. Los 160 restantes no se publicaron o venían vacíos</p><a href="https://github.com/JohanGB/LeaveBy">Ver en el repositorio</a></aside>
 </li>
 <li class="obra pliego" id="nomina-clara">

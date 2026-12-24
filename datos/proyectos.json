@@ -147,9 +147,9 @@
       "uso_de_ia": "https://github.com/JohanGB/laboratorio-escenarios/blob/main/docs/uso_de_ia.md"
     },
     {
-      "slug": "futbol",
-      "nombre": {"es": "Probabilidades de fútbol", "en": "Football probabilities"},
-      "tipo": {"es": "Modelo predictivo de resultados", "en": "Predictive model for match results"},
+      "slug": "bet",
+      "nombre": {"es": "Bet", "en": "Bet"},
+      "tipo": {"es": "Modelo predictivo de fútbol", "en": "Predictive football model"},
       "pregunta": {
         "es": "¿Qué tan probable es que gane el local, que empaten o que haya más de dos goles, antes de que ruede el balón?",
         "en": "How likely is a home win, a draw or more than two goals, before the ball starts rolling?"
@@ -206,7 +206,7 @@
       "pruebas": 153,
       "pila": ["Python", "pandas", "SciPy", "LightGBM", "GitHub Actions"],
       "nota": {"es": "No es asesoría de apuestas", "en": "Not betting advice"},
-      "enlaces": {"codigo": "https://github.com/JohanGB/futbol", "demo": "/demo/futbol.html", "demo_en": "/demo/futbol.html?en"},
+      "enlaces": {"codigo": "https://github.com/JohanGB/Bet", "demo": "/demo/bet.html", "demo_en": "/demo/bet.html?en"},
       "flujo": {
         "es": [
           "Datos abiertos",
@@ -217,7 +217,7 @@
         ],
         "en": ["Open data", "Day-before cut-off", "Ladder of models", "Sealed final test", "Forecast before the match"]
       },
-      "imagen": {"src": "/assets/img/futbol.webp", "ancho": 1200, "alto": 750, "alt": {"es": "Página de pronósticos con las probabilidades de cada partido", "en": "Forecast page with the probabilities of each match"}, "pie": {"es": "La página de pronósticos, con los partidos del 26 de diciembre de 2026.", "en": "The forecast page, with the matches of 26 December 2026."}},
+      "imagen": {"src": "/assets/img/bet.webp", "ancho": 1200, "alto": 750, "alt": {"es": "Página de pronósticos con las probabilidades de cada partido", "en": "Forecast page with the probabilities of each match"}, "pie": {"es": "La página de pronósticos, con los partidos del 26 de diciembre de 2026.", "en": "The forecast page, with the matches of 26 December 2026."}},
       "detalle": {
         "problema": {
           "es": [
