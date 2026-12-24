@@ -172,7 +172,7 @@
           "como": { "es": "Reglas tributarias como datos, con fuente y vigencia; cada fila apunta a su archivo y huella SHA-256", "en": "Tax rules as data with source and validity; each row points to its file and SHA-256 fingerprint" }
         }
       ],
-      "pruebas": 144,
+      "pruebas": 147,
       "pila": ["Python", "pdfplumber", "UBL 2.1", "YAML", "scikit-learn"],
       "nota": { "es": "Los datos personales nunca salen del equipo", "en": "Personal data never leaves the device" },
       "enlaces": { "codigo": "https://github.com/JohanGB/billive" },
@@ -194,8 +194,8 @@
           "en": ["Rule-based categories in YAML, recording which rule decided. A trained model (TF-IDF and logistic regression) only suggests.", "Real outflow: statement outflows minus transfers between my own products. It is exported to MyCents as a CSV that adds up to that same figure.", "Cost of the accounts: 4x1000 tax, fees, their VAT, card fees and withholdings, per account and month.", "Deduction: 1 % of e-invoiced purchases, VAT included (DIAN opinion 003313 of 2024), capped at 240 UVT (art. 336-5, Tax Code). Rule read in the official source.", "Price alerts: same product and issuer, current price vs. previous median."]
         },
         "validacion": {
-          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "Costos bancarios comparados con un libro contable hecho a mano: coinciden 15 de 15 totales.", "149 pruebas automáticas; en la CI pasan 144 y 5 se omiten porque usan datos privados o Windows."],
-          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.", "149 automated tests; in CI, 144 pass and 5 are skipped because they use private data or Windows."]
+          "es": ["9 chequeos por factura: líneas más impuestos igual al total, CUFE y validación DIAN.", "Saldo inicial más movimientos debe dar el saldo final; si no cuadra, va a una cola de revisión.", "Datos crudos inmutables: si un archivo crudo cambia, el flujo se detiene. Cada fila guarda archivo de origen, SHA-256, línea o fila y versión del código.", "Costos bancarios comparados con un libro contable hecho a mano: coinciden 15 de 15 totales.", "Probado con 47 facturas reales de 10 emisores: las 47 concilian.", "152 pruebas automáticas; en la CI pasan 147 y 5 se omiten porque usan datos privados o Windows."],
+          "en": ["9 checks per invoice: lines plus taxes equal total, CUFE and DIAN validation.", "Opening balance plus movements must equal closing balance; otherwise it goes to a review queue.", "Immutable raw data: if a raw file changes, the pipeline stops. Each row keeps source file, SHA-256, line or row and code version.", "Bank costs compared with a hand-kept accounting workbook: 15 of 15 totals match.", "Tested on 47 real invoices from 10 issuers: all 47 reconcile.", "152 automated tests; in CI, 147 pass and 5 are skipped because they use private data or Windows."]
         },
         "limitaciones": {
           "es": ["Versión 0.3: el modelo entrenado no superó la línea base. En 85 textos de prueba, reglas más modelo acierta 39 % y la categoría habitual del emisor, 36 % (IC 95 % de la diferencia: −8 a +14 puntos). Por eso no decide ninguna cifra.", "Las alertas de precio necesitan dos compras del mismo producto en fechas distintas.", "No es asesoría tributaria ni financiera."],
@@ -401,7 +401,7 @@
           "como": { "es": "Matriz local/remoto con conflicto explícito; descargas validadas con MD5 e integridad antes de reemplazar", "en": "Local/remote matrix with explicit conflicts; downloads validated with MD5 and integrity checks before replacing" }
         }
       ],
-      "pruebas": 236,
+      "pruebas": 245,
       "pila": ["Python", "Flet", "SQLite", "Google Drive API"],
       "nota": { "es": "Windows y Android", "en": "Windows and Android" },
       "enlaces": { "codigo": "https://github.com/JohanGB/App_HomeFinance" },
@@ -431,8 +431,8 @@
      "Utilities and extra expenses live in their own table, so no budget query can add them by mistake.", "Read-only enforced by SQLite (mode=ro, query_only=ON); editing requires a 5-minute session.", "Sync never merges: it compares the local fingerprint with Drive's headRevisionId; if both changed, nothing is overwritten and the user chooses.", "drive.file as the only permission; the token is stored in the OS credential store."]
         },
         "validacion": {
-          "es": ["Vista mensual completa: 11 ms con índice cubriente frente a 1.133 ms y 364 MB cargando todo en pandas (7.386 filas en Python frente a 1.000.000).", "Descargas atómicas validadas con MD5, integrity_check, foreign_key_check e identificador de entorno.", "Una prueba demuestra que el esquema nuevo y el migrado son idénticos.", "Windows y la sincronización se probaron contra Google Drive real. 236 pruebas automáticas, en Linux y Windows."],
-          "en": ["Full monthly view: 11 ms with a covering index vs. 1,133 ms and 364 MB loading everything into pandas (7,386 rows in Python vs. 1,000,000).", "Atomic downloads validated with MD5, integrity_check, foreign_key_check and environment id.", "A test proves new and migrated schemas are identical.", "Windows and sync were tested against real Google Drive. 236 automated tests, on Linux and Windows."]
+          "es": ["Vista mensual completa: 11 ms con índice cubriente frente a 1.133 ms y 364 MB cargando todo en pandas (7.386 filas en Python frente a 1.000.000).", "Descargas atómicas validadas con MD5, integrity_check, foreign_key_check e identificador de entorno.", "Una prueba demuestra que el esquema nuevo y el migrado son idénticos.", "Windows y la sincronización se probaron contra Google Drive real. 245 pruebas automáticas, en Linux y Windows."],
+          "en": ["Full monthly view: 11 ms with a covering index vs. 1,133 ms and 364 MB loading everything into pandas (7,386 rows in Python vs. 1,000,000).", "Atomic downloads validated with MD5, integrity_check, foreign_key_check and environment id.", "A test proves new and migrated schemas are identical.", "Windows and sync were tested against real Google Drive. 245 automated tests, on Linux and Windows."]
         },
         "limitaciones": {
           "es": ["El archivo .db todavía no está cifrado: el PIN protege la aplicación, no el archivo.", "La versión 0.3 se usó en un celular y funcionó; la 0.4 (promedio, servicios y extras) todavía no se ha instalado en uno.", "La API de Drive no permite subidas condicionales, así que existe una carrera estrecha en la que gana el último en escribir (Drive conserva unos 30 días de revisiones).", "Un .db abierto por equipo: no hay fusión multiusuario concurrente."],
