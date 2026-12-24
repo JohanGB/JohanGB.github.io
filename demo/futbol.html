@@ -68,7 +68,7 @@ const en = location.search.includes('en');
 const X = en ? {
   titulo: 'Football forecasts · Johan García', h1: 'What may happen in the coming matches', volver: 'Back to the project', otro: 'Español',
   intro: 'Each stripe is one match, split by the probability of each result. Forecasts are frozen on match day and graded afterwards.',
-  hasta: (a, b) => `Updated on ${a}, with results up to ${b}. The model does not know what happened after that date: it still helps on who wins, but on goals it is hardly better than each league’s average.`, todas: 'All', local: 'Home win', empate: 'Draw', visita: 'Away win',
+  hasta: (a, b) => `Updated on ${a}, with results up to ${b}.`, tarde: ' The model does not know what happened after that date: it still helps on who wins, but on goals it is hardly better than each league’s average.', todas: 'All', local: 'Home win', empate: 'Draw', visita: 'Away win',
   mas: 'More than 2.5 goals', esp: 'expected goals', nada: 'There are no matches in the next few days for this league.',
   vivo: 'How the live forecasts are doing', sin: 'No forecast match has been played with a published result yet. They will be graded here, right or wrong.',
   repaso: 'What it would have said this season', rnota: 'These are not live forecasts: they were rebuilt afterwards, using for each match only what came before it.',
@@ -79,7 +79,7 @@ const X = en ? {
 } : {
   titulo: document.title, h1: 'Qué puede pasar en los próximos partidos', volver: 'Volver al proyecto', otro: 'English',
   intro: document.getElementById('intro').textContent,
-  hasta: (a, b) => `Actualizado el ${a}, con resultados hasta el ${b}. El modelo no sabe lo que pasó después de esa fecha: sigue siendo útil para quién gana, pero en goles casi no mejora el promedio de cada liga.`, todas: 'Todas', local: 'Gana el local', empate: 'Empate', visita: 'Gana el visitante',
+  hasta: (a, b) => `Actualizado el ${a}, con resultados hasta el ${b}.`, tarde: ' El modelo no sabe lo que pasó después de esa fecha: sigue siendo útil para quién gana, pero en goles casi no mejora el promedio de cada liga.', todas: 'Todas', local: 'Gana el local', empate: 'Empate', visita: 'Gana el visitante',
   mas: 'Más de 2,5 goles', esp: 'goles esperados', nada: 'No hay partidos de esta liga en los próximos días.',
   vivo: 'Cómo van los pronósticos en vivo', sin: 'Todavía no se ha jugado, con resultado publicado, ningún partido pronosticado. Aquí se calificarán todos, acierten o no.',
   repaso: 'Qué habría dicho esta temporada', rnota: 'No son pronósticos en vivo: se reconstruyeron después, usando en cada partido solo lo anterior a él.',
@@ -104,7 +104,7 @@ function tabla(b) {
 function pintar(D) {
   const largo = { day: 'numeric', month: 'long', year: 'numeric' }, vienen = D.partidos.filter(p => p.goles_local == null && p.fecha >= new Date(Date.now() - 864e5).toISOString().slice(0, 10)), hechos = D.partidos.filter(p => p.goles_local != null).reverse();
   const hasta = D.partidos.map(p => p.resultados_hasta).sort().pop();
-  $('fecha').textContent = X.hasta(fecha(D.actualizado, largo), fecha(hasta, largo));
+  $('fecha').textContent = X.hasta(fecha(D.actualizado, largo), fecha(hasta, largo)) + (new Date(D.actualizado) - new Date(hasta) > 30 * 864e5 ? X.tarde : '');
   $('clave').replaceChildren(...[['L', X.local], ['E', X.empate], ['V', X.visita]].map(([c, t]) => { const s = nodo('span'); s.append(nodo('i', null, c), t); return s; }));
   const fila = p => {
     const li = nodo('li', null, 'partido'), q = nodo('div', null, 'partido__n'); q.append(nodo('span', p.local), nodo('span', p.visitante));
