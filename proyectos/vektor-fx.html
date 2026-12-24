@@ -52,7 +52,8 @@
 <main id="contenido">
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> / <a href="/#proyectos">Proyectos</a> / <span aria-current="page">Vektor FX</span></nav>
-    <header class="detalle__cabeza">
+    <header class="detalle__cabeza detalle__cabeza--lamina">
+      <div>
       <p class="detalle__meta">Pronóstico probabilístico de la TRM, <span class="num">más de 500</span> pruebas en CI</p>
       <h1 class="detalle__titulo">Vektor FX</h1>
       <p class="detalle__pregunta">¿Qué rango es razonable esperar para el dólar en Colombia, y qué tan confiable es ese rango?</p>
@@ -60,6 +61,8 @@
         <a class="btn btn--primario" href="https://github.com/JohanGB/laboratorio-escenarios">Código</a>
         <a class="btn" href="/demo/vektor-fx.html">Página publicada</a>
       </div>
+      </div>
+  <figure class="lamina"><canvas data-lamina="caminos" aria-hidden="true"></canvas><figcaption><b>Integral de caminos.</b> Entre dos puntos cuentan todas las trayectorias, no una sola. <button type="button" class="lamina__pausa" data-pausa-lamina data-parar="Pausar" data-mover="Reanudar" hidden></button></figcaption></figure>
     </header>
     <section class="historia historia--a h-vektor" aria-labelledby="h-vektor-fx">
   <div class="historia__in">
@@ -116,7 +119,7 @@
       <h2 class="seccion__titulo" id="t-otros">Otros proyectos</h2>
       <ul class="otros">
         <li><a href="/proyectos/mercado-al-dia.html"><b>NowMarket</b><span>¿Qué está barato este mes en Corabastos, cuánto costará el próximo y qué conviene esperar?</span></a></li>
-        <li><a href="/proyectos/futbol.html"><b>Probabilidades de fútbol</b><span>¿Qué tan probable es que gane el local, que empaten o que haya más de dos goles, antes de que ruede el balón?</span></a></li>
+        <li><a href="/proyectos/bet.html"><b>Bet</b><span>¿Qué tan probable es que gane el local, que empaten o que haya más de dos goles, antes de que ruede el balón?</span></a></li>
         <li><a href="/proyectos/billive.html"><b>Billive</b><span>¿En qué se fue la plata, cuánto salió de verdad de mis cuentas y cuánto puedo deducir en renta por mis facturas electrónicas?</span></a></li>
         <li><a href="/proyectos/leaveby.html"><b>LeaveBy</b><span>¿A qué hora tengo que salir para llegar a tiempo en TransMilenio?</span></a></li>
         <li><a href="/proyectos/nomina-clara.html"><b>Nómina Clara</b><span>¿Cuánto cuesta de verdad un turno, una hora extra o una liquidación, ahora que la Ley 2466 cambia las reglas por fechas?</span></a></li>
@@ -135,6 +138,7 @@
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/laminas.js" defer></script>
 <script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

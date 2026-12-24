@@ -160,6 +160,28 @@
         "es": "Electrones de uno en uno. Mirar por dónde pasan borra el patrón.",
         "en": "Electrons, one at a time. Checking which way they go erases the pattern."
       }
+    },
+    "bet": {
+      "id": "entrelazado",
+      "nombre": {
+        "es": "Entrelazamiento cuántico",
+        "en": "Quantum entanglement"
+      },
+      "texto": {
+        "es": "Cada medición sale al azar, pero en el mismo eje las dos partículas siempre dan resultados opuestos.",
+        "en": "Each measurement comes out at random, yet along the same axis the two particles always give opposite results."
+      }
+    },
+    "leaveby": {
+      "id": "tunel",
+      "nombre": {
+        "es": "Efecto túnel",
+        "en": "Quantum tunnelling"
+      },
+      "texto": {
+        "es": "Sin energía para saltar la barrera, la onda igual tiene cierta probabilidad de llegar al otro lado.",
+        "en": "Without the energy to clear the barrier, the wave still has some probability of reaching the other side."
+      }
     }
   },
   "secciones": {

@@ -34,7 +34,7 @@ export function historia(slug, D, l, { cartel = false } = {}) {
 }
 // Datos de cada pieza interactiva: direcciones en orden; la siguiente se usa si la anterior falla
 const DATOS = {
-  futbol: 'https://raw.githubusercontent.com/JohanGB/futbol/main/pronosticos/web.json /demo/futbol-datos.json',
+  futbol: 'https://raw.githubusercontent.com/JohanGB/futbol/main/pronosticos/web.json /demo/bet-datos.json',
   vektor: '/assets/datos/vektor-fx.json', nowmarket: '/assets/datos/mercado-al-dia.json', leaveby: '/assets/datos/leaveby.json',
   nomina: '/assets/datos/nomina-clara.json', escotogenico: '/assets/datos/escotogenico.json', billive: '', mycents: '', mirada: '', quietwatch: '',
 };

@@ -271,3 +271,9 @@ p { text-wrap: pretty; }
   body { background: #fff; color: #000; }
   .pliego { grid-template-columns: minmax(0, 1fr) 14rem; column-gap: 24px; }
 }
+
+/* Lámina de física junto al título de cada proyecto */
+.lamina__pausa:not([hidden]) { display: block; }
+.lamina__pausa { font: 600 var(--t-0)/1 var(--f-sans); color: var(--grafito); background: none; border: 0; padding: 10px 12px 10px 0; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
+.lamina__pausa:hover { color: var(--tinta); }
+@media (min-width: 900px) { .con-laminas .detalle__cabeza--lamina { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: var(--medianil); align-items: end; } .detalle__cabeza--lamina .lamina { margin-top: 0; max-width: none; } }

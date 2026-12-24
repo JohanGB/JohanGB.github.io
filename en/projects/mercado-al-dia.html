@@ -52,7 +52,8 @@
 <main id="contenido">
   <div class="contenedor">
     <nav class="migas" aria-label="Breadcrumb"><a href="/en/">Home</a> / <a href="/en/#proyectos">Projects</a> / <span aria-current="page">NowMarket</span></nav>
-    <header class="detalle__cabeza">
+    <header class="detalle__cabeza detalle__cabeza--lamina">
+      <div>
       <p class="detalle__meta">Monthly wholesale prices, <span class="num">74</span> tests passing in CI</p>
       <h1 class="detalle__titulo">NowMarket</h1>
       <p class="detalle__pregunta">What is cheap this month at Bogotá's wholesale market, what will it cost next month, and what is worth waiting for?</p>
@@ -60,6 +61,8 @@
         <a class="btn btn--primario" href="https://github.com/JohanGB/NowMarket">Code</a>
         <a class="btn" href="/demo/mercado.html">Published page</a>
       </div>
+      </div>
+  <figure class="lamina"><canvas data-lamina="oscilacion" aria-hidden="true"></canvas><figcaption><b>Neutrino oscillation.</b> They change type along the way, at a rhythm that can be predicted. <button type="button" class="lamina__pausa" data-pausa-lamina data-parar="Pause" data-mover="Resume" hidden></button></figcaption></figure>
     </header>
     <section class="historia historia--b h-nowmarket" aria-labelledby="h-mercado-al-dia">
   <div class="historia__in">
@@ -116,7 +119,7 @@
       <h2 class="seccion__titulo" id="t-otros">Other projects</h2>
       <ul class="otros">
         <li><a href="/en/projects/vektor-fx.html"><b>Vektor FX</b><span>What range is reasonable to expect for the dollar in Colombia, and how reliable is that range?</span></a></li>
-        <li><a href="/en/projects/futbol.html"><b>Football probabilities</b><span>How likely is a home win, a draw or more than two goals, before the ball starts rolling?</span></a></li>
+        <li><a href="/en/projects/bet.html"><b>Bet</b><span>How likely is a home win, a draw or more than two goals, before the ball starts rolling?</span></a></li>
         <li><a href="/en/projects/billive.html"><b>Billive</b><span>Where did the money go, how much really left my accounts, and how much can I deduct in income tax from my e-invoices?</span></a></li>
         <li><a href="/en/projects/leaveby.html"><b>LeaveBy</b><span>What time do I have to leave to arrive on time by TransMilenio?</span></a></li>
         <li><a href="/en/projects/nomina-clara.html"><b>Nómina Clara</b><span>What does a shift, an overtime hour or a contract settlement really cost now that Colombia's Law 2466 changes the rules on staggered dates?</span></a></li>
@@ -135,6 +138,7 @@
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/laminas.js" defer></script>
 <script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

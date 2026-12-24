@@ -1,8 +1,8 @@
 // Textos de cada historia. Las cifras salen del README de cada repositorio o de datos/historias.json.
 // forma: a = título y entrada arriba, gráfica abajo; b = texto y gráfica lado a lado; c = gráfica primero.
 export const HISTORIAS = {
-  futbol: {
-    grafico: 'futbol', forma: 'a', repo: 'futbol', color: '#0E4F33', nombre: { es: 'Probabilidades de fútbol', en: 'Football probabilities' },
+  bet: {
+    grafico: 'futbol', forma: 'a', repo: 'futbol', color: '#0E4F33', nombre: { es: 'Bet', en: 'Bet' },
     titulo: { es: 'Un modelo que dice qué puede pasar, y con cuánta seguridad', en: 'A model that says what may happen, and how sure it is' },
     entrada: { es: 'Pronostica partidos de cinco ligas de Europa antes de que se jueguen. Cuando dijo 75 %, pasó 74 de cada 100 veces.', en: 'It forecasts matches in five European leagues before they are played. When it said 75 %, it happened 74 times out of 100.' },
     pie: { es: 'Cada balón reúne los pronósticos de quién gana con una probabilidad parecida; mientras más grande, más pronósticos. Sobre la diagonal, el modelo dice exactamente lo que pasa. Temporadas 2024-25 y 2025-26.', en: 'Each ball groups win, draw and loss forecasts with a similar probability; the bigger, the more forecasts. On the diagonal the model says exactly what happens. Seasons 2024-25 and 2025-26.' },
