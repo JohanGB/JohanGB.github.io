@@ -641,7 +641,7 @@
     x.foto = f; x.reloj = 0; x.guarda.otra = true;
   }
   function paso(ahora) {
-    cuadro = 0;
+    cuadro = 0; if (pausa) return;
     var dt = Math.min(50, ahora - antes); antes = ahora;
     lienzos.forEach(function (x) {
       if (!x.visto || !x.ojo) return;
