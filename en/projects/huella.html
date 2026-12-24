@@ -76,6 +76,19 @@
     <p class="historia__limite">Usage measured on Linux. When memory wanders at random, it gives up to 6.1 % false alarms.</p>
   </div>
 </section>
+    <section class="probar h-quietwatch" aria-labelledby="p-huella">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="p-huella">Cause a leak and see if it catches it</h2>
+    <p class="historia__entrada">Choose how a program behaves and how fast it grows. The detector checks three signs after 30 minutes, with the project’s own calculation.</p>
+    <div class="probar__caja" data-probar="quietwatch"><noscript>This part needs JavaScript.</noscript></div>
+  </div>
+</section>
+    <section class="resultados h-quietwatch" aria-labelledby="r-huella">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="r-huella">It alerts when it should and almost never when it should not</h2>
+    <figure class="historia__fig"><div class="historia__ancha"><svg viewBox="0 0 1000 400" role="img" aria-label="It alerts when it should and almost never when it should not. Share of alerts over 5,000 simulations of each case."><text x="0" y="14" class="r-tit">It should alert, and it did</text><text x="0" y="55" class="r-et">Leak of 3 to 4 MB per minute</text><rect x="430" y="34" width="470" height="28" class="r-base"/><rect x="430" y="34" width="467.2" height="28" class="r-fuerte"/><text x="914" y="55" class="r-num">99.4 %</text><text x="0" y="109" class="r-et">Leak in steps</text><rect x="430" y="88" width="470" height="28" class="r-base"/><rect x="430" y="88" width="470" height="28" class="r-fuerte"/><text x="914" y="109" class="r-num">100 %</text><text x="0" y="163" class="r-et">Leak with ups and downs</text><rect x="430" y="142" width="470" height="28" class="r-base"/><rect x="430" y="142" width="470" height="28" class="r-fuerte"/><text x="914" y="163" class="r-num">100 %</text><text x="0" y="232" class="r-tit">It should stay silent, and it alerted</text><text x="0" y="273" class="r-et">Stable, cache or a single step</text><rect x="430" y="252" width="470" height="28" class="r-base"/><text x="914" y="273" class="r-num">0 %</text><text x="0" y="327" class="r-et">Random memory, mild</text><rect x="430" y="306" width="470" height="28" class="r-base"/><rect x="430" y="306" width="10.8" height="28" class="r-mal"/><text x="914" y="327" class="r-num">2.3 %</text><text x="0" y="381" class="r-et">Random memory, wild</text><rect x="430" y="360" width="470" height="28" class="r-base"/><rect x="430" y="360" width="28.7" height="28" class="r-mal"/><text x="914" y="381" class="r-num">6.1 %</text></svg></div><div class="historia__alta"><svg viewBox="0 0 380 408" role="img" aria-label="It alerts when it should and almost never when it should not. Share of alerts over 5,000 simulations of each case."><text x="0" y="14" class="r-tit">It should alert, and it did</text><text x="0" y="38" class="r-et">Leak of 3 to 4 MB per minute</text><rect x="0" y="44" width="318" height="18" class="r-base"/><rect x="0" y="44" width="316.1" height="18" class="r-fuerte"/><text x="326" y="58" class="r-num">99.4 %</text><text x="0" y="94" class="r-et">Leak in steps</text><rect x="0" y="100" width="318" height="18" class="r-base"/><rect x="0" y="100" width="318" height="18" class="r-fuerte"/><text x="326" y="114" class="r-num">100 %</text><text x="0" y="150" class="r-et">Leak with ups and downs</text><rect x="0" y="156" width="318" height="18" class="r-base"/><rect x="0" y="156" width="318" height="18" class="r-fuerte"/><text x="326" y="170" class="r-num">100 %</text><text x="0" y="226" class="r-tit">It should stay silent, and it alerted</text><text x="0" y="250" class="r-et">Stable, cache or a single step</text><rect x="0" y="256" width="318" height="18" class="r-base"/><text x="326" y="270" class="r-num">0 %</text><text x="0" y="306" class="r-et">Random memory, mild</text><rect x="0" y="312" width="318" height="18" class="r-base"/><rect x="0" y="312" width="7.3" height="18" class="r-mal"/><text x="326" y="326" class="r-num">2.3 %</text><text x="0" y="362" class="r-et">Random memory, wild</text><rect x="0" y="368" width="318" height="18" class="r-base"/><rect x="0" y="368" width="19.4" height="18" class="r-mal"/><text x="326" y="382" class="r-num">6.1 %</text></svg></div><figcaption>Share of alerts over 5,000 simulations of each case.</figcaption></figure>
+  </div>
+</section>
     <div class="detalle__cuerpo">
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
@@ -122,5 +135,6 @@
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

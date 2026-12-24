@@ -118,9 +118,9 @@
     <h3 class="obra__nombre"><a href="/proyectos/futbol.html">Probabilidades de fútbol</a></h3>
     <p class="obra__pregunta">¿Qué tan probable es que gane el local, que empaten o que haya más de dos goles, antes de que ruede el balón?</p>
     <div class="obra__resultado"><span class="cifra num">8,5<small>%</small><a class="llamada" href="#nota-3" id="llamada-3" aria-label="Nota 3: fuente y método">3</a></span><p>menos error que las frecuencias de cada liga al decir quién gana</p></div>
-    <p class="obra__pie"><a href="/proyectos/futbol.html">Ver la historia</a><a href="/demo/futbol.html">Página publicada</a><span><span class="num">153</span> pruebas en CI</span></p>
+    <p class="obra__pie"><a href="/proyectos/futbol.html">Ver la historia</a><a href="https://github.com/JohanGB/futbol">Código</a><a href="/demo/futbol.html">Página publicada</a><span><span class="num">153</span> pruebas en CI</span></p>
   </div>
-  <aside class="nota" id="nota-3" aria-label="Nota 3"><span class="nota__n">3</span><p><i>Fuente.</i> Prueba final del proyecto: 3.504 partidos de 2024-25 y 2025-26 en cinco ligas (reports/prueba_final.md)</p><p><i>Método.</i> Log loss del modelo frente a las frecuencias históricas de cada liga; Diebold-Mariano con ajuste de Holm, p &lt; 0,0001; una sola corrida con plan y código sellados antes</p></aside>
+  <aside class="nota" id="nota-3" aria-label="Nota 3"><span class="nota__n">3</span><p><i>Fuente.</i> Prueba final del proyecto: 3.504 partidos de 2024-25 y 2025-26 en cinco ligas (reports/prueba_final.md)</p><p><i>Método.</i> Log loss del modelo frente a las frecuencias históricas de cada liga; Diebold-Mariano con ajuste de Holm, p &lt; 0,0001; una sola corrida con plan y código sellados antes</p><a href="https://github.com/JohanGB/futbol">Ver en el repositorio</a></aside>
 </li>
 <li class="obra pliego" id="billive">
   <div class="pliego__texto">
@@ -228,6 +228,13 @@
     <p class="historia__limite">Es un resultado teórico: nadie ha detectado todavía estas partículas.</p>
   </div>
 </section>
+      <section class="probar h-escotogenico" aria-labelledby="p-escotogenico">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="p-escotogenico">¿Cuánto podría pesar la materia oscura?</h2>
+    <p class="historia__entrada">Mueve la masa y mira cuántos escenarios de cada partícula dan la cantidad de materia oscura que se observa.</p>
+    <div class="probar__caja" data-probar="escotogenico" data-datos="/assets/datos/escotogenico.json"><noscript>Esta parte necesita JavaScript.</noscript></div>
+  </div>
+</section>
     </div>
   <figure class="franja franja--baja"><canvas data-lamina="escotogenico" data-franja aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>El modelo de mi tesis.</b> En el modelo escotogénico, el neutrino obtiene su masa en un bucle de partículas nuevas. La más ligera de ellas puede ser la materia oscura.</p></figcaption></figure>
     <div class="contenedor">
@@ -302,5 +309,6 @@
 <script src="/assets/js/campo.js" defer></script>
 <script src="/assets/js/datos-laminas.js" defer></script>
 <script src="/assets/js/laminas.js" defer></script>
+<script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

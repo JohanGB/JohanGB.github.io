@@ -118,9 +118,9 @@
     <h3 class="obra__nombre"><a href="/en/projects/futbol.html">Football probabilities</a></h3>
     <p class="obra__pregunta">How likely is a home win, a draw or more than two goals, before the ball starts rolling?</p>
     <div class="obra__resultado"><span class="cifra num">8.5<small>%</small><a class="llamada" href="#nota-3" id="llamada-3" aria-label="Note 3: source and method">3</a></span><p>less error than each league’s frequencies on who wins</p></div>
-    <p class="obra__pie"><a href="/en/projects/futbol.html">See the story</a><a href="/demo/futbol.html?en">Published page</a><span><span class="num">153</span> tests passing in CI</span></p>
+    <p class="obra__pie"><a href="/en/projects/futbol.html">See the story</a><a href="https://github.com/JohanGB/futbol">Code</a><a href="/demo/futbol.html?en">Published page</a><span><span class="num">153</span> tests passing in CI</span></p>
   </div>
-  <aside class="nota" id="nota-3" aria-label="Note 3"><span class="nota__n">3</span><p><i>Source.</i> The project’s final test: 3,504 matches from 2024-25 and 2025-26 in five leagues (reports/prueba_final.md)</p><p><i>Method.</i> Log loss of the model against each league’s historical frequencies; Diebold-Mariano with Holm adjustment, p &lt; 0.0001; a single run with plan and code sealed beforehand</p></aside>
+  <aside class="nota" id="nota-3" aria-label="Note 3"><span class="nota__n">3</span><p><i>Source.</i> The project’s final test: 3,504 matches from 2024-25 and 2025-26 in five leagues (reports/prueba_final.md)</p><p><i>Method.</i> Log loss of the model against each league’s historical frequencies; Diebold-Mariano with Holm adjustment, p &lt; 0.0001; a single run with plan and code sealed beforehand</p><a href="https://github.com/JohanGB/futbol">See it in the repository</a></aside>
 </li>
 <li class="obra pliego" id="billive">
   <div class="pliego__texto">
@@ -228,6 +228,13 @@
     <p class="historia__limite">This is a theoretical result: nobody has detected these particles yet.</p>
   </div>
 </section>
+      <section class="probar h-escotogenico" aria-labelledby="p-escotogenico">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="p-escotogenico">How heavy could dark matter be?</h2>
+    <p class="historia__entrada">Move the mass and see how many scenarios of each particle give the amount of dark matter that is observed.</p>
+    <div class="probar__caja" data-probar="escotogenico" data-datos="/assets/datos/escotogenico.json"><noscript>This part needs JavaScript.</noscript></div>
+  </div>
+</section>
     </div>
   <figure class="franja franja--baja"><canvas data-lamina="escotogenico" data-franja aria-hidden="true"></canvas><figcaption class="contenedor"><p><b>The model in my thesis.</b> In the scotogenic model, the neutrino gets its mass from a loop of new particles. The lightest of them can be dark matter.</p></figcaption></figure>
     <div class="contenedor">
@@ -302,5 +309,6 @@
 <script src="/assets/js/campo.js" defer></script>
 <script src="/assets/js/datos-laminas.js" defer></script>
 <script src="/assets/js/laminas.js" defer></script>
+<script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

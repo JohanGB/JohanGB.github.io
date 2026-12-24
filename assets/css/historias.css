@@ -11,8 +11,8 @@
 @font-face { font-family: "H-mirada"; font-weight: 600; font-display: swap; src: url(../fonts/historias/unbounded-600.woff2) format("woff2"); }
 @font-face { font-family: "H-quietwatch"; font-weight: 400; font-display: swap; src: url(../fonts/historias/jost-400.woff2) format("woff2"); }
 
-.historia { --fondo: #fff; --tinta-h: #111; --suave: #444; --letra: "IBM Plex Sans", system-ui, sans-serif; --peso: 600; --alto-l: 1.02;
-  background: var(--fondo); color: var(--tinta-h); font: 400 17px/1.5 "IBM Plex Sans", system-ui, sans-serif; container-type: inline-size; margin: 48px calc(50% - 50vw) 72px; }
+.historia, .probar, .resultados { --fondo: #fff; --tinta-h: #111; --suave: #444; --letra: "IBM Plex Sans", system-ui, sans-serif; --peso: 600; --alto-l: 1.02; }
+.historia {  background: var(--fondo); color: var(--tinta-h); font: 400 17px/1.5 "IBM Plex Sans", system-ui, sans-serif; container-type: inline-size; margin: 48px calc(50% - 50vw) 72px; }
 .historia__in { max-width: 1180px; margin: 0 auto; padding: 4em 32px 3.2em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4em; }
 .historia__titulo { font: var(--peso) 3.9em/var(--alto-l) var(--letra); margin: 0; max-width: 15em; text-wrap: balance; }
 .historia__entrada { font-size: 1.3em; line-height: 1.45; margin: 1em 0 0; max-width: 34em; }
@@ -21,7 +21,7 @@
 .historia__fig svg { display: block; width: 100%; height: auto; overflow: visible; font: 400 19px/1 "IBM Plex Sans", system-ui, sans-serif; fill: var(--tinta-h); }
 .historia__alta { display: none; }
 .historia__alta svg { font-size: 14px; }
-.historia figcaption { font-size: .9em; line-height: 1.5; margin-top: 1.2em; color: var(--suave); max-width: 56em; }
+.historia figcaption, .resultados figcaption { font-size: .9em; line-height: 1.5; margin-top: 1.2em; color: var(--suave); max-width: 56em; }
 .historia__actos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4em; }
 .historia__actos h3 { font: var(--peso) 1.55em/1.15 var(--letra); margin: 0 0 .45em; }
 .historia__actos p { margin: 0; }
@@ -136,3 +136,61 @@ main:has(.historia) { overflow-x: clip; }
 .portadas img { width: 100%; height: auto; transition: transform .35s cubic-bezier(.23, 1, .32, 1); }
 .portadas a:hover img, .portadas a:focus-visible img { transform: scale(1.035); }
 @media (prefers-reduced-motion: reduce) { .portadas img { transition: none; } }
+
+/* ---------- Pruébalo y Resultados: siguen el mundo de color de la historia ---------- */
+.probar, .resultados { background: var(--fondo); color: var(--tinta-h); font: 400 17px/1.5 "IBM Plex Sans", system-ui, sans-serif; container-type: inline-size; margin: 0 calc(50% - 50vw); }
+.probar { --fondo: var(--fondo-p); }
+.historia:has(+ .probar) { margin-bottom: 0; }
+.resultados, .probar:not(:has(+ .resultados)) { margin-bottom: 72px; }
+.probar .historia__titulo, .resultados .historia__titulo { font-size: 2.7em; max-width: 19em; }
+.probar .historia__in, .resultados .historia__in { gap: 1.4em; padding-top: 3.6em; padding-bottom: 3.6em; }
+.probar .historia__entrada { margin: 0; font-size: 1.15em; max-width: 40em; }
+.resultados .historia__fig { margin-top: .9em; }
+.probar__caja { min-height: 30em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2em; align-content: start; margin-top: .6em; }
+.probar__caja svg { display: block; width: 100%; height: auto; touch-action: pan-y; font: 400 19px/1 "IBM Plex Sans", system-ui, sans-serif; fill: var(--tinta-h); overflow: visible; }
+.p-mandos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 1em 1.6em; align-items: end; }
+.p-campo label { display: flex; justify-content: space-between; gap: 1em; font-weight: 600; margin-bottom: .35em; } .p-val { font-weight: 400; font-variant-numeric: tabular-nums; }
+.probar select, .probar input[type="number"] { width: 100%; min-height: 46px; font: 500 1em "IBM Plex Sans", sans-serif; color: var(--tinta-h); background: var(--campo-p); border: 1.5px solid var(--borde-p); border-radius: 6px; padding: 0 .7em; }
+.probar option, .probar optgroup { color: #111; background: #fff; }
+.probar input[type="range"] { width: 100%; height: 46px; margin: 0; accent-color: var(--marca-p); cursor: pointer; }
+.probar :focus-visible { outline: 3px solid var(--marca-p); outline-offset: 3px; }
+.p-botones { display: flex; flex-wrap: wrap; gap: .5em; }
+.p-botones button, .p-accion { font: 600 1em "IBM Plex Sans", sans-serif; min-height: 46px; padding: 0 1.1em; border-radius: 6px; border: 1.5px solid var(--borde-p); background: transparent; color: var(--tinta-h); cursor: pointer; }
+.p-botones button[aria-pressed="true"] { background: var(--tinta-h); color: var(--fondo); border-color: var(--tinta-h); }
+.p-accion { background: var(--marca-p); color: var(--sobre-p); border-color: var(--marca-p); justify-self: start; } .p-accion:hover { filter: brightness(1.08); } .p-accion:active { transform: translateY(1px); } .p-accion.p-suave { background: transparent; color: var(--tinta-h); border-color: var(--borde-p); }
+.p-dice { margin: 0; font-size: 1.15em; min-height: 3em; max-width: 46em; } .p-chica { font-size: .95em; min-height: 0; margin: 0; color: var(--suave); max-width: 50em; } .p-sub { font: var(--peso) 1.35em/1.2 var(--letra); margin: .5em 0 0; }
+.p-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); gap: 2em 3em; align-items: start; } .p-dos > div { display: grid; gap: 1.1em; min-width: 0; }
+.p-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .55em; } .p-lista li { display: grid; grid-template-columns: 1.6em 1fr; column-gap: .4em; } .p-lista li::before { grid-row: 1 / span 2; font-weight: 700; font-size: 1.15em; line-height: 1.3; } .p-lista .si::before { content: "✓"; color: var(--si-p); } .p-lista .no::before { content: "✕"; color: var(--no-p); } .p-lista span { font-size: .95em; color: var(--suave); } .p-lista b { font-weight: 600; }
+.p-tres { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); }
+.p-sello { display: grid; gap: .2em; padding: 1em 1.2em; border: 2px solid var(--borde-p); min-height: 6.4em; align-content: center; } .p-sello strong { font: var(--peso) 2.1em/1.05 var(--letra); }
+
+.h-futbol { --fondo-p: #0B3F29; --campo-p: #0E4F33; --borde-p: #6FA98A; --marca-p: #FFD23F; --sobre-p: #12261C; }
+.p-cal { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 3; } .p-bola { fill: rgba(0,0,0,.22); } .p-fL { fill: #fff; } .p-fE { fill: #8FCBAC; } .p-fV { fill: #FFD23F; }
+.p-cuentas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; } .p-cuentas div { display: grid; grid-template-columns: auto 1fr; column-gap: .6em; align-items: center; } .p-cuentas i { width: 16px; height: 16px; border-radius: 50%; } .p-L { background: #fff; } .p-E { background: #8FCBAC; } .p-V { background: #FFD23F; } .p-cuentas b { font: 700 2.8em/1 "H-futbol"; font-variant-numeric: tabular-nums; } .p-cuentas span, .p-cuentas small { grid-column: 1 / -1; } .p-cuentas small { color: var(--suave); font-size: .9em; }
+.h-vektor { --fondo-p: #C9DFD1; --campo-p: #EAF4EE; --borde-p: #5E7F79; --marca-p: #3F2A9B; --sobre-p: #fff; } .p-banda1 { fill: #1F8A78 !important; opacity: .25; } .p-banda2 { fill: #3F2A9B !important; opacity: .35; } .p-corte { stroke: #1D1548; stroke-width: 3; } .p-punta { fill: #1D1548; } .p-cota { font-weight: 600; font-size: 21px; }
+.h-nowmarket { --fondo-p: #FFF3A0; --campo-p: #fff; --borde-p: #17130A; --marca-p: #D3121F; --sobre-p: #fff; } .p-linea { fill: none; stroke: #17130A; stroke-width: 4; stroke-linejoin: round; } .p-abanico { fill: #D3121F; opacity: .28; } .p-hoy { fill: #D3121F; } .p-eje { stroke: currentColor; stroke-width: 1.5; opacity: .5; fill: none; } .p-tick { font-size: 18px; opacity: .85; } .p-cruz path { stroke: #17130A; stroke-width: 1.5; stroke-dasharray: 4 4; } .p-cruz text { paint-order: stroke; stroke: #FFF3A0; stroke-width: 8px; }
+.h-billive { --fondo-p: #1A32A6; --campo-p: #2340C8; --borde-p: #8FA2F0; --marca-p: #FFD84A; --sobre-p: #14205E; --si-p: #FFD84A; --no-p: #FF9C8A; }
+.p-tiquete { background: #fff; color: #1B1F33; padding: 1.6em 1.5em; font: 400 1.05em/1.4 "H-tiquete", monospace; } .p-tiquete p { margin: 0; text-align: center; font-weight: 700; } .p-tiquete hr { width: 100%; border: 0; border-top: 2px dashed #1B1F33; margin: 0; } .p-reng { display: flex; justify-content: space-between; align-items: center; gap: 1em; } .p-peso { display: flex; align-items: center; gap: .3em; }
+.probar .p-tiquete input[type="number"] { width: 7em; min-height: 40px; font: 700 1em "H-tiquete", monospace; color: #1B1F33; background: #EEF1FF; border-color: #8FA2F0; text-align: right; } .h-billive .p-sello.si { background: #FFD84A; color: #14205E; border-color: #FFD84A; } .h-billive .p-sello.no { border-style: dashed; border-color: #FF9C8A; }
+.h-leaveby { --fondo-p: #8F0A1A; --campo-p: #B80F24; --borde-p: #F09AA5; --marca-p: #FFD23F; --sobre-p: #3B0008; } .p-sil { fill: #fff; } .p-ref { fill: none; stroke: #FFD23F; stroke-width: 2.5; } .p-hora { stroke: #3B0008; stroke-width: 3; } .p-horap { fill: #FFD23F; stroke: #3B0008; stroke-width: 3; }
+.h-nomina { --fondo-p: #1D0C2F; --campo-p: #2A1540; --borde-p: #8A6CAD; --marca-p: #FFC247; --sobre-p: #2A1540; } .p-reloj svg { max-width: 480px; justify-self: center; } .probar.h-nomina .pago { font-size: 44px; } .probar.h-nomina .hora { font-size: 17px; }
+.h-mycents { --fondo-p: #C6E7FF; --campo-p: #fff; --borde-p: #3E78A6; --marca-p: #C2571A; --sobre-p: #fff; } .p-bolsillos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; } .p-bolsillos button { font: inherit; color: #082A47; text-align: left; background: #A9DAFF; border: 2px solid #3E78A6; border-radius: 6px 6px 34px 34px; padding: 1.1em 1.2em 1.6em; display: grid; gap: .3em; cursor: pointer; } .p-bolsillos button:hover { background: #93CFFB; } .p-bolsillos b { font: 700 1.7em/1.1 "H-mycents"; } .p-bolsillos small { font-weight: 600; color: #8C3608; font-size: .95em; }
+.p-tope { height: 22px; background: #fff; border: 2px solid #3E78A6; } .p-tope i { display: block; height: 100%; background: #082A47; transition: width .25s; } .p-tope i.pasado { background: #C2571A; }
+.p-carrera { display: grid; grid-template-columns: 1fr 6em; gap: .3em 1em; align-items: center; } .p-carrera span { grid-column: 1 / -1; font-weight: 600; } .p-carrera div { height: 34px; background: #A9DAFF; } .p-carrera div i { display: block; height: 100%; width: 0; background: #082A47; } .p-carrera .cobre i { background: #C2571A; } .p-carrera output { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.h-mirada { --fondo-p: #DCCBF7; --campo-p: #fff; --borde-p: #7A5BB0; --marca-p: #230B4A; --sobre-p: #fff; } .probar.h-mirada .historia__titulo, .resultados.h-mirada .historia__titulo { font-size: 1.95em; } .probar.h-mirada svg { cursor: crosshair; touch-action: none; overflow: hidden; } .p-ico { fill: #3B2270; } .p-ico1 { fill: #FF8A4C; } .p-ico2 { fill: #45E0C1; } .p-ahora { fill: none; stroke: #45E0C1; } .probar.h-mirada .antes, .p-ahora { stroke-width: 7; } .probar.h-mirada .blanco { stroke-width: 8; }
+.h-quietwatch { --fondo-p: #DAE1E7; --campo-p: #fff; --borde-p: #6F8191; --marca-p: #1D2A36; --sobre-p: #fff; --si-p: #1D2A36; --no-p: #6F8191; } .h-quietwatch .p-sello.no { border-color: #D94A1E; color: #A3320C; } .h-quietwatch .p-sello.no strong { color: #D94A1E; }
+.h-escotogenico { --fondo-p: #0B0D1C; --campo-p: #14172B; --borde-p: #6E7396; --marca-p: #F3E58A; --sobre-p: #04050C; } .h-escotogenico .b0 { fill: #5B8CFF; } .h-escotogenico .b1 { fill: #FF7A59; } .h-escotogenico .b2 { fill: #F3E58A; } .h-escotogenico rect[class^="b"] { opacity: .5; } .h-escotogenico rect.sel { opacity: 1; } .p-sel { fill: #fff; opacity: .12; }
+
+/* Gráficas de resultados */
+.resultados { --fuerte: var(--tinta-h); --mal: #D94A1E; }
+.r-et { font-size: 21px; } .r-num { font: var(--peso) 27px var(--letra); } .r-nota { font-size: 18px; opacity: .85; } .r-eje { font-size: 18px; opacity: .85; } .r-tit { font: var(--peso) 25px var(--letra); } .r-gran { font: var(--peso) 54px var(--letra); } .r-claro { font-size: 21px; font-weight: 600; }
+.historia__alta .r-et { font-size: 15px; } .historia__alta .r-num { font-size: 18px; } .historia__alta .r-nota, .historia__alta .r-eje { font-size: 13px; } .historia__alta .r-tit { font-size: 18px; } .historia__alta .r-gran { font-size: 38px; } .historia__alta .r-claro { font-size: 15px; }
+.r-fuerte { fill: var(--fuerte); } .r-hueco { fill: none; stroke: var(--tinta-h); stroke-width: 2.5; stroke-dasharray: 7 5; } .r-base { fill: var(--tinta-h); opacity: .13; } .r-mal { fill: var(--mal); }
+.h-futbol.resultados { --fuerte: #FFD23F; } .h-leaveby.resultados { --fuerte: #fff; } .h-nomina.resultados { --fuerte: #FFC247; } .r-visto { stroke: #2A1540; stroke-width: 4; fill: none !important; stroke-linecap: round; stroke-linejoin: round; } .historia__alta .r-visto { stroke-width: 2.6; }
+.h-vektor svg .r-meta { stroke: #1D1548; stroke-width: 2; stroke-dasharray: 8 6; } .r-otra { fill: #1F8A78; opacity: .6; } .r-usd { fill: #3F2A9B; }
+.h-nowmarket .r-base { fill: #17130A; opacity: 1; } .r-error { fill: #D3121F; opacity: .8; } .r-real { stroke: #17130A; stroke-width: 5; } .h-nowmarket .r-claro { fill: #FFE11A; }
+.r-papel { fill: #fff; } .r-oro { fill: #FFD84A; } .r-borde { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 6 5; }
+.r-caja { fill: #C6E7FF; } .r-caja-s { fill: #fff; stroke: #C2571A; stroke-width: 3; } .r-mon { fill: #C2571A; stroke: #8C3608; stroke-width: 3; } .r-mon0 { fill: #7FBDEB; stroke: #3E78A6; stroke-width: 3; }
+.r-tramo { stroke: #7A5BB0; stroke-width: 5; opacity: .45; } .r-antes { fill: #E0561A; } .r-ahora { fill: #007A6B; } .h-mirada .r-num { font: 600 21px "IBM Plex Sans", sans-serif; } .h-mirada .historia__alta .r-num { font-size: 14.5px; }
+
+@container (max-width: 44em) { .probar .historia__titulo, .resultados .historia__titulo { font-size: 1.95em; } .probar__caja svg { font-size: 21px; } .probar .p-tick { font-size: 20px; } .probar .p-cota { font-size: 23px; } .p-bolsillos { grid-template-columns: minmax(0, 1fr); gap: .7em; } .p-bolsillos button { grid-template-columns: 1fr auto; align-items: center; padding: .9em 1.3em 1.1em; } .p-bolsillos small { grid-column: 1 / -1; } .p-carrera { grid-template-columns: minmax(0, 1fr) 5em; } .probar .p-tiquete input[type="number"] { width: 5.2em; } .p-tiquete { padding: 1.4em 1em; } }

@@ -76,6 +76,19 @@
     <p class="historia__limite">Consumo medido en Linux. Con memoria que sube y baja al azar, da hasta 6,1 % de falsas alarmas.</p>
   </div>
 </section>
+    <section class="probar h-quietwatch" aria-labelledby="p-huella">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="p-huella">Provoca una fuga y mira si la detecta</h2>
+    <p class="historia__entrada">Elige cómo se porta un programa y cuánto crece. El detector revisa tres señales al cabo de 30 minutos, con el mismo cálculo del proyecto.</p>
+    <div class="probar__caja" data-probar="quietwatch"><noscript>Esta parte necesita JavaScript.</noscript></div>
+  </div>
+</section>
+    <section class="resultados h-quietwatch" aria-labelledby="r-huella">
+  <div class="historia__in">
+    <h2 class="historia__titulo" id="r-huella">Avisa cuando debe y casi nunca de más</h2>
+    <figure class="historia__fig"><div class="historia__ancha"><svg viewBox="0 0 1000 400" role="img" aria-label="Avisa cuando debe y casi nunca de más. Porcentaje de veces que avisó en 5.000 simulaciones de cada caso."><text x="0" y="14" class="r-tit">Debía avisar, y avisó</text><text x="0" y="55" class="r-et">Fuga de 3 a 4 MB por minuto</text><rect x="430" y="34" width="470" height="28" class="r-base"/><rect x="430" y="34" width="467.2" height="28" class="r-fuerte"/><text x="914" y="55" class="r-num">99,4 %</text><text x="0" y="109" class="r-et">Fuga a escalones</text><rect x="430" y="88" width="470" height="28" class="r-base"/><rect x="430" y="88" width="470" height="28" class="r-fuerte"/><text x="914" y="109" class="r-num">100 %</text><text x="0" y="163" class="r-et">Fuga que sube y baja</text><rect x="430" y="142" width="470" height="28" class="r-base"/><rect x="430" y="142" width="470" height="28" class="r-fuerte"/><text x="914" y="163" class="r-num">100 %</text><text x="0" y="232" class="r-tit">Debía callar, y avisó</text><text x="0" y="273" class="r-et">Estable, caché o un solo escalón</text><rect x="430" y="252" width="470" height="28" class="r-base"/><text x="914" y="273" class="r-num">0 %</text><text x="0" y="327" class="r-et">Memoria al azar, suave</text><rect x="430" y="306" width="470" height="28" class="r-base"/><rect x="430" y="306" width="10.8" height="28" class="r-mal"/><text x="914" y="327" class="r-num">2,3 %</text><text x="0" y="381" class="r-et">Memoria al azar, brusca</text><rect x="430" y="360" width="470" height="28" class="r-base"/><rect x="430" y="360" width="28.7" height="28" class="r-mal"/><text x="914" y="381" class="r-num">6,1 %</text></svg></div><div class="historia__alta"><svg viewBox="0 0 380 408" role="img" aria-label="Avisa cuando debe y casi nunca de más. Porcentaje de veces que avisó en 5.000 simulaciones de cada caso."><text x="0" y="14" class="r-tit">Debía avisar, y avisó</text><text x="0" y="38" class="r-et">Fuga de 3 a 4 MB por minuto</text><rect x="0" y="44" width="318" height="18" class="r-base"/><rect x="0" y="44" width="316.1" height="18" class="r-fuerte"/><text x="326" y="58" class="r-num">99,4 %</text><text x="0" y="94" class="r-et">Fuga a escalones</text><rect x="0" y="100" width="318" height="18" class="r-base"/><rect x="0" y="100" width="318" height="18" class="r-fuerte"/><text x="326" y="114" class="r-num">100 %</text><text x="0" y="150" class="r-et">Fuga que sube y baja</text><rect x="0" y="156" width="318" height="18" class="r-base"/><rect x="0" y="156" width="318" height="18" class="r-fuerte"/><text x="326" y="170" class="r-num">100 %</text><text x="0" y="226" class="r-tit">Debía callar, y avisó</text><text x="0" y="250" class="r-et">Estable, caché o un solo escalón</text><rect x="0" y="256" width="318" height="18" class="r-base"/><text x="326" y="270" class="r-num">0 %</text><text x="0" y="306" class="r-et">Memoria al azar, suave</text><rect x="0" y="312" width="318" height="18" class="r-base"/><rect x="0" y="312" width="7.3" height="18" class="r-mal"/><text x="326" y="326" class="r-num">2,3 %</text><text x="0" y="362" class="r-et">Memoria al azar, brusca</text><rect x="0" y="368" width="318" height="18" class="r-base"/><rect x="0" y="368" width="19.4" height="18" class="r-mal"/><text x="326" y="382" class="r-num">6,1 %</text></svg></div><figcaption>Porcentaje de veces que avisó en 5.000 simulaciones de cada caso.</figcaption></figure>
+  </div>
+</section>
     <div class="detalle__cuerpo">
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
@@ -122,5 +135,6 @@
   </div>
 </footer>
 <script src="/assets/js/sitio.js" defer></script>
+<script src="/assets/js/probar.js" defer></script>
 </body>
 </html>

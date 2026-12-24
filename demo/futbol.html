@@ -93,7 +93,7 @@ const nodo = (tag, txt, cls) => { const e = document.createElement(tag); if (txt
 const n = (x, d) => x.toLocaleString(en ? 'en' : 'es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }), pct = x => n(100 * x, 0) + '\u00a0%';
 const fecha = (f, o) => new Date(f + 'T12:00:00Z').toLocaleDateString(loc, { timeZone: 'UTC', ...o });
 if (en) { document.documentElement.lang = 'en'; document.title = X.titulo; $('h1').textContent = X.h1; $('intro').textContent = X.intro; $('v').textContent = X.volver; $('v').href = '/en/projects/futbol.html'; Object.assign($('otro'), { textContent: X.otro, href: '?', lang: 'es', hreflang: 'es' }); }
-$('pie').textContent = X.pie;
+$('pie').textContent = X.pie + ' '; const cod = nodo('a', en ? 'Code' : 'Código'); cod.href = 'https://github.com/JohanGB/futbol'; $('pie').append(cod);
 
 function tabla(b) {
   const t = nodo('table'), h = t.createTHead().insertRow(), c = t.createTBody();

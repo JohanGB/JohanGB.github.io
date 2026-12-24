@@ -14,6 +14,9 @@ Sitio estático bilingüe (español en `/`, inglés en `/en/`), sin frameworks n
 | `datos/campos.json` | Los 17 campos que se pueden elegir en la portada |
 | `datos/laminas.json` | Nombre y texto de las láminas de física, y los créditos del pie |
 | `historias/` | La historia visual de cada proyecto: `textos.mjs` (es y en), `graficos.mjs` (una gráfica distinta por proyecto, para computador y celular) e `historia.mjs` (las une) |
+| `historias/resultados.mjs`, `historias/textos_probar.mjs` | La gráfica de resultados de cada proyecto y los textos de su pieza interactiva |
+| `assets/js/probar.js` | Las diez piezas interactivas, sin librerías. Los cálculos de Nómina Clara y Quietwatch repiten los de sus repositorios: si cambian allá, hay que cambiarlos aquí |
+| `assets/datos/`, `datos/resultados.json` | Datos de esas piezas y gráficas, sacados de los repositorios con `herramientas/datos_probar.py` |
 | `datos/historias.json` | Cifras de esas gráficas. Las reúne `herramientas/datos_historias.py` desde cada repositorio, sin escribir ninguna a mano |
 | `herramientas/carteles.mjs` | Exporta las historias a `assets/historias/`: imagen para el README de cada repositorio, portada del inicio e imagen para compartir |
 | `herramientas/construir.mjs` | Genera las páginas HTML, `404.html`, `sitemap.xml` y `robots.txt` a partir de los JSON |
@@ -44,7 +47,7 @@ el contenido se lee completo y las láminas no aparecen.
    Si el código aún no es público, deja `"enlaces": {}` y explica el motivo en `nota` (es y en):
    la nota reemplaza el botón «Código». Si no hay CI, `"ci": false` cambia «pruebas en CI» por «pruebas locales».
 3. Si tiene imagen, ponla en `assets/img/` en WebP e indica `ancho` y `alto`.
-4. Agrega su historia en `historias/textos.mjs` y su gráfica en `historias/graficos.mjs`, y ejecuta `node herramientas/carteles.mjs` (necesita Playwright).
+4. Agrega su historia en `historias/textos.mjs` y su gráfica en `historias/graficos.mjs`; su pieza interactiva en `assets/js/probar.js`, su gráfica de resultados en `historias/resultados.mjs` y los textos de ambas en `historias/textos_probar.mjs`; y ejecuta `node herramientas/carteles.mjs` (necesita Playwright).
 5. Ejecuta `node herramientas/construir.mjs`. El script se detiene si falta algún dato obligatorio.
 
 ## Probar en local
