@@ -260,11 +260,11 @@
         },
         "limitaciones": {
           "es": [
-            "Los resultados de la temporada en curso llegan con retraso: el 24 de diciembre de 2026 la fuente abierta iba hasta el 20 de septiembre. La página dice siempre hasta qué fecha sabe el modelo.",
+            "Los resultados de la temporada en curso llegan con retraso: el 24 de diciembre de 2026 la fuente abierta iba hasta el 20 de septiembre. Con ese retraso, medido en diez temporadas, conserva casi toda la ventaja en quién gana (9,0 % en vez de 9,8 %), pero en goles no se distingue de las frecuencias.",
             "No se comparó con las casas de apuestas, porque no hay cuotas gratuitas con fecha válida, ni conoce lesiones ni alineaciones. No es asesoría de apuestas."
           ],
           "en": [
-            "Results for the current season arrive late: on 24 December 2026 the open source went up to 20 September. The page always states the date up to which the model knows.",
+            "Results for the current season arrive late: on 24 December 2026 the open source went up to 20 September. With that delay, measured over ten seasons, it keeps almost all its advantage on who wins (9.0 % instead of 9.8 %), but on goals it cannot be told apart from the frequencies.",
             "It was not compared with bookmakers, because there are no free odds with a valid date, and it knows nothing about injuries or line-ups. Not betting advice."
           ]
         }
