@@ -58,7 +58,7 @@
       <h1 class="detalle__titulo">Bet</h1>
       <p class="detalle__pregunta">How likely is a home win, a draw or more than two goals, before the ball starts rolling?</p>
       <div class="acciones">
-        <a class="btn btn--primario" href="https://github.com/JohanGB/futbol">Code</a>
+        <a class="btn btn--primario" href="https://github.com/JohanGB/Bet">Code</a>
         <a class="btn" href="/demo/bet.html?en">Published page</a>
       </div>
       </div>
@@ -83,7 +83,7 @@
   <div class="historia__in">
     <h2 class="historia__titulo" id="p-bet">Play the same match 100 times</h2>
     <p class="historia__entrada">A probability does not say what will happen: it says how often it would. Pick a match, play it and see how often the favourite fails.</p>
-    <div class="probar__caja" data-probar="futbol" data-datos="https://raw.githubusercontent.com/JohanGB/futbol/main/pronosticos/web.json /demo/bet-datos.json"><noscript>This part needs JavaScript.</noscript></div>
+    <div class="probar__caja" data-probar="futbol" data-datos="https://raw.githubusercontent.com/JohanGB/Bet/main/pronosticos/web.json /demo/bet-datos.json"><noscript>This part needs JavaScript.</noscript></div>
   </div>
 </section>
     <section class="resultados h-futbol" aria-labelledby="r-bet">
@@ -103,7 +103,7 @@
           <ol class="flujo" aria-label="Data flow"><li><span>Open data</span></li><li><span>Day-before cut-off</span></li><li><span>Ladder of models</span></li><li><span>Sealed final test</span></li><li><span>Forecast before the match</span></li></ol>
           <p class="pila">Python, pandas, SciPy, LightGBM, GitHub Actions</p>
         </div>
-        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> The project’s final test: 3,504 matches from 2024-25 and 2025-26 in five leagues (reports/prueba_final.md)</p><p><i>Method.</i> Log loss of the model against each league’s historical frequencies; Diebold-Mariano with Holm adjustment, p &lt; 0.0001; a single run with plan and code sealed beforehand</p><a href="https://github.com/JohanGB/futbol">See it in the repository</a></aside>
+        <aside class="nota" id="nota-1" aria-label="Note 1"><span class="nota__n">1</span><p><i>Source.</i> The project’s final test: 3,504 matches from 2024-25 and 2025-26 in five leagues (reports/prueba_final.md)</p><p><i>Method.</i> Log loss of the model against each league’s historical frequencies; Diebold-Mariano with Holm adjustment, p &lt; 0.0001; a single run with plan and code sealed beforehand</p><a href="https://github.com/JohanGB/Bet">See it in the repository</a></aside>
       </div>
       <figure class="figura detalle__figura"><img src="/assets/img/bet.webp" width="1200" height="750" alt="Forecast page with the probabilities of each match" decoding="async"><figcaption>The forecast page, with the matches of 26 December 2026.</figcaption></figure>
     </div>

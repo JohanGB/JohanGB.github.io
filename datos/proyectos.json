@@ -206,7 +206,7 @@
       "pruebas": 153,
       "pila": ["Python", "pandas", "SciPy", "LightGBM", "GitHub Actions"],
       "nota": {"es": "No es asesoría de apuestas", "en": "Not betting advice"},
-      "enlaces": {"codigo": "https://github.com/JohanGB/futbol", "demo": "/demo/bet.html", "demo_en": "/demo/bet.html?en"},
+      "enlaces": {"codigo": "https://github.com/JohanGB/Bet", "demo": "/demo/bet.html", "demo_en": "/demo/bet.html?en"},
       "flujo": {
         "es": [
           "Datos abiertos",
