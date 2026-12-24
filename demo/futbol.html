@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronósticos de fútbol · Johan García</title>
+<meta name="description" content="Probabilidades de los próximos partidos en cinco ligas de Europa, publicadas antes de jugarse y calificadas después.">
+<link rel="canonical" href="https://johangb.github.io/demo/futbol.html">
+<meta property="og:title" content="Pronósticos de fútbol"><meta property="og:image" content="https://johangb.github.io/assets/historias/futbol-es-og.jpg">
+<meta name="theme-color" content="#0E4F33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/fuentes.css">
+<style>
+@font-face { font-family: "Saira Condensed"; font-weight: 700; font-display: swap; src: url(/assets/fonts/historias/saira-condensed-700.woff2) format("woff2"); }
+:root { color-scheme: dark; --a: #1C7A4C; --b: #176B42; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0E4F33; color: #fff; font: 400 17px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+.c { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+header.c { padding-top: 28px; padding-bottom: 36px; }
+nav { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 44px; }
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2 { font-family: "Saira Condensed", sans-serif; font-weight: 700; line-height: 1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px, 7vw, 68px); max-width: 15em; }
+h2 { font-size: 32px; margin: 0 0 14px; }
+header p { max-width: 42em; font-size: 19px; margin: 18px 0 0; }
+.fecha { color: #FFD23F; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+button { font: 600 15px "IBM Plex Sans", sans-serif; color: #fff; background: transparent; border: 1.5px solid rgba(255,255,255,.5); border-radius: 99px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+button[aria-pressed="true"] { background: #fff; color: #0E4F33; border-color: #fff; }
+:focus-visible { outline: 3px solid #FFD23F; outline-offset: 2px; }
+.clave { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin: 0 0 12px; }
+.clave i { display: inline-block; width: 13px; height: 13px; margin-right: 7px; vertical-align: -1px; }
+.cancha { border: 3px solid rgba(255,255,255,.6); margin: 0; padding: 0; list-style: none; }
+.partido { padding: 16px 18px 18px; } .partido:nth-child(odd) { background: var(--a); } .partido:nth-child(even) { background: var(--b); }
+.partido__n { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; font: 700 23px/1.15 "Saira Condensed", sans-serif; }
+.partido__n span:last-child { text-align: right; }
+.barra { display: flex; height: 40px; margin: 9px 0 9px; }
+.barra span { display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; color: #0B2A1B; white-space: nowrap; overflow: hidden; }
+.L { background: #fff; } .E { background: #8FCBAC; } .V { background: #FFD23F; }
+.mas { display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 15px; color: #DDF1E6; }
+.res { font-weight: 600; color: #FFD23F; }
+section { margin: 0 0 64px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,.25); } th:first-child, td:first-child { text-align: left; padding-left: 0; } th { font-weight: 600; font-size: 15px; vertical-align: bottom; }
+.tabla { overflow-x: auto; } .nota { font-size: 15px; color: #C9E6D6; max-width: 46em; }
+footer.c { border-top: 1px solid rgba(255,255,255,.3); padding-top: 24px; padding-bottom: 48px; font-size: 15px; color: #C9E6D6; }
+@media (max-width: 520px) { .partido { padding: 14px 12px 16px; } .partido__n { font-size: 20px; } .cancha { margin: 0 -8px; } .barra span { font-size: 14.5px; } }
+</style>
+</head>
+<body>
+<header class="c">
+  <nav><a href="/proyectos/futbol.html" id="v">Volver al proyecto</a><a href="?en" id="otro" lang="en" hreflang="en">English</a></nav>
+  <h1 id="h1">Qué puede pasar en los próximos partidos</h1>
+  <p id="intro">Cada franja es un partido y se reparte según la probabilidad de cada resultado. Los pronósticos quedan fijos el día del partido y después se califican.</p>
+  <p class="fecha" id="fecha"></p>
+</header>
+<main class="c">
+  <section>
+    <div class="filtros" id="filtros" role="group"></div>
+    <p class="clave" id="clave"></p>
+    <ol class="cancha" id="lista"></ol>
+  </section>
+  <section id="vivo"></section>
+  <section id="repaso"></section>
+</main>
+<footer class="c" id="pie"></footer>
+<script>
+const en = location.search.includes('en');
+const X = en ? {
+  titulo: 'Football forecasts · Johan García', h1: 'What may happen in the coming matches', volver: 'Back to the project', otro: 'Español',
+  intro: 'Each stripe is one match, split by the probability of each result. Forecasts are frozen on match day and graded afterwards.',
+  hasta: (a, b) => `Updated on ${a}, with results up to ${b}. The model does not know what happened after that date.`, todas: 'All', local: 'Home win', empate: 'Draw', visita: 'Away win',
+  mas: 'More than 2.5 goals', esp: 'expected goals', nada: 'There are no matches in the next few days for this league.',
+  vivo: 'How the live forecasts are doing', sin: 'No forecast match has been played with a published result yet. They will be graded here, right or wrong.',
+  repaso: 'What it would have said this season', rnota: 'These are not live forecasts: they were rebuilt afterwards, using for each match only what came before it.',
+  cab: ['Market', 'Matches', 'Model error', 'Frequencies’ error', 'Favourite was right', 'Expected to be right'], m: { '1x2': 'Who wins', goles: 'More than 2.5 goals', ambos_marcan: 'Both teams score' },
+  lee: 'Error is log loss: lower is better. If the last two columns are close, the model is neither boasting nor holding back.',
+  pie: 'Not betting advice. A 60 % favourite fails 4 times out of 10. Calendar and results: openfootball (public domain).', error: 'The forecasts could not be loaded. Try again in a few minutes.',
+  ligas: { 'premier-league': 'England', 'la-liga': 'Spain', 'serie-a': 'Italy', bundesliga: 'Germany', 'ligue-1': 'France' }
+} : {
+  titulo: document.title, h1: 'Qué puede pasar en los próximos partidos', volver: 'Volver al proyecto', otro: 'English',
+  intro: document.getElementById('intro').textContent,
+  hasta: (a, b) => `Actualizado el ${a}, con resultados hasta el ${b}. El modelo no sabe lo que pasó después de esa fecha.`, todas: 'Todas', local: 'Gana el local', empate: 'Empate', visita: 'Gana el visitante',
+  mas: 'Más de 2,5 goles', esp: 'goles esperados', nada: 'No hay partidos de esta liga en los próximos días.',
+  vivo: 'Cómo van los pronósticos en vivo', sin: 'Todavía no se ha jugado, con resultado publicado, ningún partido pronosticado. Aquí se calificarán todos, acierten o no.',
+  repaso: 'Qué habría dicho esta temporada', rnota: 'No son pronósticos en vivo: se reconstruyeron después, usando en cada partido solo lo anterior a él.',
+  cab: ['Mercado', 'Partidos', 'Error del modelo', 'Error de las frecuencias', 'Acertó el favorito', 'Debía acertar'], m: { '1x2': 'Quién gana', goles: 'Más de 2,5 goles', ambos_marcan: 'Ambos marcan' },
+  lee: 'El error es log loss: menos es mejor. Si las dos últimas columnas se parecen, el modelo ni exagera ni se queda corto.',
+  pie: 'No es asesoría de apuestas. Un favorito de 60 % falla 4 de cada 10 veces. Calendario y resultados: openfootball (dominio público).', error: 'No se pudieron cargar los pronósticos. Intenta de nuevo en unos minutos.',
+  ligas: { 'premier-league': 'Inglaterra', 'la-liga': 'España', 'serie-a': 'Italia', bundesliga: 'Alemania', 'ligue-1': 'Francia' }
+};
+const $ = id => document.getElementById(id), loc = en ? 'en-GB' : 'es-CO';
+const nodo = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+const n = (x, d) => x.toLocaleString(en ? 'en' : 'es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }), pct = x => n(100 * x, 0) + '\u00a0%';
+const fecha = (f, o) => new Date(f + 'T12:00:00Z').toLocaleDateString(loc, { timeZone: 'UTC', ...o });
+if (en) { document.documentElement.lang = 'en'; document.title = X.titulo; $('h1').textContent = X.h1; $('intro').textContent = X.intro; $('v').textContent = X.volver; $('v').href = '/en/projects/futbol.html'; Object.assign($('otro'), { textContent: X.otro, href: '?', lang: 'es', hreflang: 'es' }); }
+$('pie').textContent = X.pie;
+
+function tabla(b) {
+  const t = nodo('table'), h = t.createTHead().insertRow(), c = t.createTBody();
+  X.cab.forEach(x => { const th = nodo('th', x); th.scope = 'col'; h.append(th); });
+  for (const [m, v] of Object.entries(b)) if (v.partidos) { const r = c.insertRow(); [X.m[m], v.partidos, n(v.log_loss, 3), n(v.log_loss_b0, 3), pct(v.acierta_el_favorito), pct(v.acertaria_en_promedio)].forEach(x => r.insertCell().textContent = x); }
+  const d = nodo('div', null, 'tabla'); d.tabIndex = 0; d.append(t); return d;
+}
+function pintar(D) {
+  const largo = { day: 'numeric', month: 'long', year: 'numeric' }, vienen = D.partidos.filter(p => p.goles_local == null && p.fecha >= new Date(Date.now() - 864e5).toISOString().slice(0, 10)), hechos = D.partidos.filter(p => p.goles_local != null).reverse();
+  const hasta = D.partidos.map(p => p.resultados_hasta).sort().pop();
+  $('fecha').textContent = X.hasta(fecha(D.actualizado, largo), fecha(hasta, largo));
+  $('clave').replaceChildren(...[['L', X.local], ['E', X.empate], ['V', X.visita]].map(([c, t]) => { const s = nodo('span'); s.append(nodo('i', null, c), t); return s; }));
+  const fila = p => {
+    const li = nodo('li', null, 'partido'), q = nodo('div', null, 'partido__n'); q.append(nodo('span', p.local), nodo('span', p.visitante));
+    const b = nodo('div', null, 'barra'); b.setAttribute('role', 'img'); b.setAttribute('aria-label', `${X.local} ${pct(p.p_local)}, ${X.empate} ${pct(p.p_empate)}, ${X.visita} ${pct(p.p_visitante)}`);
+    for (const [c, v] of [['L', p.p_local], ['E', p.p_empate], ['V', p.p_visitante]]) { const s = nodo('span', pct(v), c); s.style.width = 100 * v + '%'; b.append(s); }
+    const d = nodo('div', null, 'mas'); d.append(nodo('span', `${fecha(p.fecha, { weekday: 'short', day: 'numeric', month: 'short' })}, ${X.ligas[p.liga]}`), nodo('span', `${X.mas}: ${pct(p.p_mas_25)}`), nodo('span', `${n(p.goles_esp_local, 1)} – ${n(p.goles_esp_visitante, 1)} ${X.esp}`));
+    if (p.goles_local != null) d.append(nodo('span', `${p.goles_local} – ${p.goles_visitante}`, 'res'));
+    li.append(q, b, d); return li;
+  };
+  const ver = liga => {
+    const x = vienen.filter(p => !liga || p.liga === liga);
+    $('lista').replaceChildren(...(x.length ? x.map(fila) : [nodo('li', X.nada, 'partido')]));
+    [...$('filtros').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.l === liga));
+  };
+  for (const [k, t] of [...Object.entries(X.ligas), ['', X.todas]]) { const b = nodo('button', t); b.type = 'button'; b.dataset.l = k; b.onclick = () => ver(k); $('filtros').append(b); }
+  ver(vienen.length ? vienen[0].liga : '');
+  $('vivo').append(nodo('h2', X.vivo));
+  if (hechos.length) { const o = nodo('ol', null, 'cancha'); o.append(...hechos.slice(0, 12).map(fila)); $('vivo').append(tabla(D.en_vivo), nodo('p', X.lee, 'nota'), o); } else $('vivo').append(nodo('p', X.sin));
+  $('repaso').append(nodo('h2', X.repaso), nodo('p', X.rnota), tabla(D.repaso), nodo('p', X.lee, 'nota'));
+}
+const traer = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
+traer('https://raw.githubusercontent.com/JohanGB/futbol/main/pronosticos/web.json').catch(() => traer('/demo/futbol-datos.json')).then(pintar).catch(() => { $('lista').replaceChildren(nodo('li', X.error, 'partido')); });
+</script>
+</body>
+</html>

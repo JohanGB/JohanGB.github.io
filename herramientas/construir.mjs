@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { historia, HISTORIAS } from '../historias/historia.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const leer = f => JSON.parse(fs.readFileSync(path.join(RAIZ, f), 'utf8'));
@@ -10,6 +11,7 @@ const S = leer('datos/sitio.json');
 const P = leer('datos/proyectos.json').proyectos;
 const C = leer('datos/campos.json').grupos;
 const LAM = leer('datos/laminas.json');
+const H = leer('datos/historias.json');   // cifras de las historias (herramientas/datos_historias.py)
 const IDIOMAS = ['es', 'en'];
 const HOY = new Date().toISOString().slice(0, 10);
 
@@ -18,6 +20,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const t = (x, l) => (x && typeof x === 'object' && !Array.isArray(x) ? x[l] : x);
 // "pruebas" admite un número o un texto por idioma ({"es": "más de 400", "en": "400+"}).
 // "ci": false en un proyecto cambia la etiqueta de pruebas (sin CI no se puede decir "en CI").
+const demo = (p, l) => (l === 'en' && p.enlaces.demo_en) || p.enlaces.demo;
 const etqPruebas = (p, l) => (p.ci === false ? L[l].pruebasLocal : L[l].pruebas);
 const escribir = (rel, html) => {
   const f = path.join(RAIZ, rel);
@@ -35,9 +38,9 @@ const L = {
       pie: 'Cada malla es un corte del espacio con un campo encima; una partícula es una ondulación que viaja por él. Modelo escalar simplificado (ω² = k² + m²), con la masa en escala logarítmica.' },
     saltar: 'Saltar al contenido', nav: 'Navegación principal', proyectos: 'Proyectos', metodo: 'Cómo trabajo', investigacion: 'Investigación',
     experiencia: 'Experiencia', contacto: 'Contacto', idioma: 'Idioma', temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
-    cv: 'Descargar CV', cvOtro: 'CV en inglés', escribir: 'Escribirme', pista: 'Cada cifra lleva una nota al margen con su fuente y su método. El número de color junto a la cifra lleva a su nota.',
+    cv: 'Descargar CV', cvOtro: 'CV en inglés', escribir: 'Escribirme', pista: 'Elige una portada para leer su historia. Debajo está la ficha de cada proyecto: cada cifra lleva una nota al margen con su fuente y su método. El número de color junto a la cifra lleva a su nota.',
     fuente: 'Fuente', metodoK: 'Método', verRepo: 'Ver en el repositorio', pruebas: 'pruebas en CI', pruebasLocal: 'pruebas locales', codigo: 'Código', demo: 'Página publicada', datosPub: 'Datos publicados',
-    comoSeHizo: 'Cómo se hizo', proyectosNota: 'Cada proyecto responde una pregunta concreta. Su cifra principal lleva al margen la fuente y el método.',
+    comoSeHizo: 'Ver la historia', proyectosNota: 'Cada proyecto responde una pregunta concreta. Su cifra principal lleva al margen la fuente y el método.',
     metodoNota: 'Los mismos cuatro pasos en cada proyecto, para que cualquiera pueda repetir el resultado.', ejemplo: 'Dónde se ve',
     investigacionNota: 'Antes de los datos de negocio, la física: simulación, estadística y contraste con datos experimentales.',
     verCodigo: 'Ver el código de la tesis', experienciaNota: 'Trayectoria breve; el detalle completo está en el CV.',
@@ -55,9 +58,9 @@ const L = {
       pie: 'Each mesh is a slice of space with one field on it; a particle is a ripple travelling through that field. Simplified scalar model (ω² = k² + m²), with mass on a logarithmic scale.' },
     saltar: 'Skip to content', nav: 'Main navigation', proyectos: 'Projects', metodo: 'How I work', investigacion: 'Research',
     experiencia: 'Experience', contacto: 'Contact', idioma: 'Language', temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
-    cv: 'Download CV', cvOtro: 'CV in Spanish', escribir: 'Email me', pista: 'Every number carries a margin note with its source and method. The coloured number next to it jumps to the note.',
-    fuente: 'Source', metodoK: 'Method', verRepo: 'See it in the repository', pruebas: 'tests passing in CI', pruebasLocal: 'tests passing locally', codigo: 'Code', demo: 'Published page (Spanish)', datosPub: 'Published data',
-    comoSeHizo: 'How it was built', proyectosNota: 'Each project answers one concrete question. Its main number carries its source and method in the margin.',
+    cv: 'Download CV', cvOtro: 'CV in Spanish', escribir: 'Email me', pista: 'Pick a cover to read its story. Below is each project’s record: every number carries a margin note with its source and method. The coloured number next to it jumps to the note.',
+    fuente: 'Source', metodoK: 'Method', verRepo: 'See it in the repository', pruebas: 'tests passing in CI', pruebasLocal: 'tests passing locally', codigo: 'Code', demo: 'Published page', datosPub: 'Published data',
+    comoSeHizo: 'See the story', proyectosNota: 'Each project answers one concrete question. Its main number carries its source and method in the margin.',
     metodoNota: 'The same four steps in every project, so anyone can reproduce the result.', ejemplo: 'Where to see it',
     investigacionNota: 'Before business data, physics: simulation, statistics and comparison against experimental data.',
     verCodigo: 'See the thesis code', experienciaNota: 'A short track record; the full detail is in the CV.',
@@ -115,8 +118,8 @@ ${alt}
 <meta property="og:description" content="${esc(descripcion)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${og}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="${imagen ? 1600 : 1200}">
+<meta property="og:image:height" content="${imagen ? 840 : 630}">
 <meta property="og:image:alt" content="${esc(titulo)}">
 <meta property="og:locale" content="${L[l].locale}">
 <meta property="og:locale:alternate" content="${L[l === 'es' ? 'en' : 'es'].locale}">
@@ -131,6 +134,7 @@ ${alt}
 <link rel="preload" href="/assets/fonts/ibmplexsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fuentes.css">
 <link rel="stylesheet" href="/assets/css/sitio.css">
+<link rel="stylesheet" href="/assets/css/historias.css">
 <script>try{var t=localStorage.getItem('tema');if(t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 ${persona}
 </head>
@@ -177,7 +181,7 @@ function obra(p, l) {
     <h3 class="obra__nombre"><a href="${det}">${esc(t(p.nombre, l))}</a></h3>
     <p class="obra__pregunta">${esc(t(p.pregunta, l))}</p>
     <div class="obra__resultado">${figura}<p>${esc(t(p.metrica.etiqueta, l))}</p></div>
-    <p class="obra__pie"><a href="${det}">${L[l].comoSeHizo}</a>${p.enlaces?.codigo ? `<a href="${p.enlaces.codigo}">${L[l].codigo}</a>` : ''}${p.enlaces?.demo ? `<a href="${p.enlaces.demo}">${L[l].demo}</a>` : ''}${p.enlaces?.datos ? `<a href="${p.enlaces.datos}">${L[l].datosPub}</a>` : ''}<span><span class="num">${esc(t(p.pruebas, l))}</span> ${etqPruebas(p, l)}</span></p>
+    <p class="obra__pie"><a href="${det}">${L[l].comoSeHizo}</a>${p.enlaces?.codigo ? `<a href="${p.enlaces.codigo}">${L[l].codigo}</a>` : ''}${p.enlaces?.demo ? `<a href="${demo(p, l)}">${L[l].demo}</a>` : ''}${p.enlaces?.datos ? `<a href="${p.enlaces.datos}">${L[l].datosPub}</a>` : ''}<span><span class="num">${esc(t(p.pruebas, l))}</span> ${etqPruebas(p, l)}</span></p>
   </div>${lamina(LAM.proyectos[p.slug], l)}
   ${nota}
 </li>`;
@@ -238,6 +242,9 @@ ${franja(l, 'niebla')}  <section class="seccion" id="proyectos" aria-labelledby=
     <div class="contenedor">
       <h2 class="seccion__titulo" id="t-proyectos">${L[l].proyectos}</h2>
       <p class="seccion__nota">${L[l].pista}</p>
+      <ul class="portadas">
+${P.map(p => `        <li><a href="${ruta(l, p.slug)}" style="background:${HISTORIAS[p.slug].color}"><img src="/assets/historias/${p.slug}-${l}-mini.jpg" width="800" height="420" alt="${esc(`${t(p.nombre, l)}: ${HISTORIAS[p.slug].titulo[l]}`)}" loading="lazy" decoding="async"></a></li>`).join('\n')}
+      </ul>
       <ol class="indice">
 ${P.map(p => obra(p, l)).join('\n')}
       </ol>
@@ -265,7 +272,7 @@ ${S.investigacion.map((r, i) => `        <article class="estudio${r.imagen ? ' e
             ${r.enlace ? `<p class="enlace-suelto"><a href="${r.enlace}">${L[l].verCodigo}</a></p>` : ''}
           </div>
           ${r.imagen ? `<figure class="figura"><img src="${r.imagen.src}" width="${r.imagen.ancho}" height="${r.imagen.alto}" alt="${esc(r.imagen.alt[l])}" loading="lazy" decoding="async"><figcaption>${esc(r.imagen.pie[l])}</figcaption></figure>` : ''}
-        </article>${i ? '' : `\n      </div>\n    </div>\n${franja(l, 'escotogenico')}    <div class="contenedor">\n      <div class="investigacion">`}`).join('\n')}
+        </article>${i ? '' : `\n      </div>\n      ${historia('escotogenico', H, l)}\n    </div>\n${franja(l, 'escotogenico')}    <div class="contenedor">\n      <div class="investigacion">`}`).join('\n')}
       </div>
     </div>
   </section>
@@ -318,7 +325,7 @@ function detalle(p, l) {
   const caps = [['problema', L[l].problema], ['datos', L[l].datos], ['metodo', L[l].metodoC], ['validacion', L[l].validacion], ['limitaciones', L[l].limitaciones]];
   const cuerpo = arr => (arr.length === 1 ? `<p>${esc(arr[0])}</p>` : `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
   const { figura, nota } = cifraConNota(p.metrica, l, p.enlaces?.codigo);
-  let h = cabeza(l, { titulo: `${nombre} · ${S.nombreCorto}`, descripcion: t(p.pregunta, l), slug: p.slug, tipo: 'article' }) + barra(l, p.slug);
+  let h = cabeza(l, { titulo: `${nombre} · ${S.nombreCorto}`, descripcion: t(p.pregunta, l), slug: p.slug, tipo: 'article', imagen: HISTORIAS[p.slug] && `${S.url}/assets/historias/${p.slug}-${l}-og.jpg` }) + barra(l, p.slug);
   h += `
 <main id="contenido">
   <div class="contenedor">
@@ -329,8 +336,11 @@ function detalle(p, l) {
       <p class="detalle__pregunta">${esc(t(p.pregunta, l))}</p>
       ${p.enlaces?.codigo ? `<div class="acciones">
         <a class="btn btn--primario" href="${p.enlaces.codigo}">${L[l].codigo}</a>
-        ${p.enlaces.demo ? `<a class="btn" href="${p.enlaces.demo}">${L[l].demo}</a>` : ''}${p.enlaces.datos ? `<a class="btn" href="${p.enlaces.datos}">${L[l].datosPub}</a>` : ''}
-      </div>` : `<p class="seccion__nota" style="margin-bottom:0">${esc(t(p.nota, l))}</p>`}
+        ${p.enlaces.demo ? `<a class="btn" href="${demo(p, l)}">${L[l].demo}</a>` : ''}${p.enlaces.datos ? `<a class="btn" href="${p.enlaces.datos}">${L[l].datosPub}</a>` : ''}
+      </div>` : `${p.enlaces?.demo ? `<div class="acciones"><a class="btn btn--primario" href="${demo(p, l)}">${L[l].demo}</a></div>` : ''}<p class="seccion__nota" style="margin:16px 0 0">${esc(t(p.nota, l))}</p>`}
+    </header>
+    ${historia(p.slug, H, l)}
+    <div class="detalle__cuerpo">
       <div class="detalle__resultado pliego">
         <div class="pliego__texto">
           <h2 class="subtitulo">${L[l].resultado}</h2>
@@ -344,7 +354,7 @@ function detalle(p, l) {
         ${nota}
       </div>
       ${p.imagen ? `<figure class="figura detalle__figura${p.imagen.vertical ? ' detalle__figura--vertical' : ''}"><img src="${p.imagen.src}" width="${p.imagen.ancho}" height="${p.imagen.alto}" alt="${esc(p.imagen.alt[l])}" decoding="async"><figcaption>${esc(p.imagen.pie[l])}</figcaption></figure>` : ''}
-    </header>
+    </div>
     <div class="capitulos">
 ${caps.map(([k, titulo], i) => `      <section class="capitulo${k === 'limitaciones' ? ' capitulo--limites' : ''}" aria-labelledby="c-${k}"><h2 id="c-${k}"><span>${i + 1}</span>${titulo}</h2><div class="capitulo__texto">${cuerpo(d[k][l])}</div></section>`).join('\n')}
     </div>
@@ -388,6 +398,8 @@ for (const p of P) {
   if (p.imagen && !fs.existsSync(path.join(RAIZ, p.imagen.src))) errores.push(`${p.slug}: no existe ${p.imagen.src}`);
   if (!p.enlaces?.codigo && !IDIOMAS.every(l => t(p.nota, l))) errores.push(`${p.slug}: sin enlaces.codigo, la nota (es y en) es obligatoria: explica por qué no hay código.`);
 }
+for (const p of P) if (!HISTORIAS[p.slug]) errores.push(`${p.slug}: falta su historia en historias/textos.mjs`);
+for (const s of Object.keys(HISTORIAS)) for (const l of IDIOMAS) if (!fs.existsSync(path.join(RAIZ, `assets/historias/${s}-${l}.png`))) errores.push(`${s}: falta la imagen (${l}); corre herramientas/carteles.mjs`);
 if (new Set(P.map(p => p.slug)).size !== P.length) errores.push('Hay slugs repetidos.');
 if (errores.length) { console.error('Errores en los datos:\n- ' + errores.join('\n- ')); process.exit(1); }
 

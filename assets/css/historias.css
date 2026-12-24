@@ -1,0 +1,138 @@
+/* Historias: cada proyecto tiene su mundo de color, su letra de título y su gráfica.
+   Los colores no cambian con el tema del sitio: son la identidad de la pieza. */
+@font-face { font-family: "H-futbol"; font-weight: 700; font-display: swap; src: url(../fonts/historias/saira-condensed-700.woff2) format("woff2"); }
+@font-face { font-family: "H-vektor"; font-weight: 600; font-display: swap; src: url(../fonts/historias/bodoni-moda-600.woff2) format("woff2"); }
+@font-face { font-family: "H-nowmarket"; font-weight: 400; font-display: swap; src: url(../fonts/historias/lilita-one-400.woff2) format("woff2"); }
+@font-face { font-family: "H-tiquete"; font-weight: 400; font-display: swap; src: url(../fonts/historias/courier-prime-400.woff2) format("woff2"); }
+@font-face { font-family: "H-tiquete"; font-weight: 700; font-display: swap; src: url(../fonts/historias/courier-prime-700.woff2) format("woff2"); }
+@font-face { font-family: "H-leaveby"; font-weight: 800; font-display: swap; src: url(../fonts/historias/overpass-800.woff2) format("woff2"); }
+@font-face { font-family: "H-nomina"; font-weight: 600; font-display: swap; src: url(../fonts/historias/zilla-slab-600.woff2) format("woff2"); }
+@font-face { font-family: "H-mycents"; font-weight: 700; font-display: swap; src: url(../fonts/historias/baloo-2-700.woff2) format("woff2"); }
+@font-face { font-family: "H-mirada"; font-weight: 600; font-display: swap; src: url(../fonts/historias/unbounded-600.woff2) format("woff2"); }
+@font-face { font-family: "H-quietwatch"; font-weight: 400; font-display: swap; src: url(../fonts/historias/jost-400.woff2) format("woff2"); }
+
+.historia { --fondo: #fff; --tinta-h: #111; --suave: #444; --letra: "IBM Plex Sans", system-ui, sans-serif; --peso: 600; --alto-l: 1.02;
+  background: var(--fondo); color: var(--tinta-h); font: 400 17px/1.5 "IBM Plex Sans", system-ui, sans-serif; container-type: inline-size; margin: 48px calc(50% - 50vw) 72px; }
+.historia__in { max-width: 1180px; margin: 0 auto; padding: 4em 32px 3.2em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4em; }
+.historia__titulo { font: var(--peso) 3.9em/var(--alto-l) var(--letra); margin: 0; max-width: 15em; text-wrap: balance; }
+.historia__entrada { font-size: 1.3em; line-height: 1.45; margin: 1em 0 0; max-width: 34em; }
+.historia__marca { font: 600 1.15em/1 "IBM Plex Sans", sans-serif; margin: 0 0 1.5em; }
+.historia__fig { margin: 0; min-width: 0; }
+.historia__fig svg { display: block; width: 100%; height: auto; overflow: visible; font: 400 19px/1 "IBM Plex Sans", system-ui, sans-serif; fill: var(--tinta-h); }
+.historia__alta { display: none; }
+.historia__alta svg { font-size: 14px; }
+.historia figcaption { font-size: .9em; line-height: 1.5; margin-top: 1.2em; color: var(--suave); max-width: 56em; }
+.historia__actos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4em; }
+.historia__actos h3 { font: var(--peso) 1.55em/1.15 var(--letra); margin: 0 0 .45em; }
+.historia__actos p { margin: 0; }
+.historia__limite { margin: 0; font-size: .95em; color: var(--suave); display: flex; justify-content: space-between; gap: 2em; }
+.historia__ley { list-style: none; display: flex; flex-wrap: wrap; gap: .4em 1.8em; margin: 1.1em 0 0; padding: 0; }
+.historia__ley li::before { content: ""; display: inline-block; width: .75em; height: .75em; border-radius: 50%; margin-right: .5em; background: var(--c); }
+
+/* b: texto a la izquierda, gráfica a la derecha */
+@container (min-width: 60em) {
+  .historia--b .historia__in { grid-template-columns: minmax(0, 18em) minmax(0, 1fr); column-gap: 3em; }
+  .historia--b .historia__titulo { font-size: 3em; }
+  .historia--b .historia__actos, .historia--b .historia__limite { grid-column: 1 / -1; }
+}
+/* El cartel lleva siempre la gráfica a todo el ancho, para que la letra se lea en el README */
+.historia--cartel .historia__in, .historia--cartel.historia--b .historia__in { grid-template-columns: minmax(0, 1fr); }
+/* c: la gráfica abre la pieza y el texto llega después */
+.historia--c .historia__fig { order: -1; }
+@container (min-width: 56em) { .historia--c .historia__cab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3em; align-items: end; } .historia--c .historia__entrada { margin: 0; } }
+@container (max-width: 44em) {
+  .historia__in { padding: 2.8em 16px 2.4em; gap: 2em; }
+  .historia__titulo { font-size: 2.35em; }
+  .historia__entrada { font-size: 1.12em; }
+  .historia__fig .historia__ancha { display: none; } .historia__alta { display: block; }
+  .historia__actos { grid-template-columns: minmax(0, 1fr); gap: 1.5em; }
+}
+/* Cartel: imagen de 1600 px para el README. Letra más grande para que se lea reducida a la mitad */
+.historia--cartel { font-size: 27px; margin: 0; width: 1600px; container-type: normal; }
+.historia--cartel .historia__in { max-width: none; padding: 2.5em 2.5em 2em; gap: 1.7em; }
+.historia--cartel .historia__titulo { font-size: 3em; max-width: 16em; }
+.historia--cartel .historia__entrada { font-size: 1.25em; max-width: 40em; }
+.historia--cartel.historia--c .historia__cab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 2em; align-items: end; }
+.historia--cartel.historia--c .historia__entrada { margin: 0; font-size: 1.12em; }
+.historia--cartel.historia--c .historia__titulo { font-size: 2.5em; }
+.historia--cartel .historia__marca { order: -2; margin: 0 0 -.7em; }
+.historia--cartel figcaption { font-size: .82em; margin-top: .9em; max-width: 62em; }
+.historia--cartel .historia__actos { gap: 1.8em; line-height: 1.42; }
+.historia--cartel .historia__actos h3 { font-size: 1.4em; }
+
+/* Fútbol: césped de noche */
+.h-futbol { --fondo: #0E4F33; --tinta-h: #fff; --suave: #C9E6D6; --letra: "H-futbol"; --peso: 700; --alto-l: .98; }
+.h-futbol .pasto-a { fill: #1C7A4C; } .h-futbol .pasto-b { fill: #176B42; }
+.h-futbol .cal { fill: none; stroke: rgba(255,255,255,.55); } .h-futbol .ideal { stroke: #FFD23F; fill: none; }
+.h-futbol .balon { fill: #fff; } .h-futbol .costura { fill: #12261C; } .h-futbol .hilo { stroke: #12261C; fill: none; opacity: .55; }
+.h-futbol .marca { font: 700 36px "H-futbol"; } .h-futbol .historia__alta .marca { font-size: 21px; }
+.h-futbol .guia { stroke: #fff; stroke-width: 2; } .h-futbol .eje { font-size: 18px; fill: #C9E6D6; } .h-futbol .historia__alta .eje { font-size: 13px; }
+.h-futbol .eje-t { font-size: 20px; } .h-futbol .historia__alta .eje-t { font-size: 13.5px; }
+
+/* Vektor FX: grabado de billete */
+.h-vektor { --fondo: #DCEBE0; --tinta-h: #1D1548; --suave: #40506A; --letra: "H-vektor"; }
+.h-vektor svg path { fill: none; } .h-vektor .hilo-c { stroke: #3F2A9B; stroke-width: 1.7; } .h-vektor .hilo-e { stroke: #1F8A78; stroke-width: 1.1; }
+.h-vektor .trm { stroke: #1D1548; stroke-width: 3; stroke-linejoin: round; } .h-vektor .hoy { fill: #1D1548; } .h-vektor .historia__alta .trm { stroke-width: 1.8; }
+.h-vektor .corchete { stroke: #1D1548; stroke-width: 1.6; stroke-dasharray: 5 4; } .h-vektor .nivel { font: 600 40px "H-vektor"; } .h-vektor .historia__alta .nivel { font-size: 25px; }
+.h-vektor .dato { font-weight: 600; font-size: 20px; } .h-vektor .historia__alta .dato { font-size: 14px; } .h-vektor .rot { fill: #40506A; font-size: 18px; } .h-vektor .historia__alta .rot { font-size: 13px; } .h-vektor .mini { font-size: 17px; fill: #40506A; } .h-vektor .historia__alta .mini { font-size: 12.5px; }
+.h-vektor .luz { fill: #1F8A78; } .h-vektor .sinluz { fill: none; stroke: #7E93A0; stroke-width: 1.5; }
+
+/* NowMarket: cartulina fluorescente */
+.h-nowmarket { --fondo: #FFE11A; --tinta-h: #17130A; --suave: #4A4110; --letra: "H-nowmarket"; --peso: 400; }
+.h-nowmarket .cartel-papel { fill: #fff; } .h-nowmarket .cinta-v { fill: #0B7A3B; } .h-nowmarket .cinta-r { fill: #D3121F; }
+.h-nowmarket .prod { font-size: 27px; font-weight: 600; } .h-nowmarket .precio { font: 400 66px "H-nowmarket"; } .h-nowmarket .kilo { font-size: 20px; } .h-nowmarket .dif { font: 400 25px "H-nowmarket"; fill: #fff; letter-spacing: .01em; }
+.h-nowmarket .historia__alta .prod { font-size: 17px; } .h-nowmarket .historia__alta .precio { font-size: 42px; } .h-nowmarket .historia__alta .kilo { font-size: 13px; } .h-nowmarket .historia__alta .dif { font-size: 17px; }
+.h-nowmarket .sub { font: 400 34px "H-nowmarket"; } .h-nowmarket .historia__alta .sub { font-size: 25px; } .h-nowmarket .apunte { font-size: 20px; } .h-nowmarket .historia__alta .apunte { font-size: 14px; } .h-nowmarket .comp { font-size: 21px; font-weight: 600; } .h-nowmarket .historia__alta .comp { font-size: 15px; }
+.h-nowmarket .valla { stroke: #17130A; stroke-width: 3; } .h-nowmarket .barra-ic { stroke: #17130A; stroke-width: 12; opacity: .28; } .h-nowmarket .punto-ic { fill: #17130A; }
+
+/* Billive: tiquete sobre azul de papel carbón */
+.h-billive { --fondo: #2340C8; --tinta-h: #fff; --suave: #D3DBFF; }
+.h-billive .tiquete { fill: #fff; } .h-billive .tiq { font: 400 19px "H-tiquete"; fill: #1B1F33; } .h-billive .tiq-b { font: 700 23px "H-tiquete"; fill: #1B1F33; } .h-billive .tiq-t { font: 700 32px "H-tiquete"; fill: #1B1F33; } .h-billive .corte { stroke: #1B1F33; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.h-billive .historia__alta .tiq { font-size: 15.5px; } .h-billive .historia__alta .tiq-b { font-size: 18px; } .h-billive .historia__alta .tiq-t { font-size: 25px; }
+.h-billive .visto { fill: none; stroke: #FFD84A; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .h-billive .historia__alta .visto { stroke-width: 3; } .h-billive .chequeo { font-size: 23px; } .h-billive .historia__alta .chequeo { font-size: 15.5px; }
+.h-billive .talon { fill: #FFD84A; } .h-billive .perfora { stroke: #2340C8; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; } .h-billive .talon-n { font: 600 66px "IBM Plex Sans"; fill: #14205E; } .h-billive .talon-t { font-size: 20px; fill: #14205E; } .h-billive .historia__alta .talon-n { font-size: 46px; } .h-billive .historia__alta .talon-t { font-size: 14.5px; }
+
+/* LeaveBy: rojo de bus */
+.h-leaveby { --fondo: #B80F24; --tinta-h: #fff; --suave: #FFDADD; --letra: "H-leaveby"; --peso: 800; }
+.h-leaveby .ola { fill: #fff; } .h-leaveby .tic { stroke: #FFD23F; stroke-width: 2.5; fill: none; } .h-leaveby .pico { font: 800 25px "H-leaveby"; fill: #FFD23F; } .h-leaveby .historia__alta .pico { font-size: 17px; } .h-leaveby .eje { font-size: 20px; } .h-leaveby .historia__alta .eje { font-size: 14px; }
+
+/* Nómina Clara: del día a la noche */
+.h-nomina { --fondo: #2A1540; --tinta-h: #FFF6E3; --suave: #D6C6E6; --letra: "H-nomina"; }
+.h-nomina svg path, .h-nomina .esfera { fill: none; } .h-nomina .esfera { stroke: #5C4380; stroke-width: 3; } .h-nomina .noche { stroke: #0F0620; stroke-width: 12; } .h-nomina .dia { stroke: #FFC247; } .h-nomina .nocturno { stroke: #FF5D8F; }
+.h-nomina .hora { font-size: 17px; fill: #A994C2; } .h-nomina .historia__alta .hora { font-size: 12.5px; } .h-nomina .pago { font: 600 33px "H-nomina"; } .h-nomina .historia__alta .pago { font-size: 24px; } .h-nomina .fecha { font-weight: 600; font-size: 22px; } .h-nomina .historia__alta .fecha { font-size: 15.5px; } .h-nomina .rec-d { fill: #FFC247; font-size: 21px; } .h-nomina .rec-n { fill: #FF8FB0; font-size: 21px; } .h-nomina .historia__alta .rec-d, .h-nomina .historia__alta .rec-n { font-size: 14.5px; }
+
+/* MyCents: monedas de cobre sobre cielo */
+.h-mycents { --fondo: #A9DAFF; --tinta-h: #082A47; --suave: #1F4A6E; --letra: "H-mycents"; --peso: 700; --alto-l: 1; }
+.h-mycents .pila { fill: #7FBDEB; stroke: #A9DAFF; stroke-width: 1.4; } .h-mycents .pila-sel { fill: #C2571A; stroke: #FFE3CF; stroke-width: 1.4; } .h-mycents .lupa { fill: none; stroke: #C2571A; stroke-width: 4; } .h-mycents .historia__alta .lupa { stroke-width: 3; }
+.h-mycents .rot-b { font: 700 28px "H-mycents"; } .h-mycents .historia__alta .rot-b { font-size: 17px; } .h-mycents .lento { fill: #082A47; } .h-mycents .en-barra { fill: #fff; font-size: 21px; } .h-mycents .historia__alta .en-barra { font-size: 15px; } .h-mycents .rapido { fill: #C2571A; } .h-mycents .rap-t { font: 700 30px "H-mycents"; fill: #8C3608; } .h-mycents .historia__alta .rap-t { font-size: 21px; }
+
+/* Mirada: el error dibuja un iris */
+.h-mirada { --fondo: #E9DDFB; --tinta-h: #230B4A; --suave: #513B78; --letra: "H-mirada"; --alto-l: 1.12; }
+.h-mirada .historia__titulo { font-size: 2.6em; } .h-mirada .historia__actos h3 { font-size: 1.2em; }
+.h-mirada .pantalla { fill: #1A0838; } .h-mirada .fibra { stroke: #8A62D8; stroke-width: 1.6; opacity: .55; } .h-mirada .antes { fill: none; stroke: #FF8A4C; stroke-width: 3.5; } .h-mirada .ahora { fill: #1A0838; stroke: #45E0C1; stroke-width: 4; }
+.h-mirada .n-antes { fill: #FF8A4C; } .h-mirada .n-ahora { fill: #45E0C1; } .h-mirada .blanco { stroke: #fff; stroke-width: 3; } .h-mirada .t-antes { fill: #FFA878; font-size: 24px; font-weight: 600; } .h-mirada .t-ahora { fill: #45E0C1; font-size: 24px; font-weight: 600; } .h-mirada .t-blanco { fill: #fff; font-size: 19px; paint-order: stroke; stroke: #1A0838; stroke-width: 6px; }
+.h-mirada .historia__alta .t-antes { fill: #A33B00; font-size: 17px; } .h-mirada .historia__alta .t-ahora { fill: #00665A; font-size: 17px; } .h-mirada .historia__alta .t-blanco { stroke: none; fill: #230B4A; font-size: 14.5px; } .h-mirada .historia__alta .antes, .h-mirada .historia__alta .ahora { stroke-width: 2; }
+
+/* Quietwatch: silencio y una sola alarma */
+.h-quietwatch { --fondo: #E8ECF0; --tinta-h: #1D2A36; --suave: #4C5B69; --letra: "H-quietwatch"; --peso: 400; --alto-l: 1.08; }
+.h-quietwatch svg path { fill: none; } .h-quietwatch .piso { stroke: #9AA8B4; stroke-width: 1.5; } .h-quietwatch .propio { stroke: #1D2A36; stroke-width: 4; } .h-quietwatch .fuga { stroke: #D94A1E; stroke-width: 5; stroke-linejoin: round; } .h-quietwatch .cache { stroke: #7C8D9C; stroke-width: 5; stroke-linejoin: round; }
+.h-quietwatch .historia__alta .fuga, .h-quietwatch .historia__alta .cache { stroke-width: 3.2; } .h-quietwatch .aviso { fill: #D94A1E; } .h-quietwatch .aviso-o { fill: none; stroke: #D94A1E; stroke-width: 2.5; } .h-quietwatch .calma { fill: #7C8D9C; }
+.h-quietwatch .tit-f { font: 400 34px "H-quietwatch"; fill: #B2380F; } .h-quietwatch .tit-c { font: 400 34px "H-quietwatch"; } .h-quietwatch .historia__alta .tit-f, .h-quietwatch .historia__alta .tit-c { font-size: 22px; } .h-quietwatch .rot { font-size: 20px; fill: #4C5B69; } .h-quietwatch .historia__alta .rot { font-size: 14.5px; } .h-quietwatch .rot-p { font-weight: 600; font-size: 19px; } .h-quietwatch .historia__alta .rot-p { font-size: 14px; } .h-quietwatch .mini { font-size: 17px; fill: #4C5B69; } .h-quietwatch .historia__alta .mini { font-size: 13px; }
+
+/* Tesis: escenarios como estrellas */
+.h-escotogenico { --fondo: #04050C; --tinta-h: #F4F1FF; --suave: #B7B9CF; --letra: "Newsreader"; --peso: 500; }
+.h-escotogenico .est { stroke-width: 4.2; stroke-linecap: round; fill: none; opacity: .8; } .h-escotogenico .historia__alta .est { stroke-width: 3; } .h-escotogenico .e0 { stroke: #5B8CFF; } .h-escotogenico .e1 { stroke: #FF7A59; } .h-escotogenico .e2 { stroke: #F3E58A; }
+.h-escotogenico .banda { fill: #fff; opacity: .16; } .h-escotogenico .borde { stroke: #fff; stroke-width: 1.5; fill: none; } .h-escotogenico .banda-t { font-weight: 600; font-size: 22px; paint-order: stroke; stroke: #04050C; stroke-width: 7px; } .h-escotogenico .historia__alta .banda-t { font-size: 15px; } .h-escotogenico .eje { font-size: 19px; fill: #B7B9CF; } .h-escotogenico .historia__alta .eje { font-size: 13px; }
+.h-escotogenico .l0 { --c: #5B8CFF; } .h-escotogenico .l1 { --c: #FF7A59; } .h-escotogenico .l2 { --c: #F3E58A; }
+
+/* Dentro de las páginas del sitio */
+main:has(.historia) { overflow-x: clip; }
+.detalle__cabeza:has(+ .historia) { margin-bottom: 0; padding-bottom: 0; }
+.investigacion + .historia { margin-top: 56px; }
+
+/* Portadas del inicio */
+.portadas { list-style: none; margin: 0 0 72px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 16px; }
+.portadas a { display: block; overflow: hidden; }
+.portadas img { width: 100%; height: auto; transition: transform .35s cubic-bezier(.23, 1, .32, 1); }
+.portadas a:hover img, .portadas a:focus-visible img { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) { .portadas img { transition: none; } }
