@@ -58,7 +58,7 @@ export const HISTORIAS = {
     pie: { es: 'Recargo por trabajar un domingo de 2 p. m. a 10 p. m. con un salario de $1.750.905, calculado con el programa. El grosor del arco es el porcentaje. Desde el 26 de diciembre de 2025 la noche empieza a las 7 p. m., dos horas antes.', en: 'Surcharge for working a Sunday from 2 p.m. to 10 p.m. on a salary of 1,750,905 pesos, computed with the program. Arc thickness is the percentage. Since 26 December 2025 night starts at 7 p.m., two hours earlier.' },
     que: { es: 'Una calculadora de recargos, horas extra, costo laboral y liquidaciones que explica cada peso: qué norma se aplicó y desde cuándo rige.', en: 'A calculator for surcharges, overtime, labour cost and settlements that explains every peso: which rule applied and since when.' },
     como: { es: '55 reglas guardadas como datos, cada una con su fecha y su fuente oficial. El cálculo avanza minuto a minuto por el turno.', en: '55 rules stored as data, each with its date and official source. The calculation walks through the shift minute by minute.' },
-    logro: { es: '63 de las 67 versiones de esas reglas están verificadas en el texto oficial. La página funciona en el navegador, sin enviar datos.', en: '63 of the 67 versions of those rules are verified against the official text. The page runs in the browser and sends no data.' },
+    logro: { es: '65 de las 69 versiones de esas reglas están verificadas en el texto oficial. La página funciona en el navegador, sin enviar datos.', en: '65 of the 69 versions of those rules are verified against the official text. The page runs in the browser and sends no data.' },
     limite: { es: 'No es asesoría jurídica.', en: 'Not legal advice.' },
   },
   mycents: {

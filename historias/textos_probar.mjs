@@ -28,7 +28,7 @@ export const PROBAR = {
   'nomina-clara': {
     t: { es: 'Arma un turno y mira cuánto suma', en: 'Build a shift and see what it adds' },
     g: { es: 'Mueve la hora, la duración y la fecha. El reloj pinta cada minuto con la regla que regía ese día.', en: 'Move the start time, the length and the date. The clock paints each minute with the rule in force that day.' },
-    rt: { es: '63 de 67 reglas, comprobadas en el texto oficial', en: '63 of 67 rules, checked against the official text' },
+    rt: { es: '65 de 69 reglas, comprobadas en el texto oficial', en: '65 of 69 rules, checked against the official text' },
     rg: { es: 'Cada cuadro es una versión de una regla laboral. Con visto, tiene enlace al texto oficial, fecha de consulta y cita. Sin él, el programa la usa y avisa que falta comprobarla.', en: 'Each square is one version of a labour rule. A tick means it has a link to the official text, a consultation date and a quote. Without it, the program uses the rule and warns that it is still unchecked.' } },
   mycents: {
     t: { es: 'Registra un gasto y ponlos a competir', en: 'Record an expense and run the race' },

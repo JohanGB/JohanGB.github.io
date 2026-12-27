@@ -458,7 +458,7 @@
       "metrica": {
         "valor": { "es": "55", "en": "55" },
         "unidad": { "es": "reglas", "en": "rules" },
-        "etiqueta": { "es": "con vigencia y fuente; 63 de sus 67 versiones, verificadas en el texto oficial", "en": "with validity dates and source; 63 of their 67 versions verified against the official text" },
+        "etiqueta": { "es": "con vigencia y fuente; 65 de sus 69 versiones, verificadas en el texto oficial", "en": "with validity dates and source; 65 of their 69 versions verified against the official text" },
         "fuente": { "es": "Ley 2466 de 2025, Ley 2101 de 2021 y textos oficiales (Función Pública, Corte Constitucional, UGPP)", "en": "Law 2466 of 2025, Law 2101 of 2021 and official texts (Función Pública, Constitutional Court, UGPP)" },
         "metodo": { "es": "Cada regla guarda valor, vigencia, fecha de consulta y cita; el cargador rechaza una regla marcada como verificada si no tiene fuente primaria", "en": "Each rule stores value, validity, consultation date and quote; the loader rejects any rule marked verified without a primary source" },
         "destacada": true
@@ -488,8 +488,8 @@
           "en": ["Laws 2466 of 2025 and 2101 of 2021 change the rules on staggered dates: night work starts at 7 p.m. from 26 December 2025; the Sunday surcharge rises from 75 % to 80 %, 90 % and 100 % between 2025 and 2027; the maximum week drops from 47 to 42 hours.", "The same shift is paid differently depending on its date, so the engine evaluates every minute with the rule in force that day."]
         },
         "datos": {
-          "es": ["55 reglas (67 versiones por fecha) en reglas/parametros.yaml con valor, vigencia, fuente y estado; las 63 versiones verificadas guardan además la URL del texto oficial, la fecha de consulta y una cita textual. Ningún valor legal está escrito a mano en el código Python.", "Festivos de Colombia y el cuadro de turnos a liquidar."],
-          "en": ["55 rules (67 dated versions) in reglas/parametros.yaml with value, validity date, source and status; the 63 verified versions also store the official URL, consultation date and a literal quote. No legal value is hard-coded in Python.", "Colombian holidays and the shift roster to compute."]
+          "es": ["55 reglas (69 versiones por fecha) en reglas/parametros.yaml con valor, vigencia, fuente y estado; las 65 versiones verificadas guardan además la URL del texto oficial, la fecha de consulta y una cita textual. Ningún valor legal está escrito a mano en el código Python.", "Festivos de Colombia y el cuadro de turnos a liquidar."],
+          "en": ["55 rules (69 dated versions) in reglas/parametros.yaml with value, validity date, source and status; the 65 verified versions also store the official URL, consultation date and a literal quote. No legal value is hard-coded in Python.", "Colombian holidays and the shift roster to compute."]
         },
         "metodo": {
           "es": ["Recargos y horas extra minuto a minuto, separados por componente (nocturno, extra, dominical), con alertas de tope diario y semanal.", "Compensatorios ocasionales y habituales; tiempo parcial con salario mínimo proporcional (Decreto 2616 de 2013).", "Costo del empleador con aportes, exoneración del art. 114-1 y tope del IBC.", "Liquidación de contratos indefinidos, a término fijo y por obra: cesantías, intereses, prima, vacaciones, indemnización del art. 64 y sanción moratoria del art. 65."],
@@ -500,8 +500,8 @@
           "en": ["\"Verified\" means the value and validity were read from a primary source on the recorded date; the loader rejects a verified rule without URL and date.", "Every result line carries its citations.", "203 automated tests in CI, including property-based tests with hypothesis."]
         },
         "limitaciones": {
-          "es": ["4 de las 67 versiones de reglas siguen «por verificar», con el motivo escrito.", "Versión 1.2.0: incluye las vistas de empleador, trabajador y liquidación; aún no modela las 36 horas sucesivas ni el 100 % dominical voluntario.", "No es asesoría jurídica. Cada cita enlaza el texto oficial; hay que revisarlo antes de un caso real."],
-          "en": ["4 of the 67 rule versions are still marked \"to verify\", with the reason stated.", "Version 1.2.0: covers the employer, worker and settlement views; it does not yet model the 36 consecutive hours or the voluntary 100 % Sunday surcharge.", "Not legal advice. Every citation links to the official text; check it before a real case."]
+          "es": ["4 de las 69 versiones de reglas siguen «por verificar», con el motivo escrito.", "Versión 1.2.0: incluye las vistas de empleador, trabajador y liquidación; aún no modela las 36 horas sucesivas ni el 100 % dominical voluntario.", "No es asesoría jurídica. Cada cita enlaza el texto oficial; hay que revisarlo antes de un caso real."],
+          "en": ["4 of the 69 rule versions are still marked \"to verify\", with the reason stated.", "Version 1.2.0: covers the employer, worker and settlement views; it does not yet model the 36 consecutive hours or the voluntary 100 % Sunday surcharge.", "Not legal advice. Every citation links to the official text; check it before a real case."]
         }
       },
       "uso_de_ia": "https://github.com/JohanGB/nomina-clara/blob/main/docs/uso_de_ia.md"
